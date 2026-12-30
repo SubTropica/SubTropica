@@ -342,4 +342,34 @@ TransformResultSym transform_shuffle(const PolyCtx& ctx,
                                       std::shared_ptr<ZWTable> zw_tab,
                                       bool introduce_algebraic_letters = false);
 
+// ---- Diagnostic: nonlinear factors skipped by transform_word (v2) ----
+//
+// transform_word takes the poles of a letter difference from the LINEAR
+// factors of its numerator and denominator.  A factor of degree >= 2 in
+// the integration variable is skipped without a message (unless algebraic
+// letters turn a quadratic one into two poles).  This is exact when the
+// skipped contributions cancel, which a linearly reducible integration
+// order guarantees, and it gives a finite wrong value otherwise.
+//
+// The counter below is the number of skipped factors since the last reset.
+// A transform that is answered from the per-call cache of transform_word
+// is not counted again, so the count is a lower bound on the number of
+// skip events and is zero exactly when no factor was skipped.  The bridge
+// resets it at the start of an integration request and reports it in the
+// response as "dropped_nonlinear_factors".  Values never depend on it.
+//
+// Two caveats.  (1) With the opt-in operator memo (HF_OPERATOR_MEMO=1) a
+// transform_shuffle result outlives its request, so a later request in
+// the same process could reuse a transform with a skip and count nothing.
+// The count is then reliable only for a process that serves one request
+// (the command-line binary).  The response is the same in both modes, and
+// the caller decides: SubTropica.wl discards the count of an in-process
+// call when the environment variable is set.  (2) A
+// positive count does not mean a wrong value: skipped contributions that
+// cancel leave an exact result (with HF_LAZY_SUM=1 the request A - A',
+// two forms of one integrand with a quadratic letter, returns exactly 0
+// with a count of 2).
+void reset_dropped_nonlinear_count();
+long read_dropped_nonlinear_count();
+
 }  // namespace hyperflint

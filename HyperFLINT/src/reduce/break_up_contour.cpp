@@ -26,14 +26,19 @@
 #include "hyperflint/algebra/shuffle.hpp"
 #include "hyperflint/core/poly.hpp"
 #include "hyperflint/core/zw_table.hpp"            // ZWTable (B2 v1 round-trip)
+#include "hyperflint/integrator/env_flags.hpp"         // HF_FLAG_CONTOUR_DELTA_SPLIT
+#include "hyperflint/integrator/integration_step.hpp"  // per_step_closure_enabled
 #include "hyperflint/integrator/regularize.hpp"
 #include "hyperflint/reduce/period_scratch.hpp"  // period-tuples Phase 2
 #include "hyperflint/reduce/periods.hpp"
 #include "hyperflint/runtime/scalar_rep.hpp"        // runtime::scalar_rep_enabled (B2 dispatch)
 #include "hyperflint/runtime/scs_roundtrip.hpp"     // runtime::roundtrip_regulator_through_scs (B2 verifier site)
 
+#include <flint/fmpz_factor.h>
+
 #include <algorithm>
 #include <cstdlib>      // std::abort (iter-44 require_persistent assertion)
+#include <cstring>      // std::strcmp
 #include <iostream>     // std::cerr (iter-44 require_persistent assertion)
 #include <memory>
 #include <stdexcept>
@@ -89,7 +94,221 @@ Rat factorial_rat(const PolyCtx& ctx, long n) {
     return rat_int(ctx, f);
 }
 
+// FLINT temporaries that are cleared on every exit, exceptions included.
+struct Fmpq {
+    fmpq_t v;
+    Fmpq() { fmpq_init(v); }
+    ~Fmpq() { fmpq_clear(v); }
+    Fmpq(const Fmpq&) = delete;
+    Fmpq& operator=(const Fmpq&) = delete;
+};
+struct Fmpz {
+    fmpz_t v;
+    Fmpz() { fmpz_init(v); }
+    ~Fmpz() { fmpz_clear(v); }
+    Fmpz(const Fmpz&) = delete;
+    Fmpz& operator=(const Fmpz&) = delete;
+};
+struct FmpzFactor {
+    fmpz_factor_t v;
+    FmpzFactor() { fmpz_factor_init(v); }
+    ~FmpzFactor() { fmpz_factor_clear(v); }
+    FmpzFactor(const FmpzFactor&) = delete;
+    FmpzFactor& operator=(const FmpzFactor&) = delete;
+};
+
+// True iff every letter of `w` is -1, 0 or 1, the letters of the MZV
+// tables at 0 to 1.
+bool word_letters_in_m1_0_1(const Word& w) {
+    for (const auto& l : w.letters) {
+        const std::string s = l.to_string();
+        if (s != "0" && s != "-1" && s != "1") return false;
+    }
+    return true;
+}
+
+// A number as a Rat over `ctx`: the constant polynomial q over 1.
+Rat rat_from_fmpq(const PolyCtx& ctx, const fmpq_t q) {
+    Poly p = Poly::zero_of(ctx);
+    fmpq_mpoly_set_fmpq(p.raw(), q, ctx.raw());
+    return Rat(std::move(p));
+}
+
+// Hlog(inf; w) for a word in the letters 0, -1, -2, minted as the base
+// case of break_up_contour_sym mints it.
+SymCoef zero_inf_sym(const PolyCtx& ctx, const Word& w,
+                     const MzvReductionTable& table) {
+    if (period_tuples_enabled()) {
+        return mint_period_sym(ctx, w, table, /*zero_one=*/false);
+    }
+    return SymCoef::from_rat(zero_inf_period(ctx, w, table));
+}
+
 }  // namespace
+
+// -------- MPL program, item 2: positive rational letters --------
+
+bool letter_number(fmpq_t out, const Rat& letter) {
+    const Poly& num = letter.num();
+    const Poly& den = letter.den();
+    if (!num.is_fmpq() || !den.is_fmpq()) return false;
+    const fmpq_mpoly_ctx_struct* c = num.ctx().raw();
+    if (fmpq_mpoly_is_zero(den.raw(), c)) return false;
+    if (fmpq_mpoly_is_zero(num.raw(), c)) {
+        fmpq_zero(out);
+        return true;
+    }
+    Fmpq d;
+    fmpq_mpoly_get_term_coeff_fmpq(out, num.raw(), 0, c);
+    fmpq_mpoly_get_term_coeff_fmpq(d.v, den.raw(), 0, c);
+    fmpq_div(out, out, d.v);
+    return true;
+}
+
+bool contour_letter_value(fmpq_t out, const Rat& letter) {
+    if (!letter_number(out, letter) || fmpq_sgn(out) <= 0) return false;
+    return per_step_closure_enabled() || fmpz_is_one(fmpq_denref(out));
+}
+
+SymCoef neg_log_number(const PolyCtx& ctx, const fmpq_t s,
+                       const MzvReductionTable& table) {
+    if (fmpq_sgn(s) <= 0) {
+        throw std::runtime_error("neg_log_number: the number must be > 0");
+    }
+    SymCoef out(ctx);
+    Fmpz num, den, two;
+    fmpz_set(num.v, fmpq_numref(s));
+    fmpz_set(den.v, fmpq_denref(s));
+    fmpz_set_ui(two.v, 2);
+    const long m = static_cast<long>(fmpz_remove(num.v, num.v, two.v))
+                 - static_cast<long>(fmpz_remove(den.v, den.v, two.v));
+    if (m != 0) {
+        // -log(2^m) = m Hlog(inf; -2).
+        Word w;
+        w.letters.push_back(rat_int(ctx, -2));
+        out = out + zero_inf_sym(ctx, w, table).mul_rat(rat_int(ctx, m));
+    }
+    auto add_logs = [&](const fmpz_t n, long sign) {
+        if (fmpz_is_one(n)) return;
+        FmpzFactor f;
+        fmpz_factor(f.v, n);
+        for (slong i = 0; i < f.v->num; ++i) {
+            if (!fmpz_fits_si(f.v->p + i)) {
+                throw std::runtime_error(
+                    "neg_log_number: a prime factor of a contour letter exceeds 2^63");
+            }
+            const long e = sign * static_cast<long>(f.v->exp[i]);
+            out = out + SymCoef::log_factor(ctx, fmpz_get_si(f.v->p + i))
+                            .mul_rat(rat_int(ctx, e));
+        }
+    };
+    add_logs(num.v, -1);
+    add_logs(den.v, +1);
+    return out;
+}
+
+std::optional<SymCoef> constant_period_sym(const PolyCtx& ctx, const Word& w,
+                                           const MzvReductionTable& table) {
+    if (w.empty()) return SymCoef::from_rat(rat_one(ctx));
+    // a: the nonzero letter nearest to 0; lo: the farthest one.
+    Fmpq v, a, lo, two_a, scale;
+    bool any = false;
+    for (const auto& l : w.letters) {
+        if (!letter_number(v.v, l) || fmpq_sgn(v.v) > 0) return std::nullopt;
+        if (fmpq_is_zero(v.v)) continue;
+        if (!any || fmpq_cmp(v.v, a.v) > 0) fmpq_set(a.v, v.v);
+        if (!any || fmpq_cmp(v.v, lo.v) < 0) fmpq_set(lo.v, v.v);
+        any = true;
+    }
+    fmpq_mul_si(two_a.v, a.v, 2);
+    if (any && !fmpq_equal(lo.v, a.v) && !fmpq_equal(lo.v, two_a.v)) return std::nullopt;
+    for (size_t i = 0; any && i < w.size(); ++i) {
+        letter_number(v.v, w[i]);
+        if (!fmpq_is_zero(v.v) && !fmpq_equal(v.v, a.v) && !fmpq_equal(v.v, lo.v)) {
+            return std::nullopt;
+        }
+    }
+    const bool old_scope = !any
+        || ((fmpq_cmp_si(a.v, -1) == 0 || fmpq_cmp_si(a.v, -2) == 0)
+            && (fmpq_cmp_si(lo.v, -1) == 0 || fmpq_cmp_si(lo.v, -2) == 0));
+    if (old_scope) return zero_inf_sym(ctx, w, table);
+    fmpq_neg(scale.v, a.v);
+    const SymCoef neg_log = neg_log_number(ctx, scale.v, table);
+    Wordlist seed;
+    seed.terms.push_back(WordlistTerm{rat_one(ctx), w});
+    const Wordlist reg = w[w.size() - 1].is_zero() ? reg0(seed) : seed;
+    SymCoef acc(ctx);
+    for (const auto& t : reg.terms) {
+        Word u;
+        u.letters.reserve(t.word.size());
+        for (const auto& l : t.word.letters) {
+            letter_number(v.v, l);
+            fmpq_div(v.v, v.v, scale.v);
+            u.letters.push_back(rat_from_fmpq(ctx, v.v));
+        }
+        SymCoef fac = SymCoef::from_rat(t.coef);
+        const long n = static_cast<long>(u.size());
+        for (long k = 0; k <= n; ++k) {
+            Word tail;
+            tail.letters.assign(u.letters.begin() + k, u.letters.end());
+            acc = acc + zero_inf_sym(ctx, tail, table).mul(fac);
+            if (k < n) fac = fac.mul(neg_log).div_rat(rat_int(ctx, k + 1));
+        }
+    }
+    return acc;
+}
+
+bool contour_delta_split_enabled() {
+    static const bool s_split = []() {
+        const char* e = HF_FLAG_CONTOUR_DELTA_SPLIT;
+        return e != nullptr && *e != '\0' && std::strcmp(e, "0") != 0;
+    }();
+    return s_split;
+}
+
+SymCoef contour_delta(const PolyCtx& ctx, const std::string& var, bool limit) {
+    if (contour_delta_split_enabled()) {
+        return SymCoef::delta_factor(ctx, (limit ? "lim_" : "cl_") + var);
+    }
+    return SymCoef::delta_factor(ctx, var);
+}
+
+RegulatorSym fold_pi_squared_sym(const RegulatorSym& r,
+                                 const MzvReductionTable& table) {
+    RegulatorSym out;
+    out.reserve(r.size());
+    for (const auto& t : r) {
+        SymCoef c = simplify_symcoef(t.coef, table);
+        if (!c.is_zero()) out.push_back(RegTermSym{std::move(c), t.key});
+    }
+    return out;
+}
+
+RegulatorSym reduce_constant_words_sym(const PolyCtx& ctx,
+                                       const RegulatorSym& r,
+                                       const MzvReductionTable& table) {
+    RegulatorSym out;
+    out.reserve(r.size());
+    for (const auto& t : r) {
+        SymCoef c = t.coef;
+        RegKey rest;
+        bool changed = false;
+        for (const auto& w : t.key) {
+            if (auto val = constant_period_sym(ctx, w, table)) {
+                c = c.mul(*val);
+                changed = true;
+            } else {
+                rest.push_back(w);
+            }
+        }
+        if (!changed) {
+            out.push_back(t);
+        } else if (!c.is_zero()) {
+            out.push_back(RegTermSym{std::move(c), canonicalize_regkey(rest)});
+        }
+    }
+    return canonicalize_regulator_sym(out);
+}
 
 // -------- Phase 6d-ii base case --------
 
@@ -325,6 +544,17 @@ RegulatorSym break_up_contour_sym(const PolyCtx& ctx,
         SymCoef const_val(ctx);
         RegulatorSym var_part;
         for (const auto& t : wordlist.terms) {
+            if (per_step_closure_enabled()) {
+                // MPL program, item 2: also words in rescaled letters.
+                if (auto val = constant_period_sym(ctx, t.word, table)) {
+                    const_val = const_val + t.coef.mul(*val);
+                    continue;
+                }
+                RegKey key;
+                if (!t.word.empty()) key.push_back(t.word);
+                var_part.push_back(RegTermSym{t.coef, std::move(key)});
+                continue;
+            }
             if (word_letters_in_minus2_minus1_zero(t.word)) {
                 // Period-tuples Phase 2: same reduction, tuple storage
                 // (mint_period_sym runs the identical machinery in the
@@ -364,11 +594,28 @@ RegulatorSym break_up_contour_sym(const PolyCtx& ctx,
     }
 
     // substitute = Pi * I * imPart - Log[smallest].
-    // For Phase 6d-v-ii, we require `smallest` to be a positive integer
-    // literal so we can build Log[n] as a SymCoef::log_factor. If
-    // smallest is symbolic (out of scope), throw with a clear message.
+    // In 1.2.16.1 `smallest` is a positive integer literal, so that Log[n]
+    // is a SymCoef::log_factor. With per-step closure (MPL program, item 2)
+    // it is any positive number, and -Log[smallest] is neg_log_number's
+    // (log 2 as the period of the tables, odd primes as log factors).
+    // A symbolic smallest is out of scope.
     long smallest_long = 0;
-    {
+    bool smallest_is_one = false;
+    SymCoef substitute =
+        SymCoef::pi_factor(ctx).mul(SymCoef::im_factor(ctx)).mul(im_part);
+    if (per_step_closure_enabled()) {
+        Fmpq sv;
+        const bool positive = letter_number(sv.v, smallest) && fmpq_sgn(sv.v) > 0;
+        smallest_is_one = positive && fmpq_is_one(sv.v);
+        if (positive && !smallest_is_one) {
+            substitute = substitute + neg_log_number(ctx, sv.v, table);
+        }
+        if (!positive) {
+            throw std::runtime_error(
+                "break_up_contour_sym: smallest=" + smallest.to_string()
+                + " is not a positive number");
+        }
+    } else {
         if (smallest.den().to_string() != "1") {
             throw std::runtime_error(
                 "break_up_contour_sym: non-integer smallest=" +
@@ -385,12 +632,11 @@ RegulatorSym break_up_contour_sym(const PolyCtx& ctx,
                 "break_up_contour_sym: non-positive smallest=" +
                 smallest.to_string());
         }
-    }
-    SymCoef substitute =
-        SymCoef::pi_factor(ctx).mul(SymCoef::im_factor(ctx)).mul(im_part);
-    if (smallest_long != 1) {
-        // - Log[n] for n >= 2.
-        substitute = substitute - SymCoef::log_factor(ctx, smallest_long);
+        smallest_is_one = smallest_long == 1;
+        if (smallest_long != 1) {
+            // - Log[n] for n >= 2.
+            substitute = substitute - SymCoef::log_factor(ctx, smallest_long);
+        }
     }
     // smallest == 1: Log[1] = 0, so substitute = Pi*I*imPart.
 
@@ -427,11 +673,20 @@ RegulatorSym break_up_contour_sym(const PolyCtx& ctx,
 
             // temp: list of (SymCoef coef, RegKey key).
             RegulatorSym temp;
+            const bool tail_integer =
+                tailWord.empty() || word_all_integer_letters(tailWord);
             const bool tail_numeric =
-                tailWord.empty()
-                || word_all_integer_letters(tailWord)
-                || word_all_numeric_letters(tailWord);
-            if (smallest_long == 1 && tail_numeric) {
+                tail_integer || word_all_numeric_letters(tailWord);
+            // With per-step closure a tail whose letters are not all -1, 0
+            // or 1 takes the ConvertABtoZeroInf path below: zero_one_period
+            // takes integer letters only, and mints an opaque atom, numbered
+            // per process, for an integer outside {-1, 0, 1}.
+            const bool zero_one_tail = smallest_is_one
+                && (per_step_closure_enabled()
+                        ? (tailWord.empty() || word_letters_in_m1_0_1(tailWord))
+                        : tail_numeric);
+            (void)tail_integer;
+            if (zero_one_tail) {
                 // ZeroOnePeriod evaluates to a Rat (mzv-basis); RegKey is empty.
                 // Period-tuples Phase 2: tuple storage of the same value.
                 if (period_tuples_enabled()) {

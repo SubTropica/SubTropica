@@ -228,6 +228,57 @@ inline std::string json_str_field(const std::string& body, const std::string& ke
     return detail::parse_string(body, i);
 }
 
+// Value of the boolean-valued top-level member `key`; absent -> `dflt`, any
+// other JSON type -> error (2026-09-30, find_lr_orders table_only: a member
+// of a nested object, or the string "true", must not select a mode).
+inline bool json_bool_member(const std::string& body, const std::string& key,
+                             bool dflt = false) {
+    size_t i = detail::find_member(body, key);
+    if (i == std::string::npos) return dflt;
+    if (body.compare(i, 4, "true") == 0) return true;
+    if (body.compare(i, 5, "false") == 0) return false;
+    throw std::runtime_error("json: member '" + key + "' is not a boolean");
+}
+
+// Value of the number-valued top-level member `key`; absent -> `dflt`, any
+// other JSON type -> error (2026-12-28, the cg_* operations: time caps, counts).
+inline double json_number_member(const std::string& body, const std::string& key,
+                                 double dflt) {
+    size_t i = detail::find_member(body, key);
+    if (i == std::string::npos) return dflt;
+    const size_t start = i;
+    if (i < body.size() && (body[i] == '-' || body[i] == '+')) ++i;
+    size_t digits = 0;
+    while (i < body.size() && ((body[i] >= '0' && body[i] <= '9') || body[i] == '.' ||
+                               body[i] == 'e' || body[i] == 'E' || body[i] == '-' || body[i] == '+')) {
+        if (body[i] >= '0' && body[i] <= '9') ++digits;
+        ++i;
+    }
+    // what follows the number must end the value: "1.*^-6" is not the number 1
+    if (digits == 0 || (i < body.size() && body[i] != ',' && body[i] != '}' && body[i] != ']' &&
+                        body[i] != ' ' && body[i] != '\t' && body[i] != '\n' && body[i] != '\r'))
+        throw std::runtime_error("json: member '" + key + "' is not a number");
+    try {
+        size_t used = 0;
+        const std::string text = body.substr(start, i - start);
+        const double v = std::stod(text, &used);
+        if (used != text.size())
+            throw std::runtime_error("json: member '" + key + "' is not a number");
+        return v;
+    } catch (const std::logic_error&) {
+        throw std::runtime_error("json: member '" + key + "' is not a number");
+    }
+}
+
+// Raw text of the top-level member `key` (any JSON type, complete); absent -> "".
+inline std::string json_raw_member(const std::string& body, const std::string& key) {
+    size_t i = detail::find_member(body, key);
+    if (i == std::string::npos) return {};
+    const size_t start = i;
+    detail::skip_value(body, i);
+    return body.substr(start, i - start);
+}
+
 // Raw interior text of the array-valued top-level member `key` (between the
 // outer brackets), string-aware; absent -> "".
 inline std::string json_array_interior(const std::string& body, const std::string& key) {

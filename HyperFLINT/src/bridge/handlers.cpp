@@ -35,9 +35,11 @@
 #include "hyperflint/integrator/ctx_probe.hpp"
 #include "hyperflint/integrator/env_flags.hpp"  // iter-77 Track-probe-ctx (cross-domain rule-3)
 #include "hyperflint/integrator/hyper_int.hpp"
+#include "hyperflint/integrator/transform.hpp"  // read_dropped_nonlinear_count (v2 diagnostic)
 #include "hyperflint/integrator/integration_step.hpp"  // NarrowCtxTooNarrow
 #include "hyperflint/integrator/lr_search.hpp"
 #include "hyperflint/integrator/regularize.hpp"
+#include "hyperflint/integrator/step_dump.hpp"  // MPL program item 5: resume plan
 #include "hyperflint/integrator/step_strategy.hpp"  // Track 6.5 wire-in iter-40
 #include "hyperflint/reduce/mzv_reduce.hpp"             // clear_rhs_cache
 #include "hyperflint/core/period_table.hpp"             // period_powers emission (Phase 2)
@@ -46,7 +48,9 @@
 #include "hyperflint/runtime/mem_budget.hpp"            // issue #52 round 4: HF_MEM_BUDGET_MB fuse
 #include "hyperflint/runtime/env_flags.hpp"             // HF_FLAG_NARROW_CTX (iter-69)
 
+#include <algorithm>  // std::sort (table_only subset order)
 #include <atomic>
+#include <filesystem>
 #include <chrono>
 #include <cmath>
 #include <cstdio>
@@ -63,6 +67,8 @@
 #include <string>
 #include <sys/stat.h>
 #include <unistd.h>
+#include <unordered_map>
+#include <unordered_set>
 #include <vector>
 
 // Track 8.1 (iter-43): defensive fallback so handlers.cpp still
@@ -772,6 +778,27 @@ std::string find_lr_orders(const std::string& body) {
                 return error_json("inadmissible symbol name '" + bad + "' in verify_order");
         }
 
+        // TABLE mode (2026-09-30, STCGTable): optional "table_only":true.
+        // Return the search's subset reduction table (letters after
+        // integrating out every subset of xvars; lr_search::reduction_table)
+        // and SKIP the search, as verify_order does.  The table is the
+        // search's own Step A, so the search-only fields have no effect on it
+        // (algebraic_letters, carry_discharge, score_prune_factor are
+        // ignored; HF_EULER_FILTER is not applied).  "table_complete":true
+        // turns the predicted-cost fuse off for the table.  Both are read
+        // structurally (top-level booleans only); fields that would come
+        // back silently empty or ignored are refused instead.
+        const bool table_requested =
+            hyperflint::jsonmin::json_bool_member(body, "table_only");
+        const bool table_complete =
+            hyperflint::jsonmin::json_bool_member(body, "table_complete");
+        if (table_complete && !table_requested)
+            return error_json("table_complete requires table_only");
+        if (table_requested && verify_requested)
+            return error_json("table_only and verify_order are mutually exclusive");
+        if (table_requested && emit_sings)
+            return error_json("emit_sings is a search-mode field; not supported with table_only");
+
         // Value-initialize (2026-06-20): in VERIFY-ORDER mode
         // find_lr_orders is NOT called, so `result` is never assigned.
         // LrResult's only scalar WITHOUT a default member initializer is
@@ -784,9 +811,13 @@ std::string find_lr_orders(const std::string& body) {
         // runs the NSDMIs) so verify-mode emits score:null, nolr:false.
         hyperflint::lr_search::LrResult result{};
         hyperflint::lr_search::OrderVerifyResult verify_res;
+        hyperflint::lr_search::ReductionTable table;
         double compute_s = 0.0;
         auto t0 = std::chrono::steady_clock::now();
-        if (verify_requested) {
+        if (table_requested) {
+            table = hyperflint::lr_search::reduction_table(
+                group_polys, xvar_indices, table_complete);
+        } else if (verify_requested) {
             std::vector<size_t> order_idx;
             order_idx.reserve(verify_order_names.size());
             for (const auto& v : verify_order_names)
@@ -870,23 +901,26 @@ std::string find_lr_orders(const std::string& body) {
         // defensive belt-and-braces over the value-init: it guarantees the
         // verify-mode envelope never carries a search-shaped score even if
         // the default ever changes.  The non-verify path is unchanged.
-        if (verify_requested || result.nolr() || !std::isfinite(result.score)) {
+        if (verify_requested || table_requested || result.nolr() ||
+            !std::isfinite(result.score)) {
             o << "null";
         } else {
             o << result.score;
         }
         o << ",\"nolr\":"
-          << ((!verify_requested && result.nolr()) ? "true" : "false")
+          << ((!verify_requested && !table_requested && result.nolr())
+                  ? "true" : "false")
           // Issue #52 round 5: a finite score_prune_factor discards
           // subsets, so a NOLR verdict from a pruned search is NOT a
           // proof that no reducible order exists.  false = the DP
           // actually pruned something; true = exhaustive (or verify mode).
           << ",\"search_complete\":"
-          << ((verify_requested || result.search_complete) ? "true" : "false")
+          << ((verify_requested || table_requested || result.search_complete)
+                  ? "true" : "false")
           // Issue #52 round 6: parent reduction paths skipped by the
           // predicted-cost fuse (0 unless HF_LR_MAX_STEP_COST acted).
           << ",\"search_skipped_paths\":"
-          << (verify_requested ? 0 : result.skipped_paths)
+          << ((verify_requested || table_requested) ? 0 : result.skipped_paths)
           << ",\"strategy\":\"" << strategy_name << "\""
           << ",\"timing_compute_s\":" << compute_s
           << ",\"nXVars\":" << xvars.size()
@@ -979,6 +1013,88 @@ std::string find_lr_orders(const std::string& body) {
               << ",\"verify_reason\":\""
               << json_escape(verify_res.inconclusive_reason) << "\""
               << ",\"verify_skipped_paths\":" << verify_res.skipped_paths;
+        }
+        // TABLE response (2026-09-30): present only when the request carried
+        // "table_only":true.  Letters are interned once in "table_polys" by
+        // their canonical proportionality form (Poly::canonical_prop_form, the
+        // dedup key of the search), so one letter has one representative
+        // across all subsets; "table" lists every computed subset (by size,
+        // then by bitmask; bit b <-> xvars[b]) with per-group 0-based ids,
+        // numeric entries dropped and duplicates collapsed; a row carries
+        // "loosened":true when a reduction step into it or into an ancestor
+        // was refused by the predicted-cost fuse (its entry may then hold
+        // extra letters).  table_missing counts subsets absent because the
+        // fuse refused every parent step into them.
+        if (table_requested) {
+            std::vector<uint64_t> keys;
+            keys.reserve(table.sets.size());
+            for (const auto& kv : table.sets) keys.push_back(kv.first);
+            const auto popcount = [](uint64_t v) {
+                int c = 0;
+                for (; v != 0; v &= v - 1) ++c;
+                return c;
+            };
+            std::sort(keys.begin(), keys.end(), [&](uint64_t a, uint64_t b) {
+                const int pa = popcount(a), pb = popcount(b);
+                return pa != pb ? pa < pb : a < b;
+            });
+            std::unordered_map<std::string, size_t> id_of;
+            std::vector<std::string> letters;
+            std::ostringstream rows;
+            for (size_t k = 0; k < keys.size(); ++k) {
+                const uint64_t bits = keys[k];
+                if (k) rows << ",";
+                rows << "{\"vars\":[";
+                bool first_var = true;
+                for (size_t b = 0; b < xvars.size(); ++b) {
+                    if (!(bits & (1ull << b))) continue;
+                    if (!first_var) rows << ",";
+                    first_var = false;
+                    rows << "\"" << json_escape(xvars[b]) << "\"";
+                }
+                rows << "],\"groups\":[";
+                const auto& per_group = table.sets.at(bits);
+                for (size_t g = 0; g < per_group.size(); ++g) {
+                    if (g) rows << ",";
+                    rows << "[";
+                    std::unordered_set<size_t> seen;
+                    bool first_id = true;
+                    for (const auto& p : per_group[g]) {
+                        const auto* pctx = p.ctx().raw();
+                        if (fmpq_mpoly_is_zero(p.raw(), pctx)) continue;
+                        if (fmpq_mpoly_is_fmpq(p.raw(), pctx)) continue;
+                        std::string key = p.canonical_prop_form().to_string();
+                        auto it = id_of.find(key);
+                        size_t id;
+                        if (it == id_of.end()) {
+                            id = letters.size();
+                            id_of.emplace(key, id);
+                            letters.push_back(std::move(key));
+                        } else {
+                            id = it->second;
+                        }
+                        if (!seen.insert(id).second) continue;
+                        if (!first_id) rows << ",";
+                        first_id = false;
+                        rows << id;
+                    }
+                    rows << "]";
+                }
+                rows << "]";
+                if (table.loosened.count(bits)) rows << ",\"loosened\":true";
+                rows << "}";
+            }
+            const size_t n_subsets_total = size_t{1} << xvars.size();
+            o << ",\"table_polys\":[";
+            for (size_t i = 0; i < letters.size(); ++i) {
+                if (i) o << ",";
+                o << "\"" << json_escape(letters[i]) << "\"";
+            }
+            o << "],\"table\":[" << rows.str() << "]"
+              << ",\"table_subsets\":" << keys.size()
+              << ",\"table_missing\":" << (n_subsets_total - keys.size())
+              << ",\"table_loosened\":" << table.loosened.size()
+              << ",\"table_skipped_paths\":" << table.skipped_paths;
         }
         o << "}";
         return o.str();
@@ -1695,6 +1811,91 @@ std::string linear_factors(const std::string& body) {
 
 // ---------- hyperflint_sym ----------
 
+std::string merge_dumps(const std::string& body) {
+    try {
+        const auto paths = json_str_array(body, "dumps");
+        const auto minus = json_str_array(body, "minus");
+        const bool partial = hyperflint::jsonmin::json_bool_member(body, "partial", false);
+        std::optional<hyperflint::PolyCtx> ctx;
+        hyperflint::StepDumpHeader header;
+        hyperflint::RegulatorSym merged =
+            hyperflint::merge_step_dumps(paths, minus, partial, ctx, header);
+        const std::string write = json_str_field(body, "write");
+        if (!write.empty() && partial) {
+            throw std::runtime_error("merge_dumps: a partial sum is not written as a dump");
+        }
+        if (!write.empty()) hyperflint::write_step_dump(write, *ctx, header, merged);
+        std::ostringstream o;
+        o << "{\"op\":\"merge_dumps\",\"kind\":\"" << json_escape(header.kind)
+          << "\",\"step\":" << header.step << ",\"n_terms\":" << merged.size()
+          << ",\"result\":" << emit_regulator_sym(merged) << ",\"vars\":[";
+        for (size_t i = 0; i < header.ctx_vars.size(); ++i) {
+            if (i) o << ",";
+            o << "\"" << json_escape(header.ctx_vars[i]) << "\"";
+        }
+        o << "]}";
+        return o.str();
+    } catch (const std::exception& e) {
+        return error_json_op("merge_dumps", e.what());
+    }
+}
+
+// MPL program, item 5: the "resume" member of a hyperflint request,
+//   "resume": {"dump": <path>, "shard": r, "shards": S, "until_step": j,
+//              "write": <path>}
+// (integrator/step_dump.hpp); nullopt when absent.
+std::optional<hyperflint::StepResumePlan> parse_resume_plan(const std::string& body) {
+    namespace d = hyperflint::jsonmin::detail;
+    const size_t at = d::find_member(body, "resume");
+    if (at == std::string::npos) return std::nullopt;
+    size_t end = at;
+    d::skip_value(body, end);
+    const std::string obj = body.substr(at, end - at);
+    auto number = [&](const std::string& key, long dflt) -> long {
+        const size_t k = d::find_member(obj, key);
+        if (k == std::string::npos) return dflt;
+        size_t e = k;
+        d::skip_value(obj, e);
+        const std::string t = obj.substr(k, e - k);
+        if (t.empty() || t.find_first_not_of("0123456789") != std::string::npos
+            || t.size() > 9) {
+            throw std::runtime_error("resume: \"" + key + "\" must be a non-negative integer");
+        }
+        return std::stol(t);
+    };
+    hyperflint::StepResumePlan plan;
+    plan.dump = json_str_field(obj, "dump");
+    plan.write = json_str_field(obj, "write");
+    const long shard = number("shard", 0), shards = number("shards", 1);
+    const long until = number("until_step", -1);
+    if (plan.dump.empty()) throw std::runtime_error("resume: needs \"dump\"");
+    if (shards < 1 || shard < 0 || shard >= shards) {
+        throw std::runtime_error("resume: shard must lie in [0, shards)");
+    }
+    if (until >= 0 && plan.write.empty()) {
+        throw std::runtime_error("resume: \"until_step\" needs \"write\"");
+    }
+    if (!plan.write.empty()
+        && std::filesystem::weakly_canonical(plan.write)
+               == std::filesystem::weakly_canonical(plan.dump)) {
+        throw std::runtime_error("resume: \"write\" must not be the dump it resumes from");
+    }
+    plan.shard = static_cast<size_t>(shard);
+    plan.shards = static_cast<size_t>(shards);
+    if (until >= 0) plan.until_step = static_cast<size_t>(until);
+    return plan;
+}
+
+// Sets the request's resume plan for the lifetime of the handler call.
+struct ResumePlanScope {
+    explicit ResumePlanScope(std::optional<hyperflint::StepResumePlan> p) {
+        hyperflint::set_step_resume_plan(std::move(p));
+    }
+    ~ResumePlanScope() { hyperflint::set_step_resume_plan(std::nullopt); }
+    ResumePlanScope(const ResumePlanScope&) = delete;
+    ResumePlanScope& operator=(const ResumePlanScope&) = delete;
+};
+
 std::string hyperflint_sym(const std::string& body) {
     // Issue #52 round 4: arm/disarm the HF_MEM_BUDGET_MB fuse for this
     // request (re-reads env + clears the trip flag; mirrors LrBudget's
@@ -1835,6 +2036,10 @@ std::string hyperflint_sym(const std::string& body) {
         // PolyCtx address cannot collide with a freshly-allocated
         // PolyCtx at the same heap address.
         hyperflint::clear_ctx_has_no_lhs_cache();
+        // MPL program Q1: the per-thread memo of minted periods holds one
+        // request at most, so the in-process dylib does not grow with
+        // every face of a session.
+        hyperflint::clear_mint_period_memo();
 
         std::string data_path = resolve_mzv_data_path(body);
         // Phase γ.2: cached MZV reduction table.  First call loads;
@@ -2205,7 +2410,25 @@ std::string hyperflint_sym(const std::string& body) {
             }
         }
 
+        // MPL program, item 5: resume from a step dump. A shard's pole bins
+        // need not vanish when the sum's do, so sharded runs cannot check
+        // divergences, and a lazily split input has one state per addend.
+        std::optional<hyperflint::StepResumePlan> resume_plan = parse_resume_plan(body);
+        if (resume_plan && resume_plan->shards > 1 && check_div) {
+            return error_json_op("hyperflint",
+                "resume: a sharded run cannot check divergences");
+        }
+        if ((resume_plan || !hyperflint::step_dump_dir().empty())
+            && addend_inputs.size() > 1) {
+            return error_json_op("hyperflint",
+                "step dumps and resume do not support HF_LAZY_SUM inputs");
+        }
+        ResumePlanScope resume_scope(resume_plan);
+
         try {
+            // v2 diagnostic: count the nonlinear factors that
+            // transform_word skips during this request.
+            hyperflint::reset_dropped_nonlinear_count();
             auto _bench_t0 = std::chrono::steady_clock::now();
             hyperflint::RegulatorSym out;
             if (addend_inputs.size() == 1) {
@@ -2262,17 +2485,44 @@ std::string hyperflint_sym(const std::string& body) {
                           << "\n";
             }
             std::ostringstream o;
-            o << "{\"op\":\"hyperflint\",\"result\":"
-              << (canonical_emission
-                      ? emit_regulator_sym_canonical(out)
-                      : emit_regulator_sym(out))
-              << ",\"timing_compute_s\":" << compute_s
+            if (resume_plan && resume_plan->until_step) {
+                // A run that stopped after a step has no result: it wrote the
+                // state before the next step (integrator/step_dump.hpp).
+                o << "{\"op\":\"hyperflint\",\"state_written\":\""
+                  << json_escape(resume_plan->write) << "\"";
+            } else {
+                o << "{\"op\":\"hyperflint\",\"result\":"
+                  << (canonical_emission
+                          ? emit_regulator_sym_canonical(out)
+                          : emit_regulator_sym(out));
+            }
+            o << ",\"timing_compute_s\":" << compute_s
               << ",\"vars\":[";
             for (size_t i = 0; i < vars.size(); ++i) {
                 if (i) o << ",";
                 o << "\"" << json_escape(vars[i]) << "\"";
             }
             o << "]";
+            // v2 diagnostic: the number of nonlinear factors skipped by
+            // transform_word in this request.  Emitted on every success,
+            // so that the caller can tell a count of zero from an engine
+            // without the counter, and with the operator memo on or off
+            // alike (the operator-memo test requires byte-identical
+            // responses in the two modes).  With the memo on, a transform
+            // memoized by an EARLIER request of the same process is not
+            // counted again; a caller that keeps the engine in process
+            // must not trust a zero then (see transform.hpp).
+            o << ",\"dropped_nonlinear_factors\":"
+              << hyperflint::read_dropped_nonlinear_count();
+            if (resume_plan) {
+                o << ",\"resumed\":{\"dump\":\"" << json_escape(resume_plan->dump)
+                  << "\",\"shard\":" << resume_plan->shard
+                  << ",\"shards\":" << resume_plan->shards;
+                if (resume_plan->until_step) {
+                    o << ",\"until_step\":" << *resume_plan->until_step;
+                }
+                o << "}";
+            }
             // Phase 7-vi-b: emit the algebraic-letter table when the
             // caller turned it on.  Always emit (even if empty) so the
             // Mma-side parser has a stable response shape.

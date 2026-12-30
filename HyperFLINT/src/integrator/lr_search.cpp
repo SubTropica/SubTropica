@@ -1455,10 +1455,18 @@ LrResult find_lr_orders(
 // DEFAULT-mode set_table exactly.  Mirrors the Step-A loop in find_lr_orders;
 // the two MUST stay in sync (cross-checked by the multi-group regression
 // fixture and notes/verify_multigroup_bug/verify_sweep.py).
+// The two optional arguments serve reduction_table (2026-09-30) and leave the
+// verify call untouched: `loosened_out` collects the subsets whose entry may
+// carry extra letters because a path into them, or into an ancestor, was
+// skipped by the predicted-cost fuse; `time_checkpoints` checks the time
+// budget once per subset, which st_fubini_lr's own entry check misses when a
+// group is empty.
 static std::unordered_map<uint64_t, std::vector<std::vector<Poly>>>
 build_lr_set_table(const std::vector<std::vector<Poly>>& group_polys,
                    const std::vector<size_t>& xvar_indices,
-                   size_t* skipped_paths_out) {
+                   size_t* skipped_paths_out,
+                   std::unordered_set<uint64_t>* loosened_out = nullptr,
+                   bool time_checkpoints = false) {
     const size_t G = group_polys.size();
     const size_t n = xvar_indices.size();
     std::unordered_map<uint64_t, std::vector<std::vector<Poly>>> set_table;
@@ -1471,27 +1479,32 @@ build_lr_set_table(const std::vector<std::vector<Poly>>& group_polys,
     set_table[0] = group_polys;
     for (size_t size = 1; size <= n; ++size) {
         for (uint64_t bits : subsets_of_size(n, size)) {
+            if (time_checkpoints) g_lr_budget.check_time("reduction table subset loop");
             std::vector<std::vector<Poly>> set_for_bits(G);
             bool subset_unreachable = false;
+            bool loose = false;  // only read when loosened_out != nullptr
             for (size_t g = 0; g < G; ++g) {
                 std::vector<std::vector<Poly>> preTable;
                 preTable.reserve(size);
                 for (size_t bit = 0; bit < n; ++bit) {
                     if (!(bits & (1ull << bit))) continue;
                     const uint64_t prev_bits = bits ^ (1ull << bit);
-                    if (unreachable.count(prev_bits)) continue;
+                    if (unreachable.count(prev_bits)) { loose = true; continue; }
                     auto it = set_table.find(prev_bits);
                     if (it == set_table.end())
                         throw std::runtime_error(
-                            "verify_order_is_lr: missing parent subset state");
+                            "build_lr_set_table: missing parent subset state");
+                    if (loosened_out != nullptr && loosened_out->count(prev_bits))
+                        loose = true;
                     try {
                         preTable.push_back(
                             st_fubini_lr(it->second[g], xvar_indices[bit], nullptr));
                     } catch (const LrStepTooLarge& e) {
                         ++skipped_paths;
+                        loose = true;
                         if (g_lr_trace.level > 0) {
                             std::fprintf(stderr,
-                                "[lrtrace] verify: skipped parent path bits=%llx "
+                                "[lrtrace] set table: skipped parent path bits=%llx "
                                 "pivot=%zu: %s\n",
                                 static_cast<unsigned long long>(bits),
                                 xvar_indices[bit], e.what());
@@ -1504,11 +1517,43 @@ build_lr_set_table(const std::vector<std::vector<Poly>>& group_polys,
                 set_for_bits[g] = intersect_proportional(preTable);
             }
             if (subset_unreachable) { unreachable.insert(bits); continue; }
+            if (loose && loosened_out != nullptr) loosened_out->insert(bits);
             set_table[bits] = std::move(set_for_bits);
         }
     }
     if (skipped_paths_out != nullptr) *skipped_paths_out = skipped_paths;
     return set_table;
+}
+
+ReductionTable reduction_table(
+    const std::vector<std::vector<Poly>>& group_polys,
+    const std::vector<size_t>& xvar_indices,
+    bool complete) {
+    if (xvar_indices.size() > kReductionTableMaxVars) {
+        throw std::runtime_error(
+            "reduction_table: " + std::to_string(xvar_indices.size()) +
+            " integration variables exceed the table cap of " +
+            std::to_string(kReductionTableMaxVars) + " (2^n subsets)");
+    }
+    // st_fubini_lr is driven directly (header contract): fresh memos, trace,
+    // and budget, so a deadline from an earlier call in the same process
+    // cannot fire here.  HF_LR_TRACE is honored as in find_lr_orders.
+    reset_lr_memos();
+    {
+        const char* tr_env = std::getenv("HF_LR_TRACE");
+        g_lr_trace = LrTrace{};
+        if (tr_env != nullptr && *tr_env != '\0' && std::strcmp(tr_env, "0") != 0)
+            g_lr_trace.level = std::atoi(tr_env) >= 2 ? 2 : 1;
+    }
+    // The search's budget and fuse defaults (the fuse is on whenever the time
+    // budget is, as in every SubTropica search); `complete` turns the fuse
+    // off so that no reduction step is skipped.
+    reset_lr_budget();
+    if (complete) g_lr_budget.max_step_cost = 0.0;
+    ReductionTable t;
+    t.sets = build_lr_set_table(group_polys, xvar_indices, &t.skipped_paths,
+                                &t.loosened, /*time_checkpoints=*/true);
+    return t;
 }
 
 OrderVerifyResult verify_order_is_lr(

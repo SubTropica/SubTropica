@@ -31,6 +31,14 @@ namespace handlers {
 // whether to append a newline / push to stdout.
 std::string find_lr_orders(const std::string& body);
 
+// MPL program, item 5: {"op":"merge_dumps","dumps":[<path>, ...],
+// "minus":[<path>, ...], "partial": bool, "write": <path>} (all but "dumps"
+// optional) sums the states or results of step dumps, less those under
+// "minus" (integrator/step_dump.hpp), and returns them as a hyperflint
+// result, with the kind and step of the dumps. Shards must cover their
+// source exactly unless "partial" is true; "write" also writes the sum.
+std::string merge_dumps(const std::string& body);
+
 // Doppio-port phase 3 bridge op (2026-06-06): the projective Cheng-Wu
 // GAUGE SCAN with Doppio keep rules (lr_scan::find_lr_orders_scan).
 // Request shape:

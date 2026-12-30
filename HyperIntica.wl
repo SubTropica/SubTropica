@@ -136,7 +136,10 @@ $HyperIntroduceAlgebraicLetters::usage = "If True, LinearFactors[p, var] introdu
 $HyperAlgebraicLetterCounter::usage = "Monotone counter for algebraic letters introduced by LinearFactors when $HyperIntroduceAlgebraicLetters is True. Reset with ClearAlgebraicLetters[].";
 $HyperAlgebraicLetterTable::usage = "Association mapping each algebraic-letter index i to a metadata record with keys Polynomial, Variable, LC, Sum, Product, Discriminant, WmValue, WpValue.";
 ClearAlgebraicLetters::usage = "ClearAlgebraicLetters[] resets $HyperAlgebraicLetterCounter and $HyperAlgebraicLetterTable.";
-GetAlgebraicBackSubRules::usage = "GetAlgebraicBackSubRules[] returns rules {Wm[i] -> r_minus, Wp[i] -> r_plus} for every letter i in $HyperAlgebraicLetterTable.";
+GetAlgebraicBackSubRules::usage = "GetAlgebraicBackSubRules[] returns rules {Wm[i] -> r_minus, Wp[i] -> r_plus} for every letter i in $HyperAlgebraicLetterTable, the table of the most recent integration.  GetAlgebraicBackSubRules[expr] returns the rules that belong to expr, a result of any integration of this session or a part of one: every integration numbers its letters from 1, so the letters of an earlier result are not those of the table.";
+GetAlgebraicBackSubRules::unknown = "The expression is not a recorded result of this session, and the letters Wm[i], Wp[i] in it have different roots in different results.  The rules are those of the last integration.";
+GetAlgebraicBackSubRules::ambiguous = "The expression could belong to `1` results of this session whose letters Wm[i], Wp[i] have the same numbers and different roots.  The rules are those of the most recent one.";
+RememberAlgebraicLetters::usage = "RememberAlgebraicLetters[expr, rules] records that the letters Wm[i], Wp[i] of expr have the roots given by rules, for a later GetAlgebraicBackSubRules[expr], and returns expr.  STIntegrate calls it with every result that has letters.";
 SimplifyWithVieta::usage = "SimplifyWithVieta[expr] reduces expr to at-most-linear form in each Wm[i], Wp[i] pair via Wm*Wp -> product, Wm^2 -> s*Wm - p, etc. Symmetric combinations collapse to rational expressions; antisymmetric residues keep Wm[i] - Wp[i].";
 CanonicalizeAlgebraicLetters::usage = "CanonicalizeAlgebraicLetters[results_:None] prunes $HyperAlgebraicLetterTable to indices that actually appear in `results` (when given), dedupes survivors up to the mirror-swap equivalence Sort[{Together[WmValue], Together[WpValue]}], renumbers survivors 1..k consecutively (mutating the table in place), and returns a rule list {Wm[old] -> Wm[new], Wp[old] -> Wp[new], ...} (or the swapped pair when the group's survivor used the opposite sign convention) to apply to any expression carrying the letters. Pass the final result so that Fubini-intermediate letters that cancelled in the end are dropped from the on-disk metadata.";
 Wm::usage = "Wm[i] is the i-th algebraic root letter with the '-Sqrt' branch; introduced by LinearFactors[] when $HyperIntroduceAlgebraicLetters is True. Metadata in $HyperAlgebraicLetterTable[i].";
@@ -3050,6 +3053,50 @@ GetAlgebraicBackSubRules[] := Flatten @ KeyValueMap[
   {Wm[#1] -> #2["WmValue"], Wp[#1] -> #2["WpValue"]} &,
   $HyperAlgebraicLetterTable]
 
+(* The letters of an earlier result.  Every integration clears the table and numbers its
+   letters from 1, so Wm[1] of an earlier result is undefined after the next integration, or
+   means another root.  The archive keeps the rules of the last 200 results with letters.  A
+   result, its Normal form and its coefficients are recognized by their hashes.  Another
+   expression is taken for a part of the only recorded result, or of the only group of
+   results with the same roots, that contains all its functions with letters. *)
+$algebraicLetterArchive = {};
+lettersIn[expr_] := Union[Cases[expr, (Wm | Wp)[_], {0, Infinity}]];
+letterFunctionHashes[expr_] := Union[Hash /@ Union[
+  Cases[expr, h : (_Hlog | _Mpl | _Log | _PolyLog) /; ! FreeQ[h, Wm | Wp], {0, Infinity}]]];
+resultPartHashes[expr_] := Union[Hash /@ Select[
+  Join[{expr}, If[Head[expr] === SeriesData, Prepend[expr[[3]], Normal[expr]], {}]], ! FreeQ[#, Wm | Wp] &]];
+
+RememberAlgebraicLetters[expr_, rules_List] := (
+  If[rules =!= {} && ! FreeQ[expr, Wm | Wp],
+    With[{parts = resultPartHashes[expr]},
+      $algebraicLetterArchive = Take[Prepend[
+        Select[$algebraicLetterArchive, #["Parts"] =!= parts || #["Rules"] =!= rules &],
+        <|"Parts" -> parts, "Functions" -> letterFunctionHashes[expr], "Rules" -> rules|>], UpTo[200]]]];
+  expr)
+
+GetAlgebraicBackSubRules[expr_] := GetAlgebraicBackSubRules[expr, GetAlgebraicBackSubRules[]]
+(* default: the rules for an expression that the archive does not explain *)
+GetAlgebraicBackSubRules[expr_, default_List] := Module[
+  {letters = lettersIn[expr], hash = Hash[expr], functions, known, distinct, last},
+  If[letters === {}, Return[default]];
+  distinct[entries_] := DeleteDuplicates[Select[#["Rules"], MemberQ[letters, First[#]] &] & /@ entries];
+  known = Select[$algebraicLetterArchive, MemberQ[#["Parts"], hash] &];
+  If[known =!= {},
+    If[Length[distinct[known]] > 1, Message[GetAlgebraicBackSubRules::ambiguous, Length[distinct[known]]]];
+    Return[First[known]["Rules"]]];
+  functions = letterFunctionHashes[expr];
+  (* an expression that the archive does not explain has the letters of the last integration;
+     with other roots for the same letters in the archive this can be wrong *)
+  last := (If[Length[distinct[Select[$algebraicLetterArchive, SubsetQ[#["Rules"][[All, 1]], letters] &]]] > 1,
+     Message[GetAlgebraicBackSubRules::unknown]]; default);
+  If[functions === {}, Return[last]];
+  known = Select[$algebraicLetterArchive,
+    SubsetQ[#["Rules"][[All, 1]], letters] && SubsetQ[#["Functions"], functions] &];
+  Switch[Length[distinct[known]],
+    0, last,
+    1, First[known]["Rules"],
+    _, Message[GetAlgebraicBackSubRules::ambiguous, Length[distinct[known]]]; First[known]["Rules"]]]
+
 (* STShowAlgebraicLetters[]: pretty inspection of $HyperAlgebraicLetterTable.
    Usage: after STIntegrate[..., "FindRoots" -> True] returns a SeriesData that
    contains Wm[i]/Wp[i] atoms, call STShowAlgebraicLetters[] to see the
@@ -3291,7 +3338,8 @@ STPartialFractions[f_, var_, opts:OptionsPattern[]] := Module[
         "Polynomial" -> fac[[1]],
         "Variable"   -> var,
         "Degree"     -> Exponent[fac[[1]], var],
-        "Fatal"      -> ($NoAlgebraicRootsContributions =!= True)
+        "Fatal"      -> ($NoAlgebraicRootsContributions =!= True),
+        "Site"       -> "PartialFractions"   (* SubTropica v2 reads this: the fraction is set to zero below *)
       |>;
       If[$NoAlgebraicRootsContributions === True && TrueQ[$HyperWarnZeroed],
         Message[LinearFactors::zeroed, var]
@@ -5175,9 +5223,19 @@ Clear[HyperIntica];
    per-face integrations) pass "EvaluatePeriodsQ" -> True. *)
 Options[HyperIntica] = {"Monitor" -> False, "EvaluatePeriodsQ" -> False};
 
+(* A single list of three symbols is a list of three integration variables (the original
+   HyperInt syntax) if f depends on all three, and "the first from the second to the third"
+   otherwise.  Before 2026-12-28 the Integrate-style rule took every such list, and
+   HyperIntica[1/((1+p)^2 (1+q)^2 (1+r)^2), {p, q, r}] integrated p from q to r without a
+   message (side finding 20 of SubTropica v2).  An integral over x from a to b whose
+   integrand depends on the symbols a and b is written HyperIntica[f, {x -> {a, b}}]. *)
+hyperVariableTripleQ[f_, {hvA_Symbol, hvB_Symbol, hvC_Symbol}] :=
+    ! NumericQ[hvB] && ! NumericQ[hvC] && ! FreeQ[f, hvA] && ! FreeQ[f, hvB] && ! FreeQ[f, hvC];
+hyperVariableTripleQ[___] := False;
+
 (* Integrate-style: HyperIntica[f, {x,0,1}, {y,0,Infinity}, ...] *)
 HyperIntica[f_, limits__List, opts:OptionsPattern[]] /;
-    AllTrue[{limits}, MatchQ[#, {_Symbol, _, _}]&] :=
+    AllTrue[{limits}, MatchQ[#, {_Symbol, _, _}]&] && ! hyperVariableTripleQ[f, limits] :=
     HyperInt[f,
         (#[[1]] -> {#[[2]], #[[3]]})& /@ {limits},
         "EvaluatePeriodsQ" -> OptionValue[HyperIntica, {opts}, "EvaluatePeriodsQ"],

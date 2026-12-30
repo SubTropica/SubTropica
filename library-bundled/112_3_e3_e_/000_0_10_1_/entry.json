@@ -54,7 +54,16 @@
       "findRoots": false,
       "byteCount": 2120,
       "resultDataId": "b75e0052f9c77af9",
-      "resultTeXPreview": "-\\frac{M^{-2}}{2 \\varepsilon^2}+\\frac{i \\pi  M^{-2}-\\frac{M^{-2}}{2}+M^{-2} \\log \\left(M^2\\right)}{\\varepsilon}+\\frac{1}{2} M^{-2} \\left(-2 \\log ^2\\left(M^2\\right)-4 i \\pi  \\log \\left(M^2\\right)+2 \\log \\left(M^2\\right)+\\zeta(2)+2 \\pi ^2+2 i \\pi -3\\right)+O\\left(\\varepsilon^1\\right)"
+      "resultTeXPreview": "\\varepsilon^{-2}\\colon -\\frac{M^{-2}}{2} \\\\ \\varepsilon^{-1}\\colon -\\frac{M^{-2}}{2}-i \\pi  M^{-2}+M^{-2} \\log \\left(M^2\\right) \\\\ \\varepsilon^{0}\\colon \\frac{1}{2} M^{-2} \\left(-2 \\log ^2\\left(M^2\\right)+4 i \\pi  \\log \\left(M^2\\right)+2 \\log \\left(M^2\\right)+\\zeta(2)+2 \\pi ^2-2 i \\pi -3\\right)",
+      "structural": {
+        "corrections": [
+          {
+            "date": "2026-10-31",
+            "action": "result_conjugated",
+            "note": "The stored result was the complex conjugate of the F - i0 result: a power such as (-MM)^(1-2eps) had been split as (-1)^(1-2eps) MM^(1-2eps), which is the MM - i0 side. Replaced by its complex conjugate (I -> -I), which is real at Euclidean points."
+          }
+        ]
+      }
     },
     {
       "dimension": "6 - 2*eps",
@@ -130,7 +139,16 @@
       "symbolWeight": 2,
       "symbolTerms": 4,
       "resultDataId": "f7536a0ab472989e",
-      "resultTeXPreview": "-\\frac{M^{-2}}{2 \\varepsilon^2}+\\frac{M^{-2} \\left(2 \\log \\left(M^2\\right)+2 i \\pi -1\\right)}{2 \\varepsilon}+\\frac{1}{2} M^{-2} \\left(-2 \\log ^2\\left(M^2\\right)+(2-4 i \\pi ) \\log \\left(M^2\\right)+\\zeta(2)+2 \\pi ^2+2 i \\pi -3\\right)+O\\left(\\varepsilon^1\\right)"
+      "resultTeXPreview": "\\varepsilon^{-2}\\colon -\\frac{M^{-2}}{2} \\\\ \\varepsilon^{-1}\\colon \\frac{1}{2} M^{-2} \\left(2 \\log \\left(M^2\\right)-2 i \\pi -1\\right) \\\\ \\varepsilon^{0}\\colon \\frac{1}{2} M^{-2} \\left(-2 \\log ^2\\left(M^2\\right)+(2+4 i \\pi ) \\log \\left(M^2\\right)+\\zeta(2)+2 \\pi ^2-2 i \\pi -3\\right)",
+      "structural": {
+        "corrections": [
+          {
+            "date": "2026-10-31",
+            "action": "result_conjugated",
+            "note": "The stored result was the complex conjugate of the F - i0 result: a power such as (-MM)^(1-2eps) had been split as (-1)^(1-2eps) MM^(1-2eps), which is the MM - i0 side. Replaced by its complex conjugate (I -> -I), which is real at Euclidean points."
+          }
+        ]
+      }
     },
     {
       "resultType": "singularities",

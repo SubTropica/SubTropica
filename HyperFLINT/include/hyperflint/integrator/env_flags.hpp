@@ -195,6 +195,48 @@
 //       same-domain same-family env_flags*.hpp" pattern; *fourth*
 //       extension of this header (after iter-77 Track-probe-ctx,
 //       iter-86 Track-rat-counter, and iter-90 Track-6D-DFS).
+//   HF_FLAG_PER_STEP_CLOSURE (MPL program Phase 1, 2026-10,
+//   Track-contour, n=1)
+//     — src/integrator/integration_step.cpp per_step_closure_enabled(),
+//       a magic-static once-init reader. Default-OFF (the final-step-
+//       only closure of releases up to 1.2.16.1); ON when set to a
+//       non-empty value other than "0": every step's output regulator
+//       is closed with that step's delta, as in HyperInt and
+//       HyperIntica, a key with two or more positive-letter words
+//       stops the run, every positive number counts as a letter on the
+//       contour, a pinch stops the run, and constant key words become
+//       periods where they can (integration_step.hpp,
+//       per_step_closure_enabled).
+//   HF_FLAG_CONTOUR_SIDE_TRACE (MPL program Phase 1, 2026-10,
+//   Track-contour, n=2)
+//     — src/integrator/transform.cpp reglim_word, a magic-static
+//       once-init reader. Default-OFF. ON (non-empty, not "0") prints
+//       one JSON line to stderr for every positive letter that
+//       reglim_word closes: the variable, the letter, minOrder, the
+//       letter it is the limit of, the next-to-leading coefficient and
+//       the side taken from its sign at all variables = 1. Diagnostic
+//       only; results are unchanged.
+//   HF_FLAG_CONTOUR_DELTA_SPLIT (MPL program Phase 1, 2026-10,
+//   Track-contour, n=3)
+//     — src/reduce/break_up_contour.cpp contour_delta(), a magic-static
+//       once-init reader. Default-OFF. ON (non-empty, not "0") names the
+//       contour sign of the step-output closure delta[cl_<var>] and that
+//       of the limits in reglim_word delta[lim_<var>], so that a result
+//       shows which closures its contour signs come from. Diagnostic only.
+//   HF_FLAG_STEP_DUMP (MPL program Phase 1 item 5, 2026-10,
+//   Track-step-dump, n=1)
+//     — src/integrator/step_dump.cpp step_dump_dir(), a magic-static
+//       once-init reader. Default-OFF (unset or empty). Set to a
+//       directory: the driver writes the state before every step k >= 1
+//       to <dir>/step_<k>.jsonl and the result to <dir>/result.jsonl
+//       (format in integrator/step_dump.hpp).
+//   HF_FLAG_DIVCHECK_SERIAL (MPL program Q4, 2026-10, Track-divcheck,
+//   n=1)
+//     — src/integrator/integration_step.cpp check_divergences_pass,
+//       a magic-static once-init reader. Default-OFF: the pass's
+//       per-entry re-runs run in parallel with per-thread bins. ON
+//       (non-empty, not "0") keeps the whole pass serial, as up to
+//       1.2.16.1.
 //   HF_FLAG_USE_GCD (iter-95 Track-gcd-chunk, n=1 of cluster=4)
 //     — src/integrator/gcd_dispatch.cpp gcd_dispatch_enabled()
 //       at line ~181, thread_local-cached reader. Master gate for
@@ -374,6 +416,11 @@
 #define HF_FLAG_SECTION_6D_DFS_THREAD_CAP    std::getenv("HF_SECTION_6D_DFS_THREAD_CAP")
 #define HF_FLAG_QOS_USER_INITIATED           std::getenv("HF_QOS_USER_INITIATED")
 #define HF_FLAG_OMP_PER_TERM_CLOSURE         std::getenv("HF_OMP_PER_TERM_CLOSURE")
+#define HF_FLAG_PER_STEP_CLOSURE             std::getenv("HF_PER_STEP_CLOSURE")
+#define HF_FLAG_CONTOUR_SIDE_TRACE           std::getenv("HF_CONTOUR_SIDE_TRACE")
+#define HF_FLAG_CONTOUR_DELTA_SPLIT          std::getenv("HF_CONTOUR_DELTA_SPLIT")
+#define HF_FLAG_STEP_DUMP                    std::getenv("HF_STEP_DUMP")
+#define HF_FLAG_DIVCHECK_SERIAL              std::getenv("HF_DIVCHECK_SERIAL")
 #define HF_FLAG_USE_GCD                      std::getenv("HF_USE_GCD")
 #define HF_FLAG_USE_GCD_VERBOSE              std::getenv("HF_USE_GCD_VERBOSE")
 #define HF_FLAG_GCD_CHUNK_SIZE               std::getenv("HF_GCD_CHUNK_SIZE")

@@ -38,9 +38,12 @@
 #include "hyperflint/integrator/primitive.hpp"
 #include "hyperflint/integrator/integration_step.hpp"
 #include "hyperflint/integrator/hyper_int.hpp"
+#include "hyperflint/integrator/step_dump.hpp"  // MPL program item 5: merge_dumps
 #include "hyperflint/integrator/lr_search.hpp"
 #include "hyperflint/bridge/env_flags.hpp"  // iter-96 §T7 26th chunk Track-diagnostic-dump partial bridge portion
 #include "hyperflint/bridge/handlers.hpp"
+#include "hyperflint/bridge/json_min.hpp"
+#include "hyperflint/bridge/cg_handlers.hpp"   // stage 9: cg_path, cg_table, cg_search, cg_batch
 #include <cmath>
 #include "hyperflint/series/laurent.hpp"
 #include "hyperflint/reduce/mzv_reduce.hpp"
@@ -1743,6 +1746,13 @@ static hf::ShuffleList parse_shuffle_list(const hf::PolyCtx& ctx,
 static std::string resolve_mzv_data_path(const std::string& body);
 static std::string emit_regulator_sym(const hf::RegulatorSym& r);
 
+// MPL program, item 5: {"op":"merge_dumps","dumps":[<path>, ...]} (see
+// handlers::merge_dumps).
+int handle_merge_dumps(const std::string& body) {
+    std::cout << hyperflint::handlers::merge_dumps(body) << "\n";
+    return 0;
+}
+
 int handle_hyperflint(const std::string& body) {
     // Phase γ.2: forwards to the transport-neutral handler so both the
     // CLI and the LibraryLink shared library exercise identical logic.
@@ -3171,6 +3181,19 @@ int main(int argc, char** argv) {
             std::cerr << "eval-json: missing \"op\"\n";
             return 1;
         }
+        // stage 9 (2026-12-28): the compatibility-graph reduction.  The operation is the
+        // top-level member "op": the extractor above takes the first "op" in the text,
+        // which in a batch can be that of a nested request.
+        {
+            std::string cg_op;
+            try { cg_op = hyperflint::jsonmin::json_str_field(body, "op"); } catch (const std::exception&) {}
+            if (cg_op == "cg_batch") return hyperflint::handlers::cg_batch(body, stdout);
+            if (cg_op == "cg_path" || cg_op == "cg_table" || cg_op == "cg_search" ||
+                cg_op == "cg_step" || cg_op == "cg_canon") {
+                std::cout << hyperflint::handlers::cg_request(body) << "\n";
+                return 0;
+            }
+        }
         try {
             if (op == "factor")                 return handle_factor(body);
             if (op == "discriminant")           return handle_discriminant(body);
@@ -3223,6 +3246,7 @@ int main(int argc, char** argv) {
             if (op == "series_expansion")       return handle_series_expansion(body);
             if (op == "integration_step")       return handle_integration_step(body);
             if (op == "hyperflint")             return handle_hyperflint(body);
+            if (op == "merge_dumps")            return handle_merge_dumps(body);
             if (op == "apply_mzv_reductions")   return handle_apply_mzv_reductions(body);
             if (op == "zero_one_period")        return handle_zero_one_period(body);
             if (op == "zero_inf_period")        return handle_zero_inf_period(body);

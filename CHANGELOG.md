@@ -7,7 +7,589 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
-## [Unreleased]
+## [2.0.0] - 2026-12-30
+
+Version 2.0.0 contains the changes of this section and those of the section "Fixes of the
+v1 line since 1.2.16" below it. `TUTORIAL.md` compares the inputs of v1 and v2.
+
+### Added
+- **A plugin for AI coding agents** (`agent-plugin/`, issue 57): a skill, a batch command
+  and a local MCP server with the operations doctor, library search, integration as a job,
+  its status and result, and evaluation at a Euclidean point. Requests are data that the
+  plugin parses itself, and jobs have limits for time, memory and disk space. It needs
+  Python 3.9 and no further Python packages. `agent-plugin/README.md` states what it
+  supports and its limits.
+- **The compatibility-graph reduction in HyperFLINT** (not yet the
+  default). The engine has the reduction that certifies integration orders for the
+  undamped route (`HyperFLINT/src/integrator/cg_reduction.cpp`; operations `cg_path`,
+  `cg_table`, `cg_search`, `cg_batch` of the command-line binary, documented in
+  `HyperFLINT/docs/op-contracts.md`). With the internal switch
+  `` SubTropica`Private`$stCGBackend = "HyperFLINT" `` the route sends its searches and
+  certificates there, the terms of a chart in one process, and the route record names the
+  backend, the binary with its hash, and the numbers of requests sent, answered and
+  fallen back. A request that the engine does not answer goes to the Mathematica module,
+  which stays in the package. An answer that contradicts itself is not used, and one that
+  shows a defect of the engine ends its use for the call. The engine agrees with the
+  Mathematica module on 930 fixture cases graph by graph (`scripts/cg_reference.wl`, ctest
+  `hf-cg-reference-fixtures`), fails that comparison when any of its seven edge clauses is
+  left out, and reproduces the 62 stored table entries of HyperInt. On the way the callers
+  of the reduction were made to fail closed: a score or a certificate counts only in the
+  form that a certified order gives, where before any value other than `Infinity` or
+  `None` would have counted (no case of this was observed).
+- A fresh call with `"SelectFaces"` keeps the damped route, where the indices mean faces:
+  after one message for an integral that would take the undamped route, and with
+  `STIntegrate::undampedstop` under `"Subtraction" -> "Undamped"`. Until now the undamped
+  route integrated the selected terms, took the missing ones for a failed integration,
+  tried two more candidates and then fell back. Terms of the undamped expansion are
+  selected on a resume from `"StopAt" -> "AfterExpansion"`.
+- The prebuilt macOS command-line binary of HyperFLINT links FLINT, GMP and MPFR
+  statically (preset `release-dist`), like the LibraryLink library, so a checkout no longer
+  depends on the FLINT version of Homebrew.
+- **`"Subtraction" -> Automatic | "Damped" | "Undamped"`** on `STIntegrate` and
+  both evaluators selects the subtraction route. Under `Automatic` an
+  integral whose candidate gauges are all finite takes the damped route of
+  v1, unchanged. An integral with a
+  gauge that needs a continuation or has a power divergence takes the
+  undamped route: the gauge and one integration order are fixed first, from
+  the letters of the bulk term alone (depth-first search with the
+  compatibility-graph reduction, then its table over subsets, then
+  HyperFLINT's search with rational and with quadratic letters), every term
+  of the expansion gets a certificate of linear reducibility along that
+  order, and the existing integration stage runs with the order pinned. If
+  no gauge and order pass, the damped route runs after one message.
+  `"Undamped"` forces the undamped route and stops where `Automatic` would
+  fall back; `"Damped"` is the v1 route. `$STLastRoute` holds the record of
+  the last decision: the route, the classes of the gauges, the gauge, the
+  order, the tier, the kind of certificate (`"Proven"`, `"TableOnly"` or
+  `"HyperFLINT"`), the number of terms and the rejected candidates.
+  `"CertifyOrder" -> False` skips the certificates for a user's
+  `"IntegrationOrder"`.
+  The searches of a tier run on the parallel kernels, one per gauge, and
+  HyperFLINT's two search tiers first try every gauge with a short budget.
+  The route keeps its directories and its checkpoint under the problem ID
+  with the suffix `_u`. After a failed integration it clears them and takes
+  the next candidate, at most twice, before the damped route runs. A
+  stored one-loop value is returned only under `Automatic`.
+  Every checkpoint of the route stores its state (gauge, order, rung,
+  certificate), and `"StartAt"` from such a checkpoint resumes on the route
+  along the same order. A resume whose `"Subtraction"`, `"IntegrationOrder"`,
+  `"Gauge"` or `"FindRoots"` contradicts the checkpoint is refused with
+  `STIntegrate::undampedresume`. `"StopAt"` on the route: `"AfterExpansion"`,
+  `"AfterLinearOrder"`, the new `"AfterIntegration"` (the results of the
+  terms stay on disk, and the resume performs the assembly only), and
+  `"AfterMinimalLRCheck"`, which returns the candidates of the search tier
+  per gauge. Immediately before the integration the route checks that every
+  term's directory holds the order of the route restricted to its variables
+  and the letters that were certified, and stops with
+  `STIntegrate::undampedcheck` otherwise.
+- **`STAssembleNumeric[id, point]`** assembles a finished integration in
+  numbers, for results whose symbolic assembly is too large: it evaluates the
+  result of every term on disk with ginsh at a kinematic point, sums them
+  with their prefactors and powers of eps, and returns the series with
+  numerical coefficients. `id` is the checkpoint ID, for example the one
+  returned under `"StopAt" -> "AfterIntegration"`. Every contour symbol
+  `delta[x]` is taken at both signs, and the function fails when the sum
+  depends on a sign beyond `"Tolerance"` (default 10^-10, relative).
+- The record `$STLastRoute` of the undamped route is also written to
+  `checkpoints/<problem ID>.route.m`, and it now holds the numbers of
+  nonlinear factors that the integrator skipped per term, the versions of
+  the HyperFLINT library and command-line binary, and the status of the
+  run. The route requires the command-line binary of the package's own
+  version: with another binary the two HyperFLINT search tiers are off, and
+  with HyperFLINT as the integrator the damped route runs after one message.
+- On the undamped route `"TimeBudget" -> N` is the limit in seconds of each
+  search tier per gauge (the depth-first search, the table, HyperFLINT's two
+  searches). Options of the damped route that have no effect there
+  (`"MethodLR"`, `"LROrderBackend"`, `"IntegrationOrderVerify"`,
+  `"MethodPolysAndPairs"`, `"CheckDivergences" -> True`) are named in one
+  message `STIntegrate::undampedignored` when they are given with another
+  value than their default. A search of the reduction and the certification
+  of a candidate each have a memory limit (2 GB and 4 GB of the kernel's own
+  evaluation).
+- UI: the progress display has the stages of the undamped route, the
+  Execution panel has a "Subtraction" select and the stop value "After
+  integration", and the estimate names the undamped subtraction with its
+  number of terms for an integral that takes it.
+- `STAssembleNumeric` replaces the algebraic letters `Wm[i]`, `Wp[i]` of the
+  term results by their roots (until now it failed on a result with such
+  letters, which the quadratic rung produces beyond the leading orders),
+  evaluates the functions on the parallel kernels when a pool exists
+  (`"Parallel"`), and fails with `STAssembleNumeric::singularterm` at a point
+  where a letter of a result vanishes.
+- On the undamped route the default output simplification does not hand a
+  coefficient of more than 50,000 leaves to `Simplify`, and gives `Simplify`
+  at most 600 s on a smaller one. A larger coefficient is first collected
+  by its functions (`Hlog`, `Log`, `mzv`, `zeta`) with `Together` on their
+  coefficients, and gets `Simplify` if the collected form is within the
+  limit. A coefficient that stays above the limit, or on which `Simplify`
+  does not end in its time, stays collected: the call prints
+  `STIntegrate::undampedlarge`, and `$STLastRoute` counts such coefficients
+  under `"LargeCoefficients"`. A
+  `"SimplifyOutput"` other than `Simplify` is applied as given. (For a
+  two-loop library entry whose integration takes seconds, `Simplify` on the
+  614,555 leaves of its ε⁰ coefficient ended with the kernel exiting within
+  15 minutes.)
+- Letter indices are kept apart across launcher calls. A resume of a partly
+  integrated run with `"FindRoots"` on gave a re-integrated term the indices
+  `Wm[i]`, `Wp[i]` of a term already on disk, with other roots, and the
+  assembly then substituted the wrong root without a message, on both
+  routes. The launcher now starts its indices above those on disk, a merge of
+  letter tables that finds one index with two roots stops with
+  `STIntegrate::lettercollision`, and `STAssembleNumeric` substitutes each
+  term's own roots.
+- On the undamped route an abort of the engine's period conversion
+  (`ZeroInfPeriodAsMpl::contour`: a letter on the integration path) is a
+  failed candidate: the route takes the next candidate, or hands over to the
+  damped route with its one message. It no longer ends the call.
+- **Logarithmically divergent integrals without a continuation (class G)
+  take the undamped route when its search is fast.** Under `Automatic`, a
+  call whose gauges are all finite or of class G runs the depth-first search
+  of the undamped route with one budget of 20 s per call. If the search
+  finds an order with a proven certificate for every term, the integral
+  takes the undamped route (`$STLastRoute` has `"Class" -> "G"` and
+  `"FastPath" -> True`). Otherwise the damped route runs as in v1, without
+  a message. The damped route also keeps every call with a `"StopAt"`
+  value, a resume, a user's `"IntegrationOrder"`, or an option that steers
+  its own order search, gauge choice, faces or resources with a value other
+  than the default (`"FindRoots"`, `"Rationalize"`, `"Carry"`, `"MethodLR"`,
+  `"LROrderBackend"`, `"MethodPolysAndPairs"`, `"SelectFaces"`,
+  `"Parallelization"`, `"ScorePruneFactor"`, `"Heuristic"`,
+  `"MemoryBudget"` and the other scan and search options). `"TimeBudget"`
+  lowers the budget of the search and does not raise it. The certificates
+  of the candidates end at most one more budget later. If the integration
+  on the fast path fails, the damped route follows with one message. After
+  a search without an order or a failed integration, later calls of the
+  session on the same integral go to the damped route directly. The
+  two routes give two expressions with the same value at Euclidean points,
+  where the package verifies its results. Evaluated with principal branches
+  at a physical point, the two expressions can differ. `"Subtraction" ->
+  "Damped"` gives the expression of v1.
+- `STBenchmark` records the subtraction route of each case, stores it in
+  the baseline, and compares a result hash with the baseline's only when
+  both runs took the same route. A baseline without routes counts as one of
+  the damped route.
+- The undamped route accepts a power-divergent ray on a cone that is not
+  simplicial. The term takes the simultaneous coefficient at the depths of
+  all extreme rays and the volume of the whole cone (Theorem 2 of
+  G. Salvatori's note "Subtracting power divergences", 15 December 2026).
+- `STBenchmark` has the option `"Subtraction" -> Automatic | "Damped" |
+  "Undamped"`, which it passes to every symbolic `STIntegrate` case. A run
+  with `"Damped"` or `"Undamped"` never writes the baseline, also under
+  `"UpdateBaseline" -> True`, which it ignores with a message.
+- `scripts/revalidate_library.wl` takes arguments for sweeps of the v2 tree:
+  a run directory (`rundir=`), options passed to `STIntegrate`
+  (`opt.Subtraction=Undamped`), the route record of every call in its row
+  with a check of the expected route (`expectroute=`), a comparison at more
+  than one verification point (`points=`), and the recomputed value at both
+  signs of its contour symbols (`deltaboth=1`). It points the package at the
+  HyperFLINT binary of the checkout under test.
+- A checkpoint of the undamped route is bound to its run: it holds a
+  manifest of its term directories with hashes of their integrands and a
+  seal over gauge, order and expansion. A resume stops with
+  `STIntegrate::undampedcheck` when a directory is missing, added or
+  rewritten, and is refused when the stored order was changed. A resume from
+  `"AfterIntegration"` integrates terms that have no result.
+- **`STUndampedSubtraction[integrand, xvars, coeffs, order]`** expands an Euler
+  integral by the undamped subtraction formula of G. Salvatori
+  (arXiv:2612.17265) along one integration order: the bulk term plus one term
+  per divergent cone of the normal fan, each on a coordinate section with its
+  volume. The result has the format of `STExpandIntegral`. A cone that is not
+  simplicial gets its volume from a triangulation by its own rays. A ray of
+  degree k > 0 contributes through the slice of depth k (proved in
+  G. Salvatori's note "Subtracting power divergences" of 15 December 2026,
+  also for a cone that is not simplicial, which the builder accepts since
+  2026-12-21). The function rejects, with a reason, an input
+  outside the formula's hypotheses: a numerical coefficient that is not
+  positive in a factor with a negative or eps-dependent exponent, a
+  coefficient or an exponent with a symbol it cannot handle, a polytope that
+  is not full-dimensional. The undamped route of `STIntegrate` uses this
+  expansion.
+- **Compatibility-graph reduction** as a private module (`stCG...`), a port of
+  HyperInt's reduction with the rules of Panzer's thesis (Definition 3.6.12,
+  proven along one order by Proposition 3.6.15) and of Brown
+  (arXiv:0910.0114). It drives the order search of the undamped route.
+- **HyperFLINT reports the nonlinear factors it skipped.** The response of an
+  integration request carries `"dropped_nonlinear_factors"`: the number of
+  factors of degree two or more in the integration variable that the
+  transform step skipped. The count is zero when the integration was exact
+  whatever the order. The package records it per term and per face
+  (`droppedFactors.m`) on the `"Parallelization" -> All` launcher; for
+  HyperIntica terms the record needs a private switch that empties its caches
+  before each term. Values do not change.
+- Tests: `scripts/test_cg_reduction.wl`, `scripts/test_undamped.wl` and the
+  C++ test `hf-dropped-nonlinear-counter`, all registered with ctest.
+- **`STCGTable[polys, xvars]`** returns the polynomial reduction table of
+  the HyperFLINT order search in the layout of HyperInt's table `L[S]`: an
+  Association from each set of integrated variables to the irreducible
+  polynomials left after integrating them out, i.e. the possible
+  singularities of the partial integral.  The entry of a set S is built
+  recursively: the entry of S without e is reduced by each variable e of S
+  (leading coefficients, constant terms, discriminants and pairwise
+  resultants) and the results are intersected.  Unlike `cgReduction` there is
+  no compatibility graph and monomial letters are kept: on a subset that every
+  order integrates linearly an entry contains the `cgReduction` entry, and it
+  can hold extra letters.  Every subset has an entry.  Lists of groups (one
+  per addend) are reduced separately (`"PerGroup"`).  As in the order search,
+  expensive reduction steps are skipped and the affected entries reported;
+  `"Complete" -> True` computes every step.  The engine side is a new
+  `"table_only"` mode of the `find_lr_orders` op.
+
+### Fixed
+- **The start of the parallel kernels took more than a minute.** After loading the package,
+  every new subkernel received the definitions of the whole package a second time (38 MB),
+  through `DistributeDefinitions` of two launcher functions. The subkernels now use what
+  they loaded. The first call of a session on the massless box with two kernels takes 18 s
+  in place of 83 s, with the same result.
+- The install hints of `ConfigureSubTropica` for FIESTA, PolyLogTools, Libra and DiffExp
+  named repositories that no longer exist. The hints and the README have the current ones.
+- **Repairs of defects in code that v2 inherits from v1** (the "side
+  findings" of the v2 work, gates in `scripts/test_side_findings.wl`):
+  - Loading the package took session variables away. It exported 177 local names
+    of its start-up code (`args`, `opts`, `vars`, `data`, `result`, `path`,
+    `v`, `i`, `x`, ...), so a session variable of such a name had no value
+    after the load, and package loops over `v` and `i` failed for integration
+    variables of that name. The package now exports only the names that its
+    declaration block lists (`scripts/test_exports.wl`). Code that used an
+    accidental name with its context, such as `` SubTropica`vars ``, has to
+    drop the context.
+  - Library: 66 imported phi^4 self-energies (arXiv:1705.06483, 3 to 6 loops, an odd
+    number of propagators) had the sign of Euclidean propagators 1/k^2. They now
+    have the sign that `STIntegrate` gives, with the propagators 1/(q^2 - m^2)
+    (`scripts/fix_period_import_signs.py`). Fresh integrations confirm the sign for
+    all 16 of them through five loops.
+  - Library: the vacuum banana with four massive lines (`1111||:1111||`) had the value
+    of the banana with one massive line. The new value starts at 2 m^4/eps^3 and agrees
+    with pySecDec.
+  - `STComputeAndVerify` marks a record that passed its numerical check as `verified`,
+    which the interface needs to show the badge. Nine records of the library have the
+    mark now.
+  - Library: the massless penta-triangle `123|24|e|e5|e5|e|` has the class "MPL"
+    and no longer "elliptic"; the entry `123|e4|e4|e4||:011|20|01|31||` has the
+    leg masses `M[1]`, `M[2]` and 6 propagators; the tadpole topology has one leg.
+  - Numerical kinematics outside the Euclidean region, such as `"Substitutions" ->
+    {q[1]^2 -> 5}`, gave a value on the wrong side of the branch cut without a message:
+    the massless bubble has `2 - Log[5] - I Pi` at eps^0 where the Feynman i0 gives
+    `2 - Log[5] + I Pi`. The value is unchanged, and the call prints
+    `STIntegrate::physicalpoint`, which refers to `STNIntegrate` for such a point.
+    There is no message if a symbol is left among the invariants, as in `{MM1 -> z zb,
+    MM2 -> (1 - z) (1 - zb), MM3 -> 1}`, and none for an integrand given as a tuple.
+  - A session value of `m` or `M` changed the integrand: after `m = 1`, or in
+    `Table[STIntegrate[g], {m, 1, 3}]`, every 1 of the integrand became `mm`, without a
+    message. The public functions now ignore session values of the names that the
+    package uses for itself; the numbers in the graph are used as they stand.
+  - `STNIntegrate` and `STToPySecDec` with fractional exponents: pySecDec received the
+    exponent 3/2 as 1 and 1/2 as -1, and returned the value of that integral without a
+    message. Packages compiled for such exponents are built again.
+  - `GetAlgebraicBackSubRules[expr]` prints a message for an expression that belongs to
+    no recorded result when different results have different roots.
+  - A user abort after a period conversion that failed and was replaced by another
+    attempt ends the evaluation again and is no longer turned into `$Failed`.
+  - An engine of another version that is found first, for example an old local build,
+    gives way to the engine of the package.
+  - Two sessions that evaluate one integral with pySecDec at two kinematic points no
+    longer share the script that contains the point.
+  - Two sessions in one working directory (two notebooks start in the same one)
+    used the same file names: the polymake scripts were `trop1`, `trop2`, ..., and
+    two fresh kernels that make the same calls number their problem IDs alike. One
+    session deleted or read the files of the other, and a call failed. A default
+    problem ID now ends with the process number (`SubTropicaID$7781p9299`), and so
+    do the names of the polymake files.
+  - A time limit around a call, `TimeConstrained[STIntegrate[...], t]`, could end
+    the whole evaluation instead of the call: eight places of the package passed
+    an abort on in a way that turned the end of the limit into an abort of
+    everything around it. In a test with eight limits, three of seven that
+    expired did so.
+  - `STNIntegrate` returned 0 for a loop-momentum numerator such as
+    `l[1].l[2]` with `Method -> "pySecDec"`, without a message. pySecDec 1.6
+    truncates the coefficient 1/2 in its quadratic form; the same happened for
+    every propagator with an odd coefficient of `l[i] l[j]`. The package now
+    multiplies such a propagator by an integer and compensates the factor.
+    `STIntegrate` was not affected.
+  - `STNIntegrate` could return the value of another integral: two calls with
+    the same propagators in a different order and the same list of exponents
+    shared one compiled pySecDec integral. For the bubble with masses 1 and 2
+    at q^2 = -3, `{A, B}` and `{B, A}` with the exponents `{2, 1}` gave
+    -0.2310 both times, where the second is -0.1491.
+  - A propagator integral with a loop-momentum numerator and a mass could lack a
+    term of its expansion (`STwrapError`), since the scalar product `q[1].q[1]`
+    was no admissible name for HyperFLINT.
+  - A substitution written as `q[1].q[1] -> -5` was ignored for propagators
+    without an explicit scalar product; only `q[1]^2 -> -5` worked.
+  - A session value of `d`, as in `Do[STIntegrate[..., "Dimension" -> d - 2 eps],
+    {d, {4, 6}}]`, entered the integrand and gave a wrong one without a message,
+    because the package used the exported `d` as a placeholder for the
+    dimension. The same holds for `dimension`, `numerator` and `Gauge`.
+  - A `HyperFlintPath` saved by v1 kept the engine of v1 in v2. A saved path
+    whose program is missing or has another version now gives way to the
+    package's own engine, with the message `STHyperFlint::savedpath`. The saved
+    file is left as it is.
+  - On an Intel Mac with the HyperFLINT add-on, every integral with the default
+    settings failed with `STHyperFlint::clidisabled`: the add-on holds the
+    program for that platform and no in-process library, and the package refused
+    the program. The package now uses the program if the installation has no
+    library and the program has the version of the package.
+  - `SubTropica.wl` loads the `HyperIntica.wl` of its own directory. Without a
+    prepared `$Path` it could take the file of another version.
+  - An earlier result with algebraic letters `Wm[i]`, `Wp[i]` lost their
+    meaning with the next integration, because every integration numbers its
+    letters from 1. A numerical evaluation then failed or, if the later result
+    had letters too, gave a wrong value without a message.
+    `GetAlgebraicBackSubRules[result]` returns the roots that belong to
+    `result`, and `STVerify` uses them.
+  - The verification point of a graph could lie on a boundary of the
+    kinematics at most seeds (`s12 + s23 = M^2` for the library entry
+    `1123_e_e4_e4_e_/0000_1_00_00_1_`), where the result cannot be evaluated.
+    Such a point is now shifted. Points of other graphs are unchanged. A
+    relation between two letters that holds at every point no longer rejects
+    every seed.
+  - An integral whose period conversion cannot decide the side of a contour
+    (`ZeroInfPeriodAsMpl::contour`) ended with an abort, which also ended the
+    evaluation around the call. The call now returns `$Failed`.
+  - A call with an output order below the leading pole of the integral
+    (`"Order" -> -3` for an integral that starts at eps^-2) returned
+    `O(eps)`, which reads as zero through eps^0. It now returns the order
+    term of the request, `O(eps^-2)`.
+  - A massless tadpole returned a series whose coefficient was the text of
+    a note ("This diagram vanishes in dim-reg ..."). `STGenerateIntegrand`
+    now returns 0 for a diagram without a scale, and `STIntegrate` an empty
+    series.
+  - `STIntegrate[{pref, integrand, {}, {}}]` (no integration variables)
+    ended with `Throw::nocatch`. It returns its value.
+  - An unknown value of `"StopAt"` was ignored and the call ran to its end.
+    It now ends at once with `STIntegrate::badstopat`.
+  - The stored one-loop values answered calls that asked for something the
+    stored series does not reflect: `"StopAt"`, `"StartAt"` and
+    `"SetProblemID"` (no stop, no resume, no files), and
+    `"Normalization"`, for which the stored series is a wrong value (by
+    EulerGamma at eps^0 for `"Normalization" -> 1`). Such calls, and calls
+    with `"Numerator"`, `"Substitutions"`, `"EuclideanRegionQ"` or
+    `"TopSectorOnly"`, are now computed.
+  - The run directories of a problem ID were matched by the pattern
+    `integrands/<id>*`, which also matched every ID of which `<id>` is a
+    prefix (the default IDs `SubTropicaID$798` and `SubTropicaID$7986` of
+    two sessions in one working directory). A run could add the other's
+    results to its sum and clear the other's directories. The directories
+    of an ID are now `<id>` and `<id>_<suffix>` only.
+  - `STResetKernelCaches[]` and the benchmark's reset overwrote the flag
+    `$NoAlgebraicRootsContributions` as if it were a cache, so that a call
+    with `"FindRoots" -> False` set a contribution with a nonlinear factor
+    to zero on the first call of a session and failed on it after a reset.
+    The reset leaves the flag alone, and `"FindRoots" -> False` sets it to
+    `False` on every call (no silent zero).
+  - The default `"SimplifyOutput" -> Simplify` had no limit on the damped
+    route, and the kernel exited on a coefficient of 614,555 leaves. The
+    damped route now uses the bounded simplification of the undamped route,
+    with the message `STIntegrate::largecoefficients` when a coefficient is
+    left collected.
+  - `HyperIntica[f, {p, q, r}]` with three variables on which `f` depends
+    integrated `p` from `q` to `r`. It integrates over the three variables,
+    as `HyperInt` does. An integral over `x` from `a` to `b` whose
+    integrand depends on the symbols `a` and `b` is written
+    `HyperIntica[f, {x -> {a, b}}]`.
+  - The Maple command file of the HyperInt route stayed open after each
+    call (one file descriptor per call).
+  - `STIntegrate::undampedfailed` counted the places of a missing term in
+    the result, not the terms (v2 development line).
+- A graph call that took the undamped route left the record of its inner
+  call in `$integrationResult`, without the graph, so that `STSaveResult[]`
+  filed the result under the Nickel index "unknown". The route now writes
+  the record of the graph (v2 development line).
+- `STReadResults` on the problem ID that a call prints returned an empty
+  list after a run of the undamped route, whose directories are under the ID
+  with the suffix `_u`. It now reads those, with a message (v2 development
+  line).
+- After a failed integration on the undamped route, the damped route of the
+  same call ran with per-call settings of the route's inner call on the
+  parallel kernels (among them the mark of an explicit `"Rationalize"`).
+  The settings of the outer call are restored (v2 development line).
+- **`STToGinsh` no longer leaks a file descriptor per call.** It wrote its
+  temporary input with `WriteString[fileName, ...]`, which leaves the stream
+  open. A kernel that had evaluated about a thousand expressions numerically
+  died with "The product exited because of a license error" once a descriptor
+  number passed 1024.
+- **Malformed integrands now fail fast with a clear message instead of
+  crashing in the polymake bridge** ([#51]).  `STPreAnalysis` (and every
+  entry point that parses Euler integrands) assumed the integrand is a
+  monomial times a product of powers of polynomials without checking; a
+  top-level *sum* -- typically a paper example pasted from a PDF with a lost
+  superscript, e.g. `(1+x1+x2) - 3 eps` in place of `(1+x1+x2)^(-3 eps)` --
+  was taken apart addend-by-addend as if the addends were factors and died
+  deep in the polymake bridge with `StringJoin::string` spam, `polymake exit
+  status:256`, and a garbage return value.  The parser now validates the
+  integrand shape and fails with the new `General::stbadintegrand` message
+  (which includes the lost-superscript hint) and `$Failed`; when the
+  rejected sum matches the lost-superscript paste shape (a single
+  variable-dependent addend with a unique exponent-1 polynomial factor,
+  plus a variable-free remainder), the parser reconstructs the intended
+  integrand and suggests it via `General::stdidyoumean` (for the example
+  above: "Did you mean: `x1^eps x2^eps (1+x1+x2)^(-3 eps)`").  A constant or
+  non-polynomial product reaching the tropical-data layer is likewise
+  refused with `General::stconstpoly` instead of generating a broken
+  polymake script.  Failures are never cached and propagate as `$Failed`
+  through every entry point: `STIntegrate` / `STEvaluateEulerIntegral`
+  return `$Failed` (with `STEvaluateEulerIntegral::expansionfailed`)
+  instead of an empty or sentinel-carrying series, and `STPreAnalysis`,
+  `STSubtractionFormula`, `STNewton`, `STGetRegionVectors`, and the
+  tropical helpers all fail closed.  The validation covers the
+  single-power and pure-monomial fast paths too (variable-dependent
+  exponents such as `(1+x1)^x2` are rejected), and `STNewton` now checks
+  its input before `CoefficientRules` silently treats a non-polynomial
+  as a constant.
+  Two adjacent parser defects fell in the same sweep: a bare-polynomial
+  integrand (top-level `Plus`, e.g. `1 + x1 + x2`) was silently mis-parsed
+  as the monomial `x1 x2`, and a pure-monomial integrand crashed on
+  `Transpose[{}]` instead of being reported as scaleless.
+  `STPreAnalysis::usage` now states the required input form.
+
+[#51]: https://github.com/SubTropica/SubTropica/issues/51
+
+## [2.0.0] - Fixes of the v1 line since 1.2.16
+
+These changes were made on the v1 line after the release of 1.2.16. No 1.2.17 was released,
+and 2.0.0 contains all of them.
+
+### Fixed
+- **STIntegrate results are no longer the complex conjugate of the F - i0
+  result when -F has a factor free of the Feynman parameters.** To bring an
+  integrand into its monomial-polynomial form, `STFactor` applied
+  `PowerExpand`, which treats every symbol as positive, so
+  `(-MM x1 x2 x3)^(1 - 2 eps)` became `(-1)^(1 - 2 eps) MM^(1 - 2 eps) ...`.
+  The factor `(-1)^(-2 eps) = E^(-2 Pi I eps)` belongs to `MM - i0`: the
+  massless sunrise came out as `MM (-13 + 4 I Pi + 4 Log[MM])/8` at `eps^0`
+  instead of `MM (-13 + 4 Log[-MM])/8`. Such a result is complex in the
+  Euclidean region and is the complex conjugate of the Feynman value in the
+  physical region. The expansion now acts only on the integration variables,
+  so a factor free of them keeps its sign inside its power. Single-scale
+  propagator-type integrals, such as massless sunrises and spectacles, were
+  affected. At a physical point of the two-loop bubble-box with one massive
+  line, pySecDec with contour deformation gives `-144.704 - 67.545 I` at
+  `eps^-1`; the corrected result reproduces it, and the old one had `+202.6 I`.
+- **60 stored library results, in 57 entries, are replaced by their complex
+  conjugates.** They carried the same `MM - i0` side and were complex at their
+  verification points. Their conjugates are real there, and recomputing 58 of
+  them with the corrected code gives the conjugate to machine precision.
+  STVerify against pySecDec passes for 51 of them; the other nine are
+  three-loop graphs whose pySecDec runs exceed the time limit. Each record logs
+  the change under `structural.corrections`.
+- **Four imported three-loop results are replaced by recomputations that
+  evaluate correctly.** The massless four-point integrals bubble
+  double-triangle (a) and (b), sunrise-box and bubble triangle-box (b),
+  imported from arXiv:2111.13595, are written with harmonic polylogarithms
+  whose letters lie in (0, 1) at Euclidean points. SubTropica's evaluator,
+  which STVerify and the GUI use, put them on the wrong sheet there: they
+  came out complex and disagreed with pySecDec beyond the leading pole.
+  STIntegrate's results for the same graphs are the same functions (they
+  reproduce the pySecDec values recorded at import, and the recorded leading
+  coefficient of the bubble triangle-box at two physical points), evaluate
+  correctly, and agree with pySecDec at the verification points to about
+  `10^-4`. They replace the imported expressions; each record keeps the
+  import's provenance under `structural.corrections`.
+- **STVerify finds the Euclidean region of the massive spectacles graph in a
+  fresh kernel.** `stCanonicalizeGraphMasses` remapped the Global twins of `m`,
+  `M`, `mm` and `MM` with `Symbol["Global`M"]` and so on, which created them on
+  the first call. The `General::shdw` messages of that call made the
+  Euclidean-region search report no region. Only twins that already exist are
+  remapped now, and the four shadowing messages no longer appear on the first
+  integration of a session.
+- **STVerify's propagator and Euler forms work, and evaluate at Euclidean
+  points.** A massive bubble in propagator form, written the STIntegrate way
+  (`M[1] -> Sqrt[s]`), failed to build in pySecDec, because the propagator
+  backend read leg masses only from `p[i]^2` rules; it now also reads `M[i]`,
+  `M<i>` and `M<i>sq`. The propagator form takes the symbolic Substitutions of
+  the STIntegrate call, builds the Euler integrand with them, and picks a
+  Euclidean point for the remaining symbols. In the Euler form, the point went
+  through the substitution normalizer, which renames `mm` to `m` and `MM` to
+  `Msq`, so the backend's lookup of `mm` failed. The point is now taken on the
+  coefficient symbols themselves, and by default it is Euclidean, also for
+  `STNIntegrate` on an Euler integrand. Both forms evaluate the symbolic result
+  with the iε of the graph form and warn when it is complex at a Euclidean
+  point.
+- **STIntegrate's propagator form has the correct overall sign when the
+  exponents add up to an odd number.** `STSymanzik`, which builds the Feynman
+  parameter integrand from a propagator list, omitted the factor `(-1)^N`,
+  where `N` is the sum of the exponents with numerators counted negatively;
+  for a non-integer sum the factor is the phase `E^(-I Pi N)` of the `+i0`
+  prescription, and the prefactor is then complex.
+  The graph form has applied this factor since 1.0.267, and pySecDec's result
+  contains it. Without it the propagator form computed the integral of the
+  product of `(-D)^(-nu)` instead of `D^(-nu)`, with `D = q^2 - m^2`: the
+  one-loop triangle with one massive leg came out as `-1/(eps^2 s) + ...`,
+  minus its graph-form value. The GUI's propagator mode, which calls
+  `STSymanzik`, had the same sign. With the factor, the propagator form
+  reproduces the closed forms of the massive bubble with a numerator `(l+p)^2`
+  (the tadpole plus `m^2` times the bubble) and with a squared propagator.
+  `scripts/test_numerators_pysecdec.wl` no longer applies the compensating
+  sign it carried, and 17 of its 18 integrals agree with pySecDec, among them
+  the six one-loop integrals whose exponents add up to an odd number; the
+  remaining one, a sunrise with an `l1.l2` numerator, failed in the same way
+  before. The harness also loaded `SubTropica.wl` from another worktree and,
+  through a bare file name, could load an installed paclet instead; it now
+  loads the copy in its own tree. No library result is affected, since all of them were computed from
+  graphs. The example of Sec. 4.2 of the SubTropica paper (Listing 22, the
+  family of arXiv:2509.18017, Eq. D.11, with five propagators net) used
+  `"Normalization" -> -(4 E^EulerGamma)^(2 eps)`, whose minus sign stood in
+  for the missing factor; with the factor, `(4 E^EulerGamma)^(2 eps)`
+  reproduces the same values, and the benchmark case uses it.
+- **STIntegrate with `"KernelsAvailable" -> 1` no longer launches
+  subkernels.** When `Parallel`` is loaded with its default `"AutoLaunch" ->
+  Automatic`, it arms an automatic launch of the default pool, one subkernel
+  per processor core, on the first `ParallelEvaluate`, `ParallelMap`,
+  `ParallelTable` or `WaitAll` with no kernel running. Launching a pool
+  disarms it, but in a wolframscript session no pool had been launched, so
+  the first parallel call of a serial integration started 14 subkernels on a
+  14-core machine; `STResetKernelCaches[]` did the same. The serial setup now
+  disarms the trigger, and `STResetKernelCaches[]` skips its subkernel step
+  when no kernel runs. The integrand expansion of the massless sunrise takes
+  0.8 s instead of 9 s, and the "No parallel kernels available" messages of
+  the serial path are silenced. After a serial integration, a `ParallelMap`
+  of the user's own runs sequentially until kernels are launched with
+  `LaunchKernels[]` or `STSetupKernel[n]`.
+- **`STNIntegrate[..., "Method" -> "FIESTA"]` has the correct sign for
+  non-unit exponents.** FIESTA returns the integral of the propagators
+  `m^2 - q^2`, and the wrapper converts it to SubTropica's `q^2 - m^2` with
+  `(-1)^nEdges`, which is the right factor only when every exponent is 1. It
+  now uses `(-1)^N`, with `N` the sum of the exponents passed to FIESTA.
+- **STVerify no longer reports "No Euclidean region found" for a graph that
+  has one.** On a two-loop triangle with a massive bubble on one side, STVerify
+  found the Euclidean region and integrated there, but evaluated the symbolic
+  result with the internal masses exactly real. The result carries
+  `L (2 Pi I + 2 Log[-mm2])`, real only for `Log[-mm2] = Log[mm2] - I Pi`, so
+  `Log[-mm2]` sat on its branch cut and the symbolic value picked up a spurious
+  imaginary part. STVerify then retried at a non-Euclidean point, which it
+  refuses to use, and printed the message about region finding. The internal
+  masses now carry `+i 10^-12` relative, far below the shifts of the external
+  invariants, so they decide only arguments built from the masses alone. The
+  imaginary displacements of the external invariants are also solved for
+  exactly: with the machine-precision solve the same triangle still failed at
+  points with `mm2 > 4 mm1`, and it passes with exact values. A symbolic value
+  that is still complex at a Euclidean point draws `STVerify::euclideanComplex`,
+  and the comparison with the numerical value goes ahead. For the 156 library
+  entries whose results were evaluated before and after, the real parts at
+  their verification points move by at most 6*10^-10.
+- **polymake, ginsh, python3 and Singular are found on Linux without
+  configuration** ([#54](https://github.com/SubTropica/SubTropica/issues/54)).
+  Their default paths were hard-coded to `/opt/homebrew/bin`, so on Linux the
+  welcome banner reported polymake and python3 missing, polymake calls failed,
+  and the GUI refused to start until `PolymakePath` and `PythonPath` were set
+  by hand. The defaults now come from the kernel's `$PATH` and the standard
+  install directories (`/usr/local/bin`, `/usr/bin`, Linuxbrew, `~/.local/bin`
+  and the conda base prefixes on Linux; `/opt/homebrew/bin`, `/usr/local/bin`,
+  `/opt/local/bin` on macOS). A command given by bare name is resolved through
+  `$PATH` without requiring `which`, which some minimal Linux installations
+  lack, and never against the working directory. A saved config that still
+  holds the old built-in defaults, which every `ConfigureSubTropica` call used
+  to save (the Homebrew paths, and an empty `SingularPath`), gives way to the
+  new defaults on a machine where those paths do not exist; every other saved
+  path is kept.
+- **The GUI uses the configured Python interpreter.** It checked
+  `$PythonCommand` but then ran whichever `python3` came first on the kernel's
+  `$PATH`, which it inherits from the front end: on macOS, the Xcode stub in
+  `/usr/bin`.
+- **`STInstallDependency["pySecDec"]` starts pip with the configured
+  interpreter.** It passed an undefined symbol in place of `$PythonCommand`.
+  Where that interpreter is marked externally managed (PEP 668, as Homebrew
+  and Arch Python are), pip still refuses, and pySecDec belongs in a virtual
+  environment set with `ConfigureSubTropica[PythonPath -> ...]`.
 
 ## [1.2.16] - 2026-09-28
 

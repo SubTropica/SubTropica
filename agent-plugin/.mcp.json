@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "subtropica": {
+      "command": "python3",
+      "args": ["-I", "${CLAUDE_PLUGIN_ROOT}/skills/subtropica/scripts/mcp_server.py"],
+      "env": {
+        "SUBTROPICA_ROOT": "${SUBTROPICA_ROOT:-}",
+        "SUBTROPICA_WOLFRAMSCRIPT": "${SUBTROPICA_WOLFRAMSCRIPT:-}",
+        "SUBTROPICA_MAX_KERNELS": "${SUBTROPICA_MAX_KERNELS:-}",
+        "SUBTROPICA_TIME_LIMIT": "${SUBTROPICA_TIME_LIMIT:-}",
+        "SUBTROPICA_MEMORY_LIMIT_GB": "${SUBTROPICA_MEMORY_LIMIT_GB:-}",
+        "SUBTROPICA_MIN_FREE_DISK_GB": "${SUBTROPICA_MIN_FREE_DISK_GB:-}",
+        "SUBTROPICA_AGENT_HOME": "${SUBTROPICA_AGENT_HOME:-}",
+        "WOLFRAM_USERBASE": "${WOLFRAM_USERBASE:-}"
+      }
+    }
+  }
+}

@@ -87,7 +87,7 @@
     {
       "reference": "arXiv:1408.4546 (JHEP 02 (182), 2015)",
       "authors": "Anastasiou, Charalampos, Cancino, Julián, Chavez, Federico, Duhr, Claude, Lazopoulos, Achilleas, Mistlberger, Bernhard et al.",
-      "description": "One-loop integral family T_1 for the NLO and NNLO QCD corrections to q qbar → gamma* gamma*. The family has 4 propagators D_1,...,D_4 (subset of the two-loop family T_2) forming a massless one-loop box with two adjacent off-shell external legs. Two momentum routings used. IBP reduction yields 3 master integrals: bubble (T_1(1,0,1,0)), triangle (T_1(1,0,1,1)), and box (T_1(1,1,1,1)). Bubble is trivial. Triangle result involves the single-valued Bloch-Wigner functions P_2(z) and Q_3(z), expressed through order eps^2. Box result includes the basis functions R_3^+(z,w), P_3(z), P_3(1-z), and Li_3 functions of u/w, v/w, w/u, w/v ratios, given through order eps. All results valid in Euclidean region (s,t,p3^2,p4^2 < 0); analytic continuation to physical region (s,p3^2,p4^2 > 0, t < 0) performed via w → e^{i*pi}*wbar with wbar = -t/s > 0.",
+      "description": "One-loop integral family T_1 for the NLO and NNLO QCD corrections to q qbar → gamma* gamma*. The family has 4 propagators D_1,...,D_4 (subset of the two-loop family T_2) forming a massless one-loop box with two adjacent off-shell external legs. Two momentum routings used. IBP reduction yields 3 master integrals: bubble (T_1(1,0,1,0)), triangle (T_1(1,0,1,1)), and box (T_1(1,1,1,1)). Bubble is trivial. Triangle result involves the single-valued functions P_2(r) and Q_3(r), given through order eps in the paper and through eps^2 (weight four) in the ancillary file. The box result, given through order eps, involves the basis functions R_3^+(r,w), P_3(r), P_3(1-r), together with Li_2 of 1-u/w, 1-v/w and Li_3 of 1-u/w, 1-v/w, 1-w/u, 1-w/v. The results are given in the Euclidean region (s,t,p3^2,p4^2 < 0) with lambda(1,u,v) < 0, where r and rbar are complex conjugates. The paper continues them to the physical region (s,p3^2,p4^2 > 0, t < 0) via w → e^{i*pi}*wbar with wbar = -t/s > 0, together with a continuation of r and rbar to real values. Both arXiv:1408.4546v1 and the published version, JHEP 02 (2015) 182, contain the following typos. The printed R_3^+, Eq. (4.10), lacks the term +(1/2)[Li_2(r)-Li_2(rbar)] log((1-r)/(1-rbar)). In R_3^-, Eq. (4.11), which enters the two-loop Eq. (4.20) but not the one-loop box, the term [Li_2(r)-Li_2(rbar)] log(w^2+(1-u-v)w+uv) has the wrong sign. The ancillary R3p and R3m are correct. For lambda(1,u,v) < 0 and Im r > 0, the ratio logarithms, in the paper and in the ancillary file, mean log(r/rbar) = log r - log rbar, log((1-r)/(1-rbar)) = log(1-r) - log(1-rbar) and log((-w-r+r rbar)/(-w-rbar+r rbar)) = log(w+r-r rbar) - log(w+rbar-r rbar). Their principal branch agrees with these only for |u-v| < 1 and 2w > u+v-1. With this reading and the corrected definitions, Eq. (4.14) agrees with pySecDec. For lambda(1,u,v) > 0, evaluate the ancillary expressions. If |sqrt(u)-sqrt(v)| > 1, continue r -> r+i0 and rbar -> rbar-i0 as in Eq. (4.30), read the ratio logarithms as differences and take the real part. The ancillary triangle Pbox(1,0,1,1,p1,p2,p4) has the wrong overall sign: Eq. (4.13), which should end with O(eps^2), agrees with pySecDec and with the 1/eps pole of the file's own two-loop box with a bubble insertion.",
       "epsOrders": "2",
       "familyName": "T_1",
       "method": "IBP, direct_integration",
@@ -106,7 +106,17 @@
       "location": "Eq. in Sec. 3 for T_1 definition; one-loop master integral results in Sec. 4 (paragraph 'One-loop integrals')",
       "recordId": "bx_83843c33ba1d",
       "verified": false,
-      "verifiedAt": ""
+      "verifiedAt": "",
+      "structural": {
+        "corrections": [
+          {
+            "date": "2026-10-30",
+            "action": "description_edited",
+            "from": "One-loop integral family T_1 for the NLO and NNLO QCD corrections to q qbar → gamma* gamma*. The family has 4 propagators D_1,...,D_4 (subset of the two-loop family T_2) forming a massless one-loop box with two adjacent off-shell external legs. Two momentum routings used. IBP reduction yields 3 master integrals: bubble (T_1(1,0,1,0)), triangle (T_1(1,0,1,1)), and box (T_1(1,1,1,1)). Bubble is trivial. Triangle result involves the single-valued Bloch-Wigner functions P_2(z) and Q_3(z), expressed through order eps^2. Box result includes the basis functions R_3^+(z,w), P_3(z), P_3(1-z), and Li_3 functions of u/w, v/w, w/u, w/v ratios, given through order eps. All results valid in Euclidean region (s,t,p3^2,p4^2 < 0); analytic continuation to physical region (s,p3^2,p4^2 > 0, t < 0) performed via w → e^{i*pi}*wbar with wbar = -t/s > 0.",
+            "note": "issue #55: variable z -> r (the paper's z is Q^2/s); triangle orders; Li_2/Li_3 arguments; region of validity lambda(1,u,v) < 0 and the lambda > 0 prescriptions; errata for Eqs. (4.10), (4.11), (4.13) and the ancillary triangle of arXiv:1408.4546 (same in JHEP 02 (2015) 182)"
+          }
+        ]
+      }
     }
   ],
   "Names": [

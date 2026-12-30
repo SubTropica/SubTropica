@@ -1,0 +1,264 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     10630,        255]
+NotebookOptionsPosition[      8187,        208]
+NotebookOutlinePosition[      8627,        224]
+CellTagsIndexPosition[      8584,        221]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["STCGTable", "ObjectName",ExpressionUUID->"52201cf2-bbbd-4dfe-a8ed-caf6f1a01425"],
+
+Cell[BoxData[GridBox[{
+   {Cell[TextData[{
+     StyleBox["STCGTable[polys, xvars]", "TI"],
+     " \[LineSeparator]returns the polynomial reduction table of the \
+polynomials polys with respect to the integration variables xvars, as \
+computed by the HyperFLINT order search: an Association from each set of \
+integrated variables (a sorted list, {} included) to the sorted list of \
+irreducible polynomials left after integrating out exactly those variables, \
+the possible singularities of the partial integral. The entry of a set S is \
+built recursively: for each variable e of S, the entry of S without e is \
+reduced by e (leading coefficients, constant terms, discriminants and \
+pairwise resultants, factored over the rationals), and the results are \
+intersected over e. The layout is that of the polynomial part of HyperInt's \
+table L[S] after cgReduction, and the content differs in four ways: there is \
+no compatibility graph; variables e in which the reduced entry is nonlinear \
+enter the intersection, whereas HyperInt skips them; monomials such as x2 or \
+s are kept; and every subset of xvars has an entry, including subsets that no \
+linearly reducible order reaches. On a subset that every order of its \
+variables integrates linearly, an entry contains the cgReduction entry; \
+elsewhere it can be larger or smaller. The input polynomials are factored \
+first and the integration variables are added as letters, as in SubTropica's \
+order search."
+    }], "TableText",ExpressionUUID->"4d03cea1-8552-4095-90dc-20f9f07ea848"]},
+   {Cell[TextData[{
+     StyleBox["STCGTable[{group1, group2, ...}, xvars]", "TI"],
+     " \[LineSeparator]reduces each group separately (one group per addend of \
+a sum); the entries are the union over groups, or one list per group with \
+\"PerGroup\" -> True. Polynomials are returned as primitive integer \
+polynomials whose first coefficient in CoefficientRules order is positive. \
+Like the order search, the default skips reduction steps whose predicted cost \
+exceeds its fuse and reports the affected entries (STCGTable::loosened); \
+\"Complete\" -> True computes every step. \"TimeBudget\" and \"TimeConstraint\
+\" act as in STFindLROrdersHF. At most 20 integration variables."
+    }], "TableText",ExpressionUUID->"219b4982-6ec1-4c0d-bcf7-9d4b2b52e0ff"]}
+  },
+  GridBoxAlignment->{"Columns" -> {{Left}}},
+  GridBoxItemSize->{
+   "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}]], "Usage",
+ CellID->1,ExpressionUUID->"fc53b0a3-f44a-42d7-8b5e-0725173462ef"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Options", "OptionsSection",ExpressionUUID->"668fd094-fe70-4e4f-9c3a-a045ae615619"],
+
+Cell[BoxData[GridBox[{
+   {"\"\<PerGroup\>\"", "False", 
+    RowBox[{
+     RowBox[{"for", " ", "a", " ", "list", " ", "of", " ", "groups"}], ",", 
+     " ", 
+     RowBox[{
+     "return", " ", "one", " ", "list", " ", "of", " ", "polynomials", " ", 
+      "per", " ", "group", " ", "instead", " ", "of", " ", "their", " ", 
+      "union"}]}]},
+   {"\"\<Complete\>\"", "False", 
+    RowBox[{
+     RowBox[{"compute", " ", "every", " ", "reduction", " ", "step"}], ";", 
+     " ", 
+     RowBox[{
+      RowBox[{
+      "by", " ", "default", " ", "steps", " ", "over", " ", "the", " ", 
+       "order", " ", 
+       RowBox[{"search", "'"}], "s", " ", "predicted"}], "-", 
+      RowBox[{
+      "cost", " ", "fuse", " ", "are", " ", "skipped", " ", "and", " ", 
+       "reported"}]}]}]},
+   {"\"\<TimeBudget\>\"", "Automatic", 
+    RowBox[{
+     RowBox[{"HyperFLINT", " ", "time", " ", "budget", " ", 
+      RowBox[{"(", "s", ")"}], " ", "for", " ", "the", " ", "table", " ", 
+      "build"}], ",", " ", 
+     RowBox[{"as", " ", "in", " ", "STFindLROrdersHF"}]}]},
+   {"\"\<TimeConstraint\>\"", "Automatic", 
+    RowBox[{
+     RowBox[{"Mathematica", "-", 
+      RowBox[{"side", " ", "ceiling", " ", 
+       RowBox[{"(", "s", ")"}], " ", "on", " ", "the", " ", "call"}]}], ",", 
+     " ", 
+     RowBox[{"as", " ", "in", " ", "STFindLROrdersHF"}]}]}
+  },
+  GridBoxAlignment->{"Columns" -> {Left, Left, Left}},
+  GridBoxDividers->{"Rows" -> {True, {False}, True}}]], "OptionsTable",Express\
+ionUUID->"ac31d52d-3cd1-4fa7-a99c-ba85db099708"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["See Also", "SeeAlsoSection",ExpressionUUID->"b5eda6da-3d51-4bb2-ac86-47d74f5f3bea"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  ButtonBox["STFindSingularities",
+   BaseStyle->"Link",
+   ButtonData->"paclet:SubTropica/ref/STFindSingularities"]], "InlineFormula",
+  ExpressionUUID->"3b511471-f98b-405c-bcb5-fd6361c90aff"],
+ " \[EmptyVerySmallSquare] ",
+ Cell[BoxData[
+  ButtonBox["STBuildFactorTable",
+   BaseStyle->"Link",
+   ButtonData->"paclet:SubTropica/ref/STBuildFactorTable"]], "InlineFormula",
+  ExpressionUUID->"ba7cfbcb-8ebf-4abd-a161-908395c6fd1a"],
+ " \[EmptyVerySmallSquare] ",
+ Cell[BoxData[
+  ButtonBox["STIntegrate",
+   BaseStyle->"Link",
+   ButtonData->"paclet:SubTropica/ref/STIntegrate"]], "InlineFormula",
+  ExpressionUUID->"1734a9e7-5b67-4d12-941a-f340652ab625"]
+}], "SeeAlso",ExpressionUUID->"e1213b8d-f729-4aee-bb9f-ab4086c07450"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[GridBox[{
+    {
+     StyleBox[
+      RowBox[{"Basic", " ", "Examples"}], "PrimaryExamplesSection"], 
+     ButtonBox[
+      RowBox[{
+       RowBox[{"More", " ", "Examples"}], " ", "\[RightTriangle]"}],
+      BaseStyle->"ExtendedExamplesLink",
+      ButtonData:>"ExtendedExamples"]}
+   }],
+  $Line = 0; Null]], "PrimaryExamplesSection",ExpressionUUID->"3c13f3e1-3c0c-\
+4a7f-982f-f3a0d9109425"],
+
+Cell["\<\
+The polynomial reduction table of the massless box in the gauge x4 = 1, \
+computed by HyperFLINT: one entry per set of integrated variables, listing \
+the polynomials left after integrating them out.  After all three variables \
+only {s, s + t, t} remain.\
+\>", "ExampleText",ExpressionUUID->"3e467ea4-b198-4fce-9f55-098676b36a9b"],
+
+Cell[BoxData[
+ RowBox[{"STCGTable", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{
+     "1", " ", "+", " ", "x1", " ", "+", " ", "x2", " ", "+", " ", "x3"}], ",",
+      " ", 
+     RowBox[{
+      RowBox[{"s", " ", "x1", " ", "x3"}], " ", "+", " ", 
+      RowBox[{"t", " ", "x2"}]}]}], "}"}], ",", " ", 
+   RowBox[{"{", 
+    RowBox[{"x1", ",", " ", "x2", ",", " ", "x3"}], "}"}]}], "]"}]], "Input",E\
+xpressionUUID->"a861c4d0-cab8-4103-9455-f17613dacd1d"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Metadata", "MetadataSection",ExpressionUUID->"7c2d7a17-92b4-4a6d-9c2c-714d7bebe83d"],
+
+Cell[CellGroupData[{
+
+Cell["Categorization", "CategorizationSection",ExpressionUUID->"a5c50edc-9fea-48e8-b63f-0c2b832ed9fa"],
+
+Cell["Symbol", "Categorization",
+ CellLabel->
+  "Entity Type",ExpressionUUID->"64e5d33b-8102-49a2-9ed0-1053c4d44471"],
+
+Cell["SubTropica", "Categorization",
+ CellLabel->
+  "Paclet Name",ExpressionUUID->"4cb0b972-8525-415b-ac76-11b31abdd79e"],
+
+Cell["SubTropica`", "Categorization",
+ CellLabel->"Context",ExpressionUUID->"749fb5d8-aa8e-42d2-a5cb-36c2de28fdf1"],
+
+Cell["SubTropica/ref/STCGTable", "Categorization",
+ CellLabel->"URI",ExpressionUUID->"949c7380-802b-4247-a8e1-0aedce62aa21"]
+}, Closed]],
+
+Cell[CellGroupData[{
+
+Cell["Keywords", "KeywordsSection",ExpressionUUID->"a0487e6d-90a8-421c-926d-0e96f0d6df45"],
+
+Cell["Feynman integral", "Keywords",ExpressionUUID->"faa8f68c-06c2-4b69-aea8-f708f0e48349"],
+
+Cell["tropical geometry", "Keywords",ExpressionUUID->"751423fe-2443-457d-89a7-b9337cb80235"],
+
+Cell["dimensional regularization", "Keywords",ExpressionUUID->"a9e0ab3d-f0cd-4cef-a6b5-8ec7c95be6d5"]
+}, Closed]]
+}, Open  ]]
+},
+TaggingRules-><|"Paclet" -> "SubTropica"|>,
+FrontEndVersion->"15.0 for Mac OS X ARM (64-bit) (May 19, 2026)",
+StyleDefinitions->FrontEnd`FileName[{"Wolfram"}, "FunctionPageStylesExt.nb", 
+  CharacterEncoding -> "UTF-8"],
+ExpressionUUID->"21ab51c2-1c8f-42be-a9c1-1c76c7ea8987"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[576, 22, 86, 0, 70, "ObjectName",ExpressionUUID->"52201cf2-bbbd-4dfe-a8ed-caf6f1a01425"],
+Cell[665, 24, 2516, 38, 70, "Usage",ExpressionUUID->"fc53b0a3-f44a-42d7-8b5e-0725173462ef",
+ CellID->1]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[3218, 67, 88, 0, 70, "OptionsSection",ExpressionUUID->"668fd094-fe70-4e4f-9c3a-a045ae615619"],
+Cell[3309, 69, 1527, 37, 70, "OptionsTable",ExpressionUUID->"ac31d52d-3cd1-4fa7-a99c-ba85db099708"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[4873, 111, 89, 0, 70, "SeeAlsoSection",ExpressionUUID->"b5eda6da-3d51-4bb2-ac86-47d74f5f3bea"],
+Cell[4965, 113, 756, 18, 70, "SeeAlso",ExpressionUUID->"e1213b8d-f729-4aee-bb9f-ab4086c07450"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[5758, 136, 424, 12, 70, "PrimaryExamplesSection",ExpressionUUID->"3c13f3e1-3c0c-4a7f-982f-f3a0d9109425"],
+Cell[6185, 150, 341, 5, 70, "ExampleText",ExpressionUUID->"3e467ea4-b198-4fce-9f55-098676b36a9b"],
+Cell[6529, 157, 467, 13, 70, "Input",ExpressionUUID->"a861c4d0-cab8-4103-9455-f17613dacd1d"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[7033, 175, 90, 0, 70, "MetadataSection",ExpressionUUID->"7c2d7a17-92b4-4a6d-9c2c-714d7bebe83d"],
+Cell[CellGroupData[{
+Cell[7148, 179, 102, 0, 70, "CategorizationSection",ExpressionUUID->"a5c50edc-9fea-48e8-b63f-0c2b832ed9fa"],
+Cell[7253, 181, 117, 2, 70, "Categorization",ExpressionUUID->"64e5d33b-8102-49a2-9ed0-1053c4d44471"],
+Cell[7373, 185, 121, 2, 70, "Categorization",ExpressionUUID->"4cb0b972-8525-415b-ac76-11b31abdd79e"],
+Cell[7497, 189, 115, 1, 70, "Categorization",ExpressionUUID->"749fb5d8-aa8e-42d2-a5cb-36c2de28fdf1"],
+Cell[7615, 192, 124, 1, 70, "Categorization",ExpressionUUID->"949c7380-802b-4247-a8e1-0aedce62aa21"]
+}, Closed]],
+Cell[CellGroupData[{
+Cell[7776, 198, 90, 0, 70, "KeywordsSection",ExpressionUUID->"a0487e6d-90a8-421c-926d-0e96f0d6df45"],
+Cell[7869, 200, 91, 0, 70, "Keywords",ExpressionUUID->"faa8f68c-06c2-4b69-aea8-f708f0e48349"],
+Cell[7963, 202, 92, 0, 70, "Keywords",ExpressionUUID->"751423fe-2443-457d-89a7-b9337cb80235"],
+Cell[8058, 204, 101, 0, 70, "Keywords",ExpressionUUID->"a9e0ab3d-f0cd-4cef-a6b5-8ec7c95be6d5"]
+}, Closed]]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)

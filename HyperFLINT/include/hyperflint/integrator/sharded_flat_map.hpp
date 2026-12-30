@@ -96,7 +96,19 @@ public:
     // ~13 in production). Amortised across an entire OMP region.
     void extract_into_sorted(Inner& output);
 
+    // MPL program (qbox, 2026-10-28): eager summation. When true, a chunk
+    // for a key already present is added into that key's single stored
+    // chunk under the shard lock, and a key whose sum becomes zero is
+    // erased, so contributions of different threads cancel as they
+    // arrive instead of at the end of the step. Set before the region,
+    // never during it (HF_POLES_STREAM_SUM, integration_step.cpp).
+    bool eager_sum = false;
+
 private:
+    // Eager mode: add `chunk` into the stored sum of `it` and erase the
+    // entry when the sum vanishes. The caller holds the shard lock.
+    static void add_into(Inner& m, typename Inner::iterator it, SymCoef& chunk);
+
     static std::size_t shard_idx(const Key& k) noexcept {
         return k.first & (N_SHARDS - 1);
     }

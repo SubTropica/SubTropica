@@ -172,6 +172,30 @@ RegulatorSym integration_step(const PolyCtx& ctx,
                                const std::vector<size_t>& remaining_var_indices
                                  = {});
 
+// True when `HF_PER_STEP_CLOSURE` is set to a value other than "0" (off by
+// default). When true:
+//   * the driver (hyper_int.cpp) runs every step through
+//     integration_step_sym, so each step's output is closed with that
+//     step's delta as in HyperInt (HyperInt.mpl:1117-1135) and HyperIntica
+//     (HyperIntica.wl:4842-4867), and the closure stops on a key with two
+//     or more positive-letter words instead of passing it through;
+//   * every positive number is a letter on the contour, not only the
+//     positive integers (HyperInt.mpl:358), and the periods this produces
+//     are reduced where their letters rescale to 0, -1, -2
+//     (reduce/break_up_contour.hpp);
+//   * reglim_word stops when a positive letter occurs more than once in a
+//     word and its sides are not provably one and the same, which covers
+//     pinches, a letter reaching the contour from two sides
+//     (HyperInt.mpl:372-376), where 1.2.16.1 takes the side of the
+//     letter's first occurrence;
+//   * the constant words of every closed regulator become periods where
+//     they can, and even powers of Pi become powers of 6 mzv_2, so that
+//     results print in the reduced basis.
+// When false, only the final step closes, as in releases up to 1.2.16.1,
+// which lets a letter left open at an intermediate step be closed later
+// with a later step's sign.
+bool per_step_closure_enabled();
+
 // Phase 6d-v-iii: IntegrationStep with positive-letter continuation.
 //
 // Runs the existing Rat-based integration_step, then post-processes

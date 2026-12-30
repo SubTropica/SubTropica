@@ -1495,6 +1495,7 @@ const COMPUTE_CONFIG_DEFAULTS = {
   selectFaces: 'All',
   stopAt: 'Automatic',
   startAt: 'None',
+  subtraction: 'Automatic',
   setupInParallel: 'Automatic',
   // Defaults-contract (2026-06-11, supersedes B13): every value here must
   // MIRROR the package default in Options[STEvaluateGraph] so a UI run with
@@ -12861,6 +12862,7 @@ function syncAdvancedToForm() {
   $('cfg-select-faces').value = c.selectFaces;
   $('cfg-stop-at').value = c.stopAt;
   $('cfg-start-at').value = c.startAt;
+  if ($('cfg-subtraction')) $('cfg-subtraction').value = c.subtraction || 'Automatic';
 }
 
 function syncConfigToState() {
@@ -12912,6 +12914,7 @@ function syncConfigToState() {
   c.selectFaces = $('cfg-select-faces').value;
   c.stopAt = $('cfg-stop-at').value;
   c.startAt = $('cfg-start-at').value;
+  if ($('cfg-subtraction')) c.subtraction = $('cfg-subtraction').value;
 
   saveDiagram();
 }
@@ -12991,6 +12994,7 @@ function buildSTIntegrateOpts() {
   // Execution
   str('stopAt', 'StopAt', d.stopAt);
   sym('startAt', 'StartAt', d.startAt);
+  str('subtraction', 'Subtraction', d.subtraction);
   sym('selectFaces', 'SelectFaces', d.selectFaces);
   bool('reuseResults', 'ReuseExistingResults', d.reuseResults);
   bool('clearCaches', 'ClearCachesPerIntegrand', d.clearCaches);
@@ -13572,6 +13576,7 @@ function collectIntegrationPayload() {
     selectFaces: c.selectFaces,
     stopAt: c.stopAt,
     startAt: c.startAt,
+    subtraction: c.subtraction || 'Automatic',
     setupInParallel: c.setupInParallel,
     findRoots: c.findRoots,
     methodLR: c.methodLR,
@@ -13604,6 +13609,8 @@ function buildNonDefOpts(config) {
   if (config.verbose) opts.push('Verbose: True');
   if (config.stopAt && config.stopAt !== 'Automatic')
     opts.push('StopAt: ' + config.stopAt);
+  if (config.subtraction && config.subtraction !== 'Automatic')
+    opts.push('Subtraction: ' + config.subtraction);
   if (config.numeratorRows && config.numeratorRows.length > 0) {
     const numStr = config.numeratorRows.map(r =>
       r.expr + (r.exp && r.exp !== '1' ? ' [\u03BD=' + r.exp + ']' : '')
@@ -14261,6 +14268,9 @@ function renderSymanzikFormula(view, data) {
 
 const SCAN_LABELS = ['Initialization','Building integrands','Tropical subtractions','Expanding the integrand','Setting up the directories','Scoring gauges','Finding linear orders','Setting up the kernels','Integrating','Collecting the results'];
 const NOSCAN_LABELS = ['Initialization','Expanding the integrand','Setting up the directories','Finding linear orders','Setting up the kernels','Integrating','Collecting the results'];
+// v2: stages of the undamped subtraction (stage.json carries Route: 'Undamped'). The route
+// sets 2 and 3 itself; 4 to 7 are those of the evaluator it hands over to.
+const UNDAMPED_LABELS = ['Initialization','Searching for an integration order','Setting up the directories','Setting the order','Setting up the kernels','Integrating','Collecting results'];
 
 function updateProgressFromLog(logText) {
   // Color-code and update log display
@@ -14754,7 +14764,7 @@ async function pollStageProgress() {
     const count = stg.StageCount || 10;
     const isDone = stg.Stage === 'Done';
     const isFailed = stg.Stage === 'Failed';
-    const labels = (count <= 7) ? NOSCAN_LABELS : SCAN_LABELS;
+    const labels = (stg.Route === 'Undamped') ? UNDAMPED_LABELS : ((count <= 7) ? NOSCAN_LABELS : SCAN_LABELS);
     const labelFor = i => (i > 0 && i <= labels.length) ? labels[i - 1] : String(i);
 
     // Update progress border target
@@ -18195,7 +18205,20 @@ function formatGaugeLabel(name) {
 //   (a) nNPTerms == 1  → "Nilsson-Passare not engaged · N facets · prefactor ε^k"
 //   (b) 2 ≤ nNPTerms ≤ 10 → lists verbatim
 //   (c) nNPTerms > 10  → summary stats (range, mean, mode)
+// v2: true when the estimate's gauge is of class N and the configuration does not force the
+// damped subtraction, so that the run takes (or first tries) the undamped subtraction.
+function estimateIsUndamped(data) {
+  const cls = (data && data.subtractionClass) || '';
+  return (cls === 'N1' || cls === 'N2') && computeConfig.subtraction !== 'Damped';
+}
+
 function formatTier2Body(tier2Data) {
+  if (estimateIsUndamped(tier2Data)) {
+    // The continuation counts of the damped subtraction do not describe this run.
+    const nt = tier2Data.undampedTerms ?? -1;
+    return 'Undamped subtraction' + (nt > 0 ? ` \u00b7 ${nt} term${nt !== 1 ? 's' : ''}` : '') +
+      (tier2Data.subtractionClass === 'N2' ? ' \u00b7 power divergence' : '');
+  }
   const nNP = tier2Data.nNPTerms ?? 0;
   const facetsList = Array.isArray(tier2Data.facetsList) ? tier2Data.facetsList : [];
   const poleList = Array.isArray(tier2Data.prefactorPoleOrders) ? tier2Data.prefactorPoleOrders : [];
@@ -18679,9 +18702,12 @@ function computeTier2Score(data, stats) {
   if (data.scaleless) return 0;
 
   const nVars = data.nVars || 0;
-  const nNPTerms = data.nNPTerms ?? 0;
+  // v2: on the undamped subtraction there is one expansion, whose terms take the place of
+  // the facets of the damped one.
+  const undamped = estimateIsUndamped(data) && (data.undampedTerms ?? -1) > 0;
+  const nNPTerms = undamped ? 1 : (data.nNPTerms ?? 0);
   // totalFacets mirrors the old nSubIntegrands scalar the kernel still emits.
-  const totalFacets = data.nSubIntegrands || 0;
+  const totalFacets = undamped ? data.undampedTerms : (data.nSubIntegrands || 0);
   const leadingEpsOrder = data.leadingEpsOrder || 0;
 
   if (nNPTerms === 0 && totalFacets === 0) return 0.5;

@@ -32,4 +32,10 @@ bool period_tuples_enabled();
 SymCoef mint_period_sym(const PolyCtx& slim, const Word& w,
                         const MzvReductionTable& table, bool zero_one);
 
+// Start a new request for the per-thread memo of mint_period_sym: every
+// thread empties its memo at its next mint. Called at bridge entry, so the
+// in-process dylib keeps the minted periods of one request at most.
+// `HF_MINT_MEMO`=0 disables the memo (every mint evaluates afresh).
+void clear_mint_period_memo();
+
 }  // namespace hyperflint

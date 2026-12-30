@@ -139,7 +139,7 @@
         3,
         2
       ],
-      "resultTeXPreview": "\\varepsilon^{-1}\\colon \\frac{\\left(-360 \\pi ^2 \\zeta(3)-21600 \\zeta(5)\\right) M^{-2}}{2160} \\\\ \\varepsilon^{0}\\colon \\frac{M^{-2} \\left(64800 \\zeta(5) \\log \\left(M^2\\right)+1080 \\pi ^2 \\zeta(3) \\log \\left(M^2\\right)+64800 i \\pi  \\zeta(5)-33480 \\zeta(3)^2+1080 i \\pi ^3 \\zeta(3)-119 \\pi ^6\\right)}{2160}",
+      "resultTeXPreview": "\\varepsilon^{-1}\\colon \\frac{\\left(-360 \\pi ^2 \\zeta(3)-21600 \\zeta(5)\\right) M^{-2}}{2160} \\\\ \\varepsilon^{0}\\colon \\frac{M^{-2} \\left(64800 \\zeta(5) \\log \\left(M^2\\right)+1080 \\pi ^2 \\zeta(3) \\log \\left(M^2\\right)-64800 i \\pi  \\zeta(5)-33480 \\zeta(3)^2-1080 i \\pi ^3 \\zeta(3)-119 \\pi ^6\\right)}{2160}",
       "resultDataId": "a0c57fc5499a536b",
       "import": {
         "submittedBy": "Sebastian Mizera",
@@ -151,6 +151,15 @@
           "ancUrl": "https://arxiv.org/abs/2111.13595"
         },
         "importedAt": "2026-06-19"
+      },
+      "structural": {
+        "corrections": [
+          {
+            "date": "2026-10-31",
+            "action": "result_conjugated",
+            "note": "The stored result was the complex conjugate of the F - i0 result: a power such as (-MM)^(1-2eps) had been split as (-1)^(1-2eps) MM^(1-2eps), which is the MM - i0 side. Replaced by its complex conjugate (I -> -I), which is real at Euclidean points."
+          }
+        ]
       }
     }
   ],

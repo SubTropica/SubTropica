@@ -1,10 +1,19 @@
 // Phase 5f: HyperFLINT driver — port of HyperIntica.wl:4913.
 
 #include "hyperflint/integrator/hyper_int.hpp"
+#include "hyperflint/integrator/step_dump.hpp"  // MPL program item 5
+
+#include <filesystem>
+
+#ifndef HF_VERSION_STRING
+#define HF_VERSION_STRING "unknown"
+#endif
+#define HF_STEP_DUMP_VERSION HF_VERSION_STRING
 
 #include "hyperflint/integrator/env_flags.hpp"  // iter-77 Track-probe-ctx
 #include "hyperflint/integrator/integration_step.hpp"
 #include "hyperflint/reduce/mzv_reduce.hpp"  // substitute_var_rat
+#include "hyperflint/reduce/period_scratch.hpp"  // period_tuples_enabled (step dumps)
 #include "hyperflint/runtime/narrow_ctx_flag.hpp"  // R24v2 narrow-ctx defense
 #include "hyperflint/runtime/mem_budget.hpp"  // issue #52 round 4: HF_MEM_BUDGET_MB fuse
 #include "hyperflint/runtime/rat_split_verify.hpp"  // Phase A commit (3) verifier
@@ -1114,6 +1123,9 @@ RegulatorSym hyperflint_sym(const PolyCtx& ctx,
         return runtime::roundtrip_regulator_through_scs(reg, ctx, zw_tab, tag);
     };
 
+    if (var_indices.empty() && step_resume_plan()) {
+        throw std::runtime_error("resume: the request integrates no variable");
+    }
     if (var_indices.empty()) {
         return apply_v1_roundtrip_regulator(
             canonicalize_regulator_sym(
@@ -1136,6 +1148,79 @@ RegulatorSym hyperflint_sym(const PolyCtx& ctx,
             e.factored_den});
     }
 
+    // MPL program, item 5: a resumed request starts from a step dump,
+    // keeping the entries of its shard (integrator/step_dump.hpp). The
+    // input's checksum ties every dump to this integration.
+    size_t first_step = 0;
+    const auto& resume = step_resume_plan();
+    std::string input_id;
+    if (resume || !step_dump_dir().empty()) input_id = step_input_id(current, table);
+    std::vector<StepDumpShard> lineage;   // of a resumed run's output
+    auto dump_header = [&](const char* kind, size_t step) {
+        StepDumpHeader h;
+        h.kind = kind;
+        h.step = step;
+        for (size_t v : var_indices) h.vars_int.push_back(ctx.vars()[v]);
+        h.per_step_closure = per_step_closure_enabled();
+        h.period_tuples = period_tuples_enabled();
+        h.delta_split = contour_delta_split_enabled();
+        h.check_divergences = check_divergences;
+        h.input_id = input_id;
+        h.lineage = lineage;
+        return h;
+    };
+    if (resume) {
+        const StepDumpHeader h = read_step_dump_header(resume->dump);
+        const StepDumpHeader here = dump_header("state", h.step);
+        if (h.kind != "state" || h.vars_int != here.vars_int
+            || h.hf_version != HF_STEP_DUMP_VERSION
+            || h.per_step_closure != here.per_step_closure
+            || h.period_tuples != here.period_tuples
+            || h.delta_split != here.delta_split || h.input_id != here.input_id
+            || h.step == 0 || h.step >= var_indices.size()) {
+            throw std::runtime_error(
+                "resume: " + resume->dump + " is not a state of this integration "
+                "(kind, input, integration variables, step, reduction table, HyperFLINT "
+                "version or the flags HF_PER_STEP_CLOSURE, HF_PERIOD_TUPLES, "
+                "HF_CONTOUR_DELTA_SPLIT differ)");
+        }
+        if (resume->until_step
+            && (*resume->until_step < h.step || *resume->until_step + 1 >= var_indices.size())) {
+            throw std::runtime_error(
+                "resume: until_step must lie between the dump's step " + std::to_string(h.step)
+                + " and the next-to-last step " + std::to_string(var_indices.size() - 2));
+        }
+        std::string source_id;
+        current = regulator_sym_as_shuffle_list_sym(
+            read_step_dump(resume->dump, ctx, resume->shard, resume->shards, &source_id));
+        lineage = h.lineage;
+        lineage.push_back(StepDumpShard{source_id, resume->shard, resume->shards});
+        first_step = h.step;
+    }
+    // The state before step k >= 1 goes to HF_STEP_DUMP/step_<k>.jsonl. A
+    // state that cannot be dumped (algebraic letters, minted atoms) is
+    // skipped with a note on stderr, and the run goes on.
+    // An earlier file at the path is removed, so that it cannot pass for this
+    // run's.
+    auto dump_or_note = [&](const std::string& path, const char* kind, size_t step,
+                            const auto& terms) {
+        try {
+            std::filesystem::create_directories(step_dump_dir());
+            write_step_dump(path, ctx, dump_header(kind, step), terms);
+        } catch (const std::exception& e) {
+            std::remove(path.c_str());
+            std::fprintf(stderr, "[hf-step-dump] %s not written: %s\n", path.c_str(),
+                         e.what());
+        }
+    };
+    auto dump_state = [&](size_t step) {
+        // A resumed run holds one shard of a state: it never writes over
+        // the dumps of the run it resumes.
+        if (step_dump_dir().empty() || step == 0 || resume) return;
+        dump_or_note(step_dump_dir() + "/step_" + std::to_string(step) + ".jsonl",
+                     "state", step, current);
+    };
+
     const bool trace = step_trace_enabled();
     const bool mi_stats = mi_stats_enabled();
     const bool mi_heap_visit = mi_heap_visit_enabled();
@@ -1152,11 +1237,12 @@ RegulatorSym hyperflint_sym(const PolyCtx& ctx,
         const char* e = std::getenv("HF_PROGRESS");
         return e && e[0] == '1';
     }();
-    for (size_t step = 0; step + 1 < var_indices.size(); ++step) {
+    for (size_t step = first_step; step + 1 < var_indices.size(); ++step) {
         // Issue #52 round 4: serial memory-budget checkpoint at each
         // variable boundary (default-off single relaxed load; see
         // runtime/mem_budget.hpp).
         ::hyperflint::runtime::check_mem_budget("hyperflint_sym step boundary");
+        dump_state(step);
         if (hf_progress) {
             std::fprintf(stderr,
                 "[hf-progress] step %zu/%zu: integrating %s (entries=%zu)\n",
@@ -1250,11 +1336,25 @@ RegulatorSym hyperflint_sym(const PolyCtx& ctx,
         // design v2 §3.6a STEPS 1-3). When scalar_rep_enabled() is false,
         // `zw_tab` is null and every dereferencing site short-circuits via
         // its own runtime::scalar_rep_enabled() guard.
-        RegulatorSym reg = integration_step(ctx, current, var_indices[step],
-                                              table, zw_tab,
-                                              check_divergences,
-                                              introduce_algebraic_letters,
-                                              remaining);
+        //
+        // MPL program Phase 1: with `HF_PER_STEP_CLOSURE` set, every
+        // step's output is closed with that step's delta
+        // (integration_step_sym), as in HyperInt and HyperIntica.
+        // Closing only at the final step lets a positive letter left
+        // open here be closed later with a later step's sign (order
+        // 51243 on tst1). Opt-in until non-integer positive letters are
+        // closed too (see per_step_closure_enabled).
+        RegulatorSym reg = per_step_closure_enabled()
+            ? integration_step_sym(ctx, current, var_indices[step],
+                                   table, zw_tab,
+                                   check_divergences,
+                                   introduce_algebraic_letters,
+                                   remaining)
+            : integration_step(ctx, current, var_indices[step],
+                               table, zw_tab,
+                               check_divergences,
+                               introduce_algebraic_letters,
+                               remaining);
         // Phase A commit (3): HF_RAT_SPLIT_VERIFY round-trip check.
         // No-op when the env gate is unset; aborts on bit-divergence
         // when set.
@@ -1346,6 +1446,13 @@ RegulatorSym hyperflint_sym(const PolyCtx& ctx,
         // 2026-05-05 (path-A diagnostic): walk persistent state after step.
         emit_parity1_probe(step, ctx.vars()[var_indices[step]], current);
 
+        // MPL program, item 5: a resumed run that stops after this step
+        // writes the state it reached and returns nothing.
+        if (resume && resume->until_step && *resume->until_step == step) {
+            write_step_dump(resume->write, ctx, dump_header("state", step + 1), current);
+            return RegulatorSym{};
+        }
+
         // §E iter-7 (Phase 6 REVISED lever 5 / iter-6 design.md): post-step
         // RSS-pressure LRU eviction. Hook fires AFTER the assignment back
         // to `current` and after all per-step diagnostics, in the outer
@@ -1361,6 +1468,7 @@ RegulatorSym hyperflint_sym(const PolyCtx& ctx,
         operator_memo::evict_post_step_hook();
     }
     // Final step: no remaining vars (empty list).
+    dump_state(var_indices.size() - 1);
     InputMetrics in_m;
     std::chrono::steady_clock::time_point t0;
     if (trace) {
@@ -1463,6 +1571,16 @@ RegulatorSym hyperflint_sym(const PolyCtx& ctx,
     // helper).  Default-off path: relaxed-load no-op.
     if (narrow_ctx_was_too_narrow()) {
         throw NarrowCtxTooNarrow{"hyperflint_sym"};
+    }
+    // MPL program, item 5: a resumed run that goes to the end writes its
+    // shard's result, and HF_STEP_DUMP the run's result, for merge_dumps.
+    if (resume && !resume->write.empty()) {
+        write_step_dump(resume->write, ctx, dump_header("result", var_indices.size()),
+                        final_reg);
+    }
+    if (!step_dump_dir().empty() && !resume) {
+        dump_or_note(step_dump_dir() + "/result.jsonl", "result", var_indices.size(),
+                     final_reg);
     }
     // Phase-B B7 exit adapter: per-RegulatorSym round-trip on the
     // driver-level return.

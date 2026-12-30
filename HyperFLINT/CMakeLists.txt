@@ -210,7 +210,9 @@ set(HF_SOURCES
     src/integrator/gcd_dispatch.cpp
     src/integrator/section_6d_dfs_cap.cpp
     src/integrator/hyper_int.cpp
+    src/integrator/step_dump.cpp
     src/integrator/lr_search.cpp
+    src/integrator/cg_reduction.cpp   # stage 9 (2026-12-28): the compatibility-graph reduction
     src/algebra/euler_chi.cpp     # Doppio port phase 1 (2026-06-05): DK chi counter
     src/algebra/euler_filter.cpp  # Doppio port phase 2: chi-drop letter filter
     src/integrator/lr_scan.cpp    # Doppio port phase 3: projective gauge scan + conic/carry keep-rules
@@ -219,6 +221,7 @@ set(HF_SOURCES
     src/integrator/sharded_flat_map.cpp
     src/integrator/step_strategy.cpp  # Track 6.3 iter-35
     src/bridge/handlers.cpp
+    src/bridge/cg_handlers.cpp        # stage 9: the operations cg_path, cg_table, cg_search, cg_batch
     src/bridge/c_abi.cpp  # Track 8.1b chunk-2 (iter-47): stable C ABI surface
     src/reduce/mzv_reduce.cpp
     src/reduce/mzv_expansion.cpp   # HF basis-ctx campaign (2026-05-28); design.md §5.1
@@ -661,6 +664,29 @@ add_executable(hyperflint-test-period-tuples
                test/unit/test_period_tuples.cpp)
 target_link_libraries(hyperflint-test-period-tuples PRIVATE hyperflint)
 add_test(NAME hf-period-tuples COMMAND hyperflint-test-period-tuples)
+
+# MPL program, Phase 1 item 2: positive rational letters in the contour
+# closure. Run with HF_PER_STEP_CLOSURE unset and set; only the letter test
+# depends on it.
+add_executable(hyperflint-test-contour-rationals
+               test/unit/test_contour_rationals.cpp)
+target_link_libraries(hyperflint-test-contour-rationals PRIVATE hyperflint)
+add_test(NAME hf-contour-rationals COMMAND hyperflint-test-contour-rationals
+         ${CMAKE_SOURCE_DIR}/data/mzv_reductions.json)
+add_test(NAME hf-contour-rationals-per-step COMMAND hyperflint-test-contour-rationals
+         ${CMAKE_SOURCE_DIR}/data/mzv_reductions.json)
+set_tests_properties(hf-contour-rationals-per-step PROPERTIES
+                     ENVIRONMENT "HF_PER_STEP_CLOSURE=1")
+
+# MPL program, Phase 1 item 5: step dumps, sharded resumes and their merge
+# (integrator/step_dump.hpp) on Smirnov tst0, with and without per-step
+# closure.
+add_test(NAME hf-step-dump
+         COMMAND python3 ${CMAKE_SOURCE_DIR}/test/scripts/check_step_dump.py
+                 $<TARGET_FILE:hyperflint-cli>
+                 ${CMAKE_SOURCE_DIR}/test/Smirnov/tst0.txt
+                 ${CMAKE_SOURCE_DIR}/data/mzv_reductions.json
+                 ${CMAKE_CURRENT_BINARY_DIR}/step_dump_test)
 
 add_executable(hyperflint-test-lf-perfpow test/test_lf_perfpow.cpp)
 target_link_libraries(hyperflint-test-lf-perfpow PRIVATE hyperflint)
@@ -1223,6 +1249,107 @@ add_test(NAME hf-json-bracketed-names
          COMMAND hyperflint-test-json-bracketed-names
                  ${CMAKE_CURRENT_SOURCE_DIR}/test/fixtures/bracketed_names_face.json)
 
+# The compatibility-graph reduction (stage 9 of the v2 plan, 2026-12-28).
+# hf-cg-reduction-unit: unit tests of the module and of its bridge operations (normal
+# form, factor filter, registration checks, determinant, divisor test under a bound,
+# factor identity, id limit, clause hook, determinism, limits, the last-level state of
+# the search).  hf-cg-hyperint-tables: the 62 stored table entries of HyperInt's
+# cgReduction (Maple) for the massless box, the massless pentagon and the two-loop kite,
+# rules Clique and Francis, through the command-line binary.
+add_executable(hyperflint-test-cg-reduction test/unit/test_cg_reduction.cpp)
+target_link_libraries(hyperflint-test-cg-reduction PRIVATE hyperflint)
+if(APPLE)
+    target_link_options(hyperflint-test-cg-reduction
+                        PRIVATE
+        "-Wl,-U,_mi_collect"
+        "-Wl,-U,_mi_heap_collect"
+        "-Wl,-U,_mi_heap_main"
+        "-Wl,-U,_mi_heap_visit_abandoned_blocks"
+        "-Wl,-U,_mi_heap_visit_blocks"
+        "-Wl,-U,_mi_option_get"
+        "-Wl,-U,_mi_option_set"
+        "-Wl,-U,_mi_process_info"
+        "-Wl,-U,_mi_subproc_main"
+        "-Wl,-U,_mi_subproc_visit_heaps")
+endif()
+add_test(NAME hf-cg-reduction-unit COMMAND hyperflint-test-cg-reduction)
+if(EXISTS ${CMAKE_SOURCE_DIR}/../scripts/data/cg_reduction_hyperint_tables.txt)
+    add_test(NAME hf-cg-hyperint-tables
+             COMMAND python3 ${CMAKE_SOURCE_DIR}/test/scripts/check_cg_hyperint_tables.py
+                     $<TARGET_FILE:hyperflint-cli>
+                     ${CMAKE_SOURCE_DIR}/../scripts/data/cg_reduction_hyperint_tables.txt)
+endif()
+
+# hf-cg-limits: limits, an overrun inside one computation, and malformed requests of the
+# operations cg_*.  hf-cg-planted-control: the comparison with a clause name that does not
+# exist must fail, so that the tests hf-cg-planted-* cannot pass on error lines.
+if(EXISTS ${CMAKE_SOURCE_DIR}/../scripts/data/cg_reference_fixtures.jsonl)
+    add_test(NAME hf-cg-limits
+             COMMAND python3 ${CMAKE_SOURCE_DIR}/test/scripts/check_cg_limits.py
+                     $<TARGET_FILE:hyperflint-cli>
+                     ${CMAKE_SOURCE_DIR}/../scripts/data/cg_reference_fixtures.jsonl)
+    add_test(NAME hf-cg-planted-control
+             COMMAND python3 ${CMAKE_SOURCE_DIR}/test/scripts/compare_cg_reference.py
+                     $<TARGET_FILE:hyperflint-cli>
+                     ${CMAKE_SOURCE_DIR}/../scripts/data/cg_reference_fixtures.jsonl
+                     --skip-clauses nosuchclause --expect-difference)
+    set_tests_properties(hf-cg-planted-control PROPERTIES WILL_FAIL TRUE)
+endif()
+# hf-cg-independent: the step written from Definition 3.6.12 with sympy, against the same
+# file, on the steps and paths with at most 5 variables (skipped without sympy).
+if(EXISTS ${CMAKE_SOURCE_DIR}/../scripts/data/cg_reference_fixtures.jsonl)
+    add_test(NAME hf-cg-independent
+             COMMAND python3 ${CMAKE_SOURCE_DIR}/test/scripts/check_cg_independent.py
+                     ${CMAKE_SOURCE_DIR}/../scripts/data/cg_reference_fixtures.jsonl
+                     --max-vars 5)
+    set_tests_properties(hf-cg-independent PROPERTIES SKIP_RETURN_CODE 77)
+endif()
+# hf-cg-reference-fixtures: the module against the Mathematica module on 804 cases
+# (random graphs and tables of scripts/test_cg_reduction.wl, the ladders, the vacuum
+# banana, the double box with a massive rung), by fingerprints of the graphs.  The file
+# is written by scripts/cg_reference.wl.  hf-cg-planted-<clause>: the same comparison
+# with one edge clause left out of the engine must fail.
+if(EXISTS ${CMAKE_SOURCE_DIR}/../scripts/data/cg_reference_fixtures.jsonl)
+    add_test(NAME hf-cg-reference-fixtures
+             COMMAND python3 ${CMAKE_SOURCE_DIR}/test/scripts/compare_cg_reference.py
+                     $<TARGET_FILE:hyperflint-cli>
+                     ${CMAKE_SOURCE_DIR}/../scripts/data/cg_reference_fixtures.jsonl)
+    foreach(_cg_clause within zeroInf zeroZero infInf resCoef triangle constRes)
+        add_test(NAME hf-cg-planted-${_cg_clause}
+                 COMMAND python3 ${CMAKE_SOURCE_DIR}/test/scripts/compare_cg_reference.py
+                         $<TARGET_FILE:hyperflint-cli>
+                         ${CMAKE_SOURCE_DIR}/../scripts/data/cg_reference_fixtures.jsonl
+                         --skip-clauses ${_cg_clause} --expect-difference)
+    endforeach()
+endif()
+
+# Counter of nonlinear factors skipped by transform_word (v2, 2026-12-15).
+# The `hyperflint` op reports "dropped_nonlinear_factors": 0 for a linearly
+# reducible request, a positive count when a factor of degree >= 2 in the
+# integration variable is skipped, per request, and 0 with algebraic letters.
+# Handler-level; same mimalloc weak-extern handling as the test above.
+add_executable(hyperflint-test-dropped-nonlinear-counter
+               test/unit/test_dropped_nonlinear_counter.cpp)
+target_link_libraries(hyperflint-test-dropped-nonlinear-counter PRIVATE hyperflint)
+target_compile_definitions(hyperflint-test-dropped-nonlinear-counter PRIVATE
+                           HF_TEST_MZV_DATA=${CMAKE_CURRENT_SOURCE_DIR}/data/mzv_reductions.json)
+if(APPLE)
+    target_link_options(hyperflint-test-dropped-nonlinear-counter
+                        PRIVATE
+        "-Wl,-U,_mi_collect"
+        "-Wl,-U,_mi_heap_collect"
+        "-Wl,-U,_mi_heap_main"
+        "-Wl,-U,_mi_heap_visit_abandoned_blocks"
+        "-Wl,-U,_mi_heap_visit_blocks"
+        "-Wl,-U,_mi_option_get"
+        "-Wl,-U,_mi_option_set"
+        "-Wl,-U,_mi_process_info"
+        "-Wl,-U,_mi_subproc_main"
+        "-Wl,-U,_mi_subproc_visit_heaps")
+endif()
+add_test(NAME hf-dropped-nonlinear-counter
+         COMMAND hyperflint-test-dropped-nonlinear-counter)
+
 # verify_order_is_lr multi-group false-negative regression (2026-06-17).
 # Posts verify_order request bodies to hyperflint::handlers::find_lr_orders
 # and asserts: (1) the real e26 2-group face is LR in its search-found order
@@ -1238,6 +1365,30 @@ target_link_libraries(hyperflint-test-verify-order-multigroup
                       PRIVATE hyperflint)
 if(APPLE)
     target_link_options(hyperflint-test-verify-order-multigroup
+                        PRIVATE
+        "-Wl,-U,_mi_collect"
+        "-Wl,-U,_mi_heap_collect"
+        "-Wl,-U,_mi_heap_main"
+        "-Wl,-U,_mi_heap_visit_abandoned_blocks"
+        "-Wl,-U,_mi_heap_visit_blocks"
+        "-Wl,-U,_mi_option_get"
+        "-Wl,-U,_mi_option_set"
+        "-Wl,-U,_mi_process_info"
+        "-Wl,-U,_mi_subproc_main"
+        "-Wl,-U,_mi_subproc_visit_heaps")
+endif()
+
+# find_lr_orders "table_only" mode / lr_search::reduction_table (2026-09-30,
+# SubTropica STCGTable): the massless-box subset table against an independent
+# Mathematica reference, the JSON row shape and inert search envelope, one id
+# list per group, and refusal of conflicting mode fields.  Same mimalloc
+# weak-extern handling as the verify-order ctest (handlers.cpp TU).
+add_executable(hyperflint-test-reduction-table
+               test/unit/test_reduction_table.cpp)
+target_link_libraries(hyperflint-test-reduction-table
+                      PRIVATE hyperflint)
+if(APPLE)
+    target_link_options(hyperflint-test-reduction-table
                         PRIVATE
         "-Wl,-U,_mi_collect"
         "-Wl,-U,_mi_heap_collect"
@@ -2019,6 +2170,10 @@ add_test(NAME hf-find-lr-orders-carry-discharge
 # (e26), still reject a genuine deg-2 obstruction, and flag malformed orders.
 add_test(NAME hf-verify-order-multigroup
          COMMAND hyperflint-test-verify-order-multigroup)
+# Subset reduction table behind STCGTable (2026-09-30): box reference sets,
+# JSON shape, per-group rows, conflicting-field refusal.  Sub-second.
+add_test(NAME hf-reduction-table
+         COMMAND hyperflint-test-reduction-table)
 # Track 6.5b iter-42 (iter-40 binding rec B4): LibraryLink-boundary
 # roundtrip gate. Same 6 truth-table rows, but the entry path is
 # dlopen + dlsym of libhyperflint_librarylink.dylib instead of the
@@ -2283,3 +2438,28 @@ add_test(NAME st-json-bracketed-names
                  wolframscript -file
                  ${CMAKE_CURRENT_SOURCE_DIR}/test/scripts/st_json_bracketed_names.wl)
 set_tests_properties(st-json-bracketed-names PROPERTIES TIMEOUT 600 LABELS "wl")
+
+# v2 (2026-12-15): unit tests of the compatibility-graph reduction, the private
+# Mathematica module of SubTropica.wl behind the order-first search of the
+# undamped route.  WL-level like the tests above: it needs wolframscript and a
+# Wolfram license, so it runs only under a local `ctest -L wl`, never in CI.
+# Gates: the stored HyperInt tables (scripts/data/), the two published
+# definitions of the reduction step on random graphs, the best orders of a
+# table against an enumeration, and the massless ladder boxes up to four loops.
+add_test(NAME st-cg-reduction
+         COMMAND ${CMAKE_COMMAND} -E env "ST_ROOT=${CMAKE_CURRENT_SOURCE_DIR}/.." --
+                 wolframscript -file
+                 ${CMAKE_CURRENT_SOURCE_DIR}/../scripts/test_cg_reduction.wl)
+set_tests_properties(st-cg-reduction PROPERTIES TIMEOUT 900 LABELS "wl")
+
+# v2 (2026-12-15): unit suite T0 of the undamped subtraction.  The builder
+# STUndampedSubtraction (cones, sections, volumes, initial forms and slices,
+# guards) and the integration of its terms by the package's integration
+# stage on HyperFLINT and HyperIntica, against closed forms, with controls
+# that must fail.  WL-level: needs wolframscript, polymake, ginsh and the
+# staged HyperFLINT binaries; local `ctest -L wl` only.  About 15 minutes.
+add_test(NAME st-undamped
+         COMMAND ${CMAKE_COMMAND} -E env "ST_ROOT=${CMAKE_CURRENT_SOURCE_DIR}/.." --
+                 wolframscript -file
+                 ${CMAKE_CURRENT_SOURCE_DIR}/../scripts/test_undamped.wl)
+set_tests_properties(st-undamped PROPERTIES TIMEOUT 3600 LABELS "wl")

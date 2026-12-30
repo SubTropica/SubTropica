@@ -254,8 +254,13 @@ Rat zero_one_period(const PolyCtx& ctx,
         bool out_of_scope = false;
         for (const auto& l : word.letters) {
             if (!letter_is_integer(l)) {
+                std::string wj;
+                for (size_t i = 0; i < word.size(); ++i) {
+                    wj += (i ? "," : "") + word[i].to_string();
+                }
                 throw std::runtime_error(
-                    "zero_one_period: non-integer letter (Phase 6b scope)");
+                    "zero_one_period: non-integer letter " + l.to_string()
+                    + " in word [" + wj + "] (Phase 6b scope)");
             }
             long v = letter_as_integer(l);
             if (v != -1 && v != 0 && v != 1) out_of_scope = true;

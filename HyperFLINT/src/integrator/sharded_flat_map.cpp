@@ -7,9 +7,21 @@
 namespace hyperflint {
 
 template <std::size_t N_SHARDS>
+void ShardedFlatMap<N_SHARDS>::add_into(Inner& m, typename Inner::iterator it,
+                                        SymCoef& chunk) {
+    // In eager mode every stored entry holds exactly one chunk: it is
+    // created with one and erased when its sum vanishes.
+    SymCoef& sum = it->second.chunks.front();
+    sum += chunk;
+    if (sum.is_zero()) m.erase(it);
+}
+
+template <std::size_t N_SHARDS>
 void ShardedFlatMap<N_SHARDS>::merge_one(const Key& key,
                                          const RegKey& regkey,
                                          SymCoef chunk) {
+    // Eager mode keeps every stored sum nonzero.
+    if (eager_sum && chunk.is_zero()) return;
     const std::size_t s = shard_idx(key);
     std::lock_guard<std::mutex> g(mutexes_[s]);
     auto& m  = shards_[s];
@@ -19,6 +31,8 @@ void ShardedFlatMap<N_SHARDS>::merge_one(const Key& key,
         acc.key = regkey;
         acc.chunks.push_back(std::move(chunk));
         m.emplace(key, std::move(acc));
+    } else if (eager_sum) {
+        add_into(m, it, chunk);
     } else {
         it->second.chunks.push_back(std::move(chunk));
     }
@@ -32,6 +46,22 @@ void ShardedFlatMap<N_SHARDS>::merge_pending(const Key& key,
     const std::size_t s = shard_idx(key);
     std::lock_guard<std::mutex> g(mutexes_[s]);
     auto& m  = shards_[s];
+    if (eager_sum) {
+        for (auto& c : chunks) {
+            if (c.is_zero()) continue;
+            auto it = m.find(key);
+            if (it == m.end()) {
+                MonomialAcc acc;
+                acc.key = regkey;
+                acc.chunks.push_back(std::move(c));
+                m.emplace(key, std::move(acc));
+            } else {
+                add_into(m, it, c);
+            }
+        }
+        chunks.clear();
+        return;
+    }
     auto  it = m.find(key);
     if (it == m.end()) {
         MonomialAcc acc;

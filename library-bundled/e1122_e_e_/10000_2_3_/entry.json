@@ -72,8 +72,19 @@
         3
       ],
       "verificationStatus": "pass_pysecdec",
+      "verified": true,
+      "verifiedMethod": "pySecDec",
       "resultDataId": "b0a3c677ea8ea29e",
-      "resultTeXPreview": "\\frac{1}{\\varepsilon^2}+\\frac{-\\log \\left(M_2^2\\right)-\\log \\left(M_3^2\\right)-2 i \\pi +4}{\\varepsilon}+\\left(\\log ^2\\left(M_2^2\\right)-\\frac{1}{2} \\log ^2\\left(M_2^2 M_3^{-2}\\right)+\\log ^2\\left(M_3^2\\right)+2 i (\\pi +2 i) \\log \\left(M_2^2\\right)+2 i \\pi  \\log \\left(M_3^2\\right)-4 \\log \\left(M_3^2\\right)-2 \\zeta(2)-\\frac{11 \\pi ^2}{6}-8 i \\pi +12\\right)+O\\left(\\varepsilon^1\\right)"
+      "resultTeXPreview": "\\varepsilon^{-2}\\colon 1 \\\\ \\varepsilon^{-1}\\colon 4+2 i \\pi-\\log \\left(M_2^2\\right)-\\log \\left(M_3^2\\right) \\\\ \\varepsilon^{0}\\colon 12+8 i \\pi-\\frac{11 \\pi ^2}{6}-2 i (\\pi -2 i) \\log \\left(M_2^2\\right)+\\log ^2\\left(M_2^2\\right)-\\frac{1}{2} \\log ^2\\left(M_2^2 M_3^{-2}\\right)-4 \\log \\left(M_3^2\\right)-2 i \\pi  \\log \\left(M_3^2\\right)+\\log ^2\\left(M_3^2\\right)-2 \\zeta(2)",
+      "structural": {
+        "corrections": [
+          {
+            "date": "2026-10-31",
+            "action": "result_conjugated",
+            "note": "The stored result was the complex conjugate of the F - i0 result: a power such as (-MM)^(1-2eps) had been split as (-1)^(1-2eps) MM^(1-2eps), which is the MM - i0 side. Replaced by its complex conjugate (I -> -I), which is real at Euclidean points."
+          }
+        ]
+      }
     },
     {
       "resultType": "singularities",

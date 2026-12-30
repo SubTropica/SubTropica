@@ -1,6 +1,6 @@
 # 🥥 SubTropica
 
-[![Version](https://img.shields.io/badge/version-1.2.16-blue)](https://github.com/SubTropica/SubTropica)
+[![Version](https://img.shields.io/badge/version-2.0.0-blue)](https://github.com/SubTropica/SubTropica)
 [![Mathematica](https://img.shields.io/badge/Mathematica-13.1%2B-red)](https://www.wolfram.com/mathematica/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Data: CC BY-NC-SA 4.0](https://img.shields.io/badge/data_license-CC_BY--NC--SA_4.0-orange)](LICENSE-DATA)
@@ -12,17 +12,24 @@ A Mathematica package for computing Feynman integrals via tropical geometry. Sub
 
 Every code listing from the paper is reproduced and checked in [`PaperChecks.wl`](PaperChecks.wl) at the repository root — evaluate it end-to-end after ``Needs["SubTropica`"]`` to regenerate all quoted outputs.
 
-## New in v1.2
+## New in v2
 
-This version introduces **[HyperFLINT](HyperFLINT/README.md)**, a new analytic integration engine: a C++17 reimplementation of the hyperlogarithm algorithm on [FLINT](https://flintlib.org), with 3–10× end-to-end speedups over the built-in HyperIntica engine on realistic Feynman diagrams. We encourage installing it alongside the core package:
+Version 2 subtracts divergences with the undamped tropical subtraction scheme of G. Salvatori ([arXiv:2612.17265](https://arxiv.org/abs/2612.17265)) whenever it can certify one integration order for the integral. It fixes the gauge and the order first, from the integrand alone, and then integrates every term of the expansion along that order. With such an order an integral needs no Nilsson-Passare continuation, even if it has power divergences. The three-loop massless ladder, for example, has 400 terms and integrates in 22 minutes on 4 kernels.
 
-```mathematica
-PacletInstall["https://subtropi.ca/HyperFLINT.paclet"]
+The subtraction of v1 remains available as `"Subtraction" -> "Damped"` and as the automatic fallback, and every input of v1 still works, although a few options act differently on the new route. [`TUTORIAL.md`](TUTORIAL.md) compares the two versions input by input, and `$STLastRoute` records which subtraction a call used.
+
+Install the [HyperFLINT](HyperFLINT/README.md) engine as well, with `PacletInstall["https://subtropi.ca/HyperFLINT.paclet"]` ([details](#the-hyperflint-engine-macos-and-linux)): the new subtraction needs it for integrals whose order involves square-root letters, and uses the built-in engine otherwise.
+
+## AI agents
+
+The directory [`agent-plugin/`](agent-plugin/README.md) lets an AI coding agent run SubTropica and query its library: a skill, a batch command, and a local MCP server. In Claude Code:
+
+```
+claude plugin marketplace add SubTropica/SubTropica --sparse .claude-plugin agent-plugin
+claude plugin install subtropica@subtropica
 ```
 
-Once installed, it automatically becomes the default symbolic integrator of `STIntegrate`. More details are provided [below](#optional-the-hyperflint-backend-macos).
-
-This release also adds **experimental support for automatic rationalization**: the `Rationalize` option of `STIntegrate` looks for a change of variables that rationalizes square-root letters (currently the genus-zero, conic case) via an Euler substitution, extending the hyperlogarithm integrators to some integrals whose natural alphabet is algebraic.
+Other MCP clients start `agent-plugin/skills/subtropica/scripts/mcp_server.py` with `python3`. The computations run on your machine with your Mathematica license. [`agent-plugin/README.md`](agent-plugin/README.md) has the requirements, the settings and the limits.
 
 ## Features
 
@@ -32,7 +39,8 @@ This release also adds **experimental support for automatic rationalization**: t
 - **Interactive GUI** — draw Feynman diagrams, assign masses, configure options, and integrate, all from a graphical interface launched with `STIntegrate[]`.
 - **Multiple input formats** — Feynman graphs, propagator lists with numerators, or raw Euler integrands
 - **Parallelized pipeline** — automatic GL(1) gauge fixing, linear reducibility analysis, tropical subtraction scheme, and parallel integration of hyperlogarithms
-- **HyperFLINT**: optional C++17/FLINT analytic backend for hyperlogarithm integration (macOS/Linux; install the `HyperFLINT` add-on paclet)
+- **HyperFLINT**: C++17/FLINT engine for hyperlogarithm integration, 3–10× faster than HyperIntica on realistic diagrams (macOS/Linux; install the `HyperFLINT` add-on paclet)
+- **Rationalization** (experimental): the `Rationalize` option of `STIntegrate` looks for an Euler substitution that rationalizes square-root letters (genus-zero, conic case)
 
 ## Online version & library
 
@@ -64,7 +72,7 @@ PacletInstall["https://subtropi.ca/SubTropica.paclet"]
 
 After install, load with ``Needs["SubTropica`"]``. Upgrades happen automatically on the next `PacletInstall` call (the `.paclet` archive carries the version).
 
-#### Optional: the HyperFLINT backend (macOS)
+#### The HyperFLINT engine (macOS and Linux)
 
 HyperFLINT is a fast analytic backend (a C++17 reimplementation of the hyperlogarithm algorithm on FLINT). It does **not** ship with the core paclet — install the add-on once:
 
@@ -102,7 +110,7 @@ SubTropica uses several external tools. Configure them with:
 
 ```mathematica
 ConfigureSubTropica[
-  (* required *)
+  (* required; detected automatically if omitted *)
   PolymakePath     -> "/opt/homebrew/bin/polymake",
   (* recommended *)
   FiniteFlowPath   -> "path/to/FiniteFlow",
@@ -131,10 +139,11 @@ ConfigureSubTropica[
   GinshPath        -> "path/to/ginsh",
   MaplePath        -> "path/to/maple",
   HyperIntPath     -> "path/to/HyperInt.mpl",
-  FormPath         -> "path/to/form",          (* resolved from PATH if omitted *)
   HyperFormPath    -> "path/to/HyperFORM/src"  (* dir containing hyperform.h *)
 ];
 ```
+
+Paths that are not set are detected at load time. `polymake`, `ginsh`, `python3` and `Singular` are taken from the kernel's `$PATH` or from the standard install directories: `/opt/homebrew/bin`, `/usr/local/bin` and `/opt/local/bin` on macOS (searched before `$PATH`, which the front end inherits without the Homebrew prefixes), and `/usr/local/bin`, `/usr/bin`, Linuxbrew, `~/.local/bin` and the conda base prefixes on Linux (searched after `$PATH`, so an active conda environment takes precedence). A path set with `ConfigureSubTropica` overrides the detected one. Note that `ConfigureSubTropica` saves every current path, detected ones included, so after the first call the saved paths are used until they are changed or cleared with `STResetConfig[]`.
 
 The configuration is persisted (`$UserBaseDirectory/Kernel/SubTropicaConfig.m`) and reapplied on every subsequent load, so `ConfigureSubTropica` needs to be called only once per machine. Clear it with `STResetConfig[]`.
 
@@ -146,7 +155,7 @@ The configuration is persisted (`$UserBaseDirectory/Kernel/SubTropicaConfig.m`) 
 | [FiniteFlow](https://github.com/peraro/finiteflow) | Recommended | Finite-field arithmetic for partial fractions |
 | [SPQR](https://github.com/Giu989/SPQR) | Recommended | Polynomial quotient via finite-field reconstruction (paired with FiniteFlow) |
 | Python ≥ 3.8 | Optional | Interactive GUI (`STIntegrate[]`) and the pySecDec driver |
-| [pySecDec](https://github.com/gudrunhe/secdec) / [FIESTA](https://bitbucket.org/feynmanIntegrals/fiesta) / [AMFlow](https://gitlab.com/multiloop-pku/amflow) / [feyntrop](https://github.com/michibo/feyntrop) | Optional | Numerical cross-checks via `STNIntegrate` / `STVerify` |
+| [pySecDec](https://github.com/gudrunhe/secdec) / [FIESTA](https://gitlab.com/feynmanintegrals/fiesta) / [AMFlow](https://gitlab.com/multiloop-pku/amflow) / [feyntrop](https://github.com/michibo/feyntrop) | Optional | Numerical cross-checks via `STNIntegrate` / `STVerify` |
 | [LiteRed](https://inp.nsk.su/~lee/programs/LiteRed/) / [FIRE](https://gitlab.com/feynmanintegrals/fire) | Optional | IBP reducers used by the AMFlow backend |
 | [ginsh](https://www.ginac.de/) | Optional | Numerical evaluation of hyperlogarithms |
 | [msolve](https://msolve.lip6.fr) | Optional | Groebner-basis backend for experimental linear-reducibility tooling; `brew install msolve` |
@@ -160,7 +169,7 @@ The configuration is persisted (`$UserBaseDirectory/Kernel/SubTropicaConfig.m`) 
 
 If FiniteFlow and SPQR are already on Mathematica's `$Path`, the package detects and loads them automatically — no need to set `FiniteFlowPath`/`SPQRPath` in that case. After configuration, verify the install with `STBenchmark[]`.
 
-Most of the open-source tools above can be installed for you: `STInstallDependencies[]` (or the *install missing packages* link that appears under the welcome banner after a new install) runs the documented install commands — Homebrew formulas, the pySecDec pip install, the IterInt driver build — after showing you exactly what it will execute. Tools that need a license or a manual download (Maple, Fermat, FIESTA, AMFlow, Kira) print their install instructions instead.
+Most of the open-source tools above can be installed for you: `STInstallDependencies[]` (or the *install missing packages* link that appears under the welcome banner after a new install) runs the documented install commands — Homebrew formulas, the pySecDec pip install, the IterInt driver build — after showing you exactly what it will execute. Tools that need a license or a manual download (Maple, Fermat, FIESTA, AMFlow, Kira) print their install instructions instead. The pySecDec install runs pip with the interpreter set by `PythonPath`; where that interpreter is externally managed (PEP 668, as Homebrew and Arch Python are), point `PythonPath` at a virtual environment first.
 
 #### Optional IBP ecosystem tools
 
@@ -175,9 +184,9 @@ These tools are auto-detected and shown in the welcome banner; none is required 
 | SpaSM | Sparse RREF linear algebra (NeatIBP dependency) | Built as part of NeatIBP setup; produces `spasm_macos/libspasm.dylib` | No separate path; located under `NeatIBPPath` |
 | [Singular](https://www.singular.uni-kl.de/) | CAS backend for NeatIBP's Groebner / syzygy computations | `brew install singular` or `www.singular.uni-kl.de` | `SingularPath -> "/path/to/Singular"` |
 | [FORM](https://github.com/vermaseren/form) | Vermaseren's symbolic manipulator | `brew install form` or `github.com/vermaseren/form` | `FormPath -> "/path/to/form"` (auto-detected from `$PATH`) |
-| [PolyLogTools](https://gitlab.com/hampel-classen/polylogtools) | Multiple polylogarithm and symbol manipulation | `gitlab.com/hampel-classen/polylogtools` | `PolyLogToolsPath -> "/path/to/PolyLogTools"` |
-| [Libra](https://github.com/Jiaqi-Li-IBM/Libra) | Canonical differential equation form | `github.com/Jiaqi-Li-IBM/Libra` | `LibraPath -> "/path/to/Libra"` |
-| [DiffExp](https://github.com/LinusHepp/DiffExp) | Differential-equation numeric transport | `github.com/LinusHepp/DiffExp` | `DiffExpPath -> "/path/to/diffexp"` |
+| [PolyLogTools](https://gitlab.com/pltteam/plt) | Multiple polylogarithm and symbol manipulation | `gitlab.com/pltteam/plt` | `PolyLogToolsPath -> "/path/to/PolyLogTools"` |
+| [Libra](https://github.com/rnlg/Libra) | Canonical differential equation form | `github.com/rnlg/Libra` | `LibraPath -> "/path/to/Libra"` |
+| [DiffExp](https://gitlab.com/hiddingm/diffexp) | Differential-equation numeric transport | `gitlab.com/hiddingm/diffexp` | `DiffExpPath -> "/path/to/diffexp"` |
 
 Typical setup call for the IBP ecosystem:
 
@@ -193,7 +202,7 @@ ConfigureSubTropica[
 ];
 ```
 
-`FormPath` and `SingularPath` are auto-detected from `$PATH` (Homebrew installs) if not specified. `FireFly` and `SpaSM` require no separate path option; they are located relative to `KiraPath` and `NeatIBPPath`, respectively.
+`SingularPath` is detected like `PolymakePath` (see Configuration above) and `FormPath` is resolved from `$PATH` if not specified. `FireFly` and `SpaSM` require no separate path option; they are located relative to `KiraPath` and `NeatIBPPath`, respectively.
 
 ## Architecture
 

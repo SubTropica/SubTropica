@@ -20,7 +20,7 @@ WindowFrame->Normal*)
 Notebook[{
 
 Cell[CellGroupData[{
-Cell["STBuildFactorTable", "ObjectName",ExpressionUUID->"527b625b-ecfb-4765-a04c-5c599cc26543"],
+Cell["STBuildFactorTable", "ObjectName",ExpressionUUID->"a9cb5638-218d-4243-ab9c-20df9b35bd12"],
 
 Cell[BoxData[GridBox[{
    {Cell[TextData[{
@@ -40,17 +40,17 @@ response parse and the table assembly; the INPUT polynomials are evaluated at \
 the call boundary like any Mathematica arguments, so kinematic variables must \
 be unassigned at build time (a session assignment m = 5 silently bakes 5 into \
 the input letters before STBuildFactorTable runs)."
-    }], "TableText",ExpressionUUID->"3ce0e740-2d03-4880-b156-078f9e5f6ed9"]}
+    }], "TableText",ExpressionUUID->"320fad88-9657-4120-9f61-b94783fafa31"]}
   },
   GridBoxAlignment->{"Columns" -> {{Left}}},
   GridBoxItemSize->{
    "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}]], "Usage",
- CellID->1,ExpressionUUID->"cc413a65-5519-4fb6-8237-8e38994e8f68"]
+ CellID->1,ExpressionUUID->"efe8f757-51eb-4be0-897e-ffbcb3fc1a53"]
 }, Open  ]],
 
 Cell[CellGroupData[{
 
-Cell["Options", "OptionsSection",ExpressionUUID->"81fc2c2f-46ad-4eba-9d28-0ad29dffc901"],
+Cell["Options", "OptionsSection",ExpressionUUID->"a9af6d77-d93b-4436-bd38-e714b3b8d7f6"],
 
 Cell[BoxData[GridBox[{
    {"\"\<Order\>\"", "Automatic", 
@@ -85,26 +85,26 @@ Cell[BoxData[GridBox[{
   },
   GridBoxAlignment->{"Columns" -> {Left, Left, Left}},
   GridBoxDividers->{"Rows" -> {True, {False}, True}}]], "OptionsTable",Express\
-ionUUID->"374156a5-099a-4e32-8d5b-3906eae534e6"]
+ionUUID->"32a98b6f-3734-4bc3-b14b-b20f98ae1fb6"]
 }, Open  ]],
 
 Cell[CellGroupData[{
 
-Cell["See Also", "SeeAlsoSection",ExpressionUUID->"b99b75b3-3f3d-4168-8f93-8dfa09364a4f"],
+Cell["See Also", "SeeAlsoSection",ExpressionUUID->"a0f1a61e-0f66-42e7-ba8c-18ffebabd2b0"],
 
 Cell[TextData[{
  Cell[BoxData[
   ButtonBox["STIntegrate",
    BaseStyle->"Link",
    ButtonData->"paclet:SubTropica/ref/STIntegrate"]], "InlineFormula",
-  ExpressionUUID->"d61f35ce-8eb8-49aa-90ee-cb8ff2693cd3"],
+  ExpressionUUID->"cf9cff11-2383-4cbe-bd78-ed6d825af9fe"],
  " \[EmptyVerySmallSquare] ",
  Cell[BoxData[
   ButtonBox["STHyperFlint",
    BaseStyle->"Link",
    ButtonData->"paclet:SubTropica/ref/STHyperFlint"]], "InlineFormula",
-  ExpressionUUID->"a4891e1a-f6d6-41e4-9273-a147497c7555"]
-}], "SeeAlso",ExpressionUUID->"b37855bd-1032-46ab-85dc-45fbf49264a5"]
+  ExpressionUUID->"ff85783a-34c4-44dd-87c7-4fede5ce552f"]
+}], "SeeAlso",ExpressionUUID->"be91ac84-eef9-4d34-8dcc-98947b339732"]
 }, Open  ]],
 
 Cell[CellGroupData[{
@@ -120,15 +120,15 @@ Cell[BoxData[
       BaseStyle->"ExtendedExamplesLink",
       ButtonData:>"ExtendedExamples"]}
    }],
-  $Line = 0; Null]], "PrimaryExamplesSection",ExpressionUUID->"b38580e0-367a-\
-475b-b8f2-d86227ff7022"],
+  $Line = 0; Null]], "PrimaryExamplesSection",ExpressionUUID->"15b4ee84-5206-\
+4aea-beee-b9df695a3a6d"],
 
 Cell["\<\
 Build the factor-prediction table for the Fubini reduction along the given \
 order (via HyperFLINT) and install it as $STFactorPredictorTable; the \
 reduce-time denominators over x are {s, t, s-t}.  Kinematic symbols must be \
 unassigned at call time.\
-\>", "ExampleText",ExpressionUUID->"f8ef0f75-1ee2-4f0c-b79b-e2cf9d499623"],
+\>", "ExampleText",ExpressionUUID->"101fa1f2-8fbb-4c29-8fb4-fb9ce6bc19aa"],
 
 Cell[BoxData[
  RowBox[{"STBuildFactorTable", "[", 
@@ -143,42 +143,42 @@ Cell[BoxData[
        RowBox[{"t", " ", "x"}], " ", "+", " ", "1"}], ")"}]}], "}"}], ",", 
    " ", 
    RowBox[{"\"\<Order\>\"", " ", "->", " ", 
-    RowBox[{"{", "x", "}"}]}]}], "]"}]], "Input",ExpressionUUID->"f0adefa9-\
-ba66-4acd-97f3-63f0455fbbf6"]
+    RowBox[{"{", "x", "}"}]}]}], "]"}]], "Input",ExpressionUUID->"0f5134fb-\
+b818-4f10-8286-fc557451e07f"]
 }, Open  ]],
 
 Cell[CellGroupData[{
 
-Cell["Metadata", "MetadataSection",ExpressionUUID->"98df2c57-5301-4611-875d-5de141104bd7"],
+Cell["Metadata", "MetadataSection",ExpressionUUID->"90beb545-597f-473f-9ce3-be4e9ce02960"],
 
 Cell[CellGroupData[{
 
-Cell["Categorization", "CategorizationSection",ExpressionUUID->"c1db31da-9e9a-4ac2-8922-7490a4d1271f"],
+Cell["Categorization", "CategorizationSection",ExpressionUUID->"727a305e-94db-4cd5-8447-43b6780da06b"],
 
 Cell["Symbol", "Categorization",
  CellLabel->
-  "Entity Type",ExpressionUUID->"d3467aac-0812-4350-a404-c1a3e9b8abc8"],
+  "Entity Type",ExpressionUUID->"671a87a6-1448-4bda-99c2-c7b8c11bee15"],
 
 Cell["SubTropica", "Categorization",
  CellLabel->
-  "Paclet Name",ExpressionUUID->"bf808098-08c8-4cb4-99bf-2db5a282386f"],
+  "Paclet Name",ExpressionUUID->"1719afb4-8a61-4c4b-89b4-5146bff8539b"],
 
 Cell["SubTropica`", "Categorization",
- CellLabel->"Context",ExpressionUUID->"4a1dc8a8-419c-42d4-8aab-c9aa2b2dc3d0"],
+ CellLabel->"Context",ExpressionUUID->"561e135d-6e2a-4ba2-ae72-31cba1ef3675"],
 
 Cell["SubTropica/ref/STBuildFactorTable", "Categorization",
- CellLabel->"URI",ExpressionUUID->"91a0141c-631f-4ac3-b8e6-5520fe38a25b"]
+ CellLabel->"URI",ExpressionUUID->"e6687aa2-1821-4615-96f4-43b27870628d"]
 }, Closed]],
 
 Cell[CellGroupData[{
 
-Cell["Keywords", "KeywordsSection",ExpressionUUID->"f946a24f-27fc-4bad-97a1-3c314f586c32"],
+Cell["Keywords", "KeywordsSection",ExpressionUUID->"14613cc8-e294-4684-8ef1-b1b39ae9c7da"],
 
-Cell["Feynman integral", "Keywords",ExpressionUUID->"be41e46a-5adc-4b32-983b-35c231bc98e3"],
+Cell["Feynman integral", "Keywords",ExpressionUUID->"a12b4383-80e2-43f6-80a4-bf459509458c"],
 
-Cell["tropical geometry", "Keywords",ExpressionUUID->"8168e3fc-cfb7-44db-8fa8-b22cb075e178"],
+Cell["tropical geometry", "Keywords",ExpressionUUID->"18343f97-2dd9-4a84-81e6-9dac8fd5407f"],
 
-Cell["dimensional regularization", "Keywords",ExpressionUUID->"2379ca27-2565-4289-8672-f9ef3810a58c"]
+Cell["dimensional regularization", "Keywords",ExpressionUUID->"6926ce40-6765-416d-a51c-3c2605bdb195"]
 }, Closed]]
 }, Open  ]]
 },
@@ -186,7 +186,7 @@ TaggingRules-><|"Paclet" -> "SubTropica"|>,
 FrontEndVersion->"15.0 for Mac OS X ARM (64-bit) (May 19, 2026)",
 StyleDefinitions->FrontEnd`FileName[{"Wolfram"}, "FunctionPageStylesExt.nb", 
   CharacterEncoding -> "UTF-8"],
-ExpressionUUID->"996016ba-1536-4c98-95d3-098dbb8a9156"
+ExpressionUUID->"eaf5f580-bb30-4581-b5e3-8f29afb0caa5"
 ]
 (* End of Notebook Content *)
 
@@ -200,37 +200,37 @@ CellTagsIndex->{}
 (*NotebookFileOutline
 Notebook[{
 Cell[CellGroupData[{
-Cell[576, 22, 95, 0, 70, "ObjectName",ExpressionUUID->"527b625b-ecfb-4765-a04c-5c599cc26543"],
-Cell[674, 24, 1545, 23, 70, "Usage",ExpressionUUID->"cc413a65-5519-4fb6-8237-8e38994e8f68",
+Cell[576, 22, 95, 0, 70, "ObjectName",ExpressionUUID->"a9cb5638-218d-4243-ab9c-20df9b35bd12"],
+Cell[674, 24, 1545, 23, 70, "Usage",ExpressionUUID->"efe8f757-51eb-4be0-897e-ffbcb3fc1a53",
  CellID->1]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[2256, 52, 88, 0, 70, "OptionsSection",ExpressionUUID->"81fc2c2f-46ad-4eba-9d28-0ad29dffc901"],
-Cell[2347, 54, 1501, 33, 70, "OptionsTable",ExpressionUUID->"374156a5-099a-4e32-8d5b-3906eae534e6"]
+Cell[2256, 52, 88, 0, 70, "OptionsSection",ExpressionUUID->"a9af6d77-d93b-4436-bd38-e714b3b8d7f6"],
+Cell[2347, 54, 1501, 33, 70, "OptionsTable",ExpressionUUID->"32a98b6f-3734-4bc3-b14b-b20f98ae1fb6"]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[3885, 92, 89, 0, 70, "SeeAlsoSection",ExpressionUUID->"b99b75b3-3f3d-4168-8f93-8dfa09364a4f"],
-Cell[3977, 94, 504, 12, 70, "SeeAlso",ExpressionUUID->"b37855bd-1032-46ab-85dc-45fbf49264a5"]
+Cell[3885, 92, 89, 0, 70, "SeeAlsoSection",ExpressionUUID->"a0f1a61e-0f66-42e7-ba8c-18ffebabd2b0"],
+Cell[3977, 94, 504, 12, 70, "SeeAlso",ExpressionUUID->"be91ac84-eef9-4d34-8dcc-98947b339732"]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[4518, 111, 424, 12, 70, "PrimaryExamplesSection",ExpressionUUID->"b38580e0-367a-475b-b8f2-d86227ff7022"],
-Cell[4945, 125, 337, 5, 70, "ExampleText",ExpressionUUID->"f8ef0f75-1ee2-4f0c-b79b-e2cf9d499623"],
-Cell[5285, 132, 463, 14, 70, "Input",ExpressionUUID->"f0adefa9-ba66-4acd-97f3-63f0455fbbf6"]
+Cell[4518, 111, 424, 12, 70, "PrimaryExamplesSection",ExpressionUUID->"15b4ee84-5206-4aea-beee-b9df695a3a6d"],
+Cell[4945, 125, 337, 5, 70, "ExampleText",ExpressionUUID->"101fa1f2-8fbb-4c29-8fb4-fb9ce6bc19aa"],
+Cell[5285, 132, 463, 14, 70, "Input",ExpressionUUID->"0f5134fb-b818-4f10-8286-fc557451e07f"]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[5785, 151, 90, 0, 70, "MetadataSection",ExpressionUUID->"98df2c57-5301-4611-875d-5de141104bd7"],
+Cell[5785, 151, 90, 0, 70, "MetadataSection",ExpressionUUID->"90beb545-597f-473f-9ce3-be4e9ce02960"],
 Cell[CellGroupData[{
-Cell[5900, 155, 102, 0, 70, "CategorizationSection",ExpressionUUID->"c1db31da-9e9a-4ac2-8922-7490a4d1271f"],
-Cell[6005, 157, 117, 2, 70, "Categorization",ExpressionUUID->"d3467aac-0812-4350-a404-c1a3e9b8abc8"],
-Cell[6125, 161, 121, 2, 70, "Categorization",ExpressionUUID->"bf808098-08c8-4cb4-99bf-2db5a282386f"],
-Cell[6249, 165, 115, 1, 70, "Categorization",ExpressionUUID->"4a1dc8a8-419c-42d4-8aab-c9aa2b2dc3d0"],
-Cell[6367, 168, 133, 1, 70, "Categorization",ExpressionUUID->"91a0141c-631f-4ac3-b8e6-5520fe38a25b"]
+Cell[5900, 155, 102, 0, 70, "CategorizationSection",ExpressionUUID->"727a305e-94db-4cd5-8447-43b6780da06b"],
+Cell[6005, 157, 117, 2, 70, "Categorization",ExpressionUUID->"671a87a6-1448-4bda-99c2-c7b8c11bee15"],
+Cell[6125, 161, 121, 2, 70, "Categorization",ExpressionUUID->"1719afb4-8a61-4c4b-89b4-5146bff8539b"],
+Cell[6249, 165, 115, 1, 70, "Categorization",ExpressionUUID->"561e135d-6e2a-4ba2-ae72-31cba1ef3675"],
+Cell[6367, 168, 133, 1, 70, "Categorization",ExpressionUUID->"e6687aa2-1821-4615-96f4-43b27870628d"]
 }, Closed]],
 Cell[CellGroupData[{
-Cell[6537, 174, 90, 0, 70, "KeywordsSection",ExpressionUUID->"f946a24f-27fc-4bad-97a1-3c314f586c32"],
-Cell[6630, 176, 91, 0, 70, "Keywords",ExpressionUUID->"be41e46a-5adc-4b32-983b-35c231bc98e3"],
-Cell[6724, 178, 92, 0, 70, "Keywords",ExpressionUUID->"8168e3fc-cfb7-44db-8fa8-b22cb075e178"],
-Cell[6819, 180, 101, 0, 70, "Keywords",ExpressionUUID->"2379ca27-2565-4289-8672-f9ef3810a58c"]
+Cell[6537, 174, 90, 0, 70, "KeywordsSection",ExpressionUUID->"14613cc8-e294-4684-8ef1-b1b39ae9c7da"],
+Cell[6630, 176, 91, 0, 70, "Keywords",ExpressionUUID->"a12b4383-80e2-43f6-80a4-bf459509458c"],
+Cell[6724, 178, 92, 0, 70, "Keywords",ExpressionUUID->"18343f97-2dd9-4a84-81e6-9dac8fd5407f"],
+Cell[6819, 180, 101, 0, 70, "Keywords",ExpressionUUID->"6926ce40-6765-416d-a51c-3c2605bdb195"]
 }, Closed]]
 }, Open  ]]
 }

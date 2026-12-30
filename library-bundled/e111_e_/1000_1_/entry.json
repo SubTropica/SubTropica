@@ -272,7 +272,16 @@
       "findRoots": false,
       "byteCount": 752,
       "resultDataId": "b7236ee91633a7e7",
-      "resultTeXPreview": "-\\frac{M^2}{4 \\varepsilon}+\\frac{1}{8} M^2 \\left(4 \\log \\left(M^2\\right)+4 i \\pi -13\\right)+O\\left(\\varepsilon^1\\right)"
+      "resultTeXPreview": "\\varepsilon^{-1}\\colon -\\frac{M^2}{4} \\\\ \\varepsilon^{0}\\colon \\frac{1}{8} M^2 \\left(4 \\log \\left(M^2\\right)-4 i \\pi -13\\right)",
+      "structural": {
+        "corrections": [
+          {
+            "date": "2026-10-31",
+            "action": "result_conjugated",
+            "note": "The stored result was the complex conjugate of the F - i0 result: a power such as (-MM)^(1-2eps) had been split as (-1)^(1-2eps) MM^(1-2eps), which is the MM - i0 side. Replaced by its complex conjugate (I -> -I), which is real at Euclidean points."
+          }
+        ]
+      }
     },
     {
       "resultType": "singularities",

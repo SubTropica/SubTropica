@@ -21,6 +21,7 @@
 #include <cstdint>
 #include <stdexcept>
 #include <string>
+#include <unordered_map>
 #include <unordered_set>
 #include <utility>
 #include <vector>
@@ -323,6 +324,40 @@ OrderVerifyResult verify_order_is_lr(
     const std::vector<size_t>& xvar_indices,
     const std::vector<size_t>& order_var_indices,
     bool allow_algebraic_letters = false);
+
+// The subset reduction table of the order search (2026-09-30; served by
+// find_lr_orders' "table_only" mode, wrapped by SubTropica's STCGTable).
+// sets[bits][g] is the letter set of group g after integrating out the
+// variables whose bits are set in `bits` (bit b <-> xvar_indices[b]), for
+// EVERY subset S, built as find_lr_orders' Step A builds it
+// (build_lr_set_table): for each pivot e in S, st_fubini_lr reduces the entry
+// of S minus e by e (leading coefficients, constant terms, discriminants,
+// pairwise resultants, factored), and the entry of S is the intersection over
+// the pivots, with sets[0] the input groups as given.  Pivots in which the
+// parent entry is nonlinear are included and the paths into a subset need
+// not be linear, so a subset has an entry whether or not an LR order reaches
+// it.  This is HyperInt's polynomial-reduction table L[S] (its polynomial
+// part) without the compatibility graph and with monomial letters kept.
+// Budget and fuse: the search's defaults (reset_lr_budget(); the predicted-
+// cost fuse HF_LR_MAX_STEP_COST is on whenever the time budget is), or the
+// fuse off with `complete`.  `skipped_paths` counts the reduction steps the
+// fuse refused; `loosened` holds the subsets whose entry may carry extra
+// letters because a step into them or into an ancestor was refused; a subset
+// all of whose parent steps were refused is absent from `sets`.  The time
+// budget HF_LR_TIME_BUDGET_S is checked per subset and inside st_fubini_lr
+// (LrBudgetExceeded).  More than kReductionTableMaxVars variables are refused.
+inline constexpr size_t kReductionTableMaxVars = 20;
+
+struct ReductionTable {
+    std::unordered_map<uint64_t, std::vector<std::vector<Poly>>> sets;
+    std::unordered_set<uint64_t> loosened;
+    size_t skipped_paths = 0;
+};
+
+ReductionTable reduction_table(
+    const std::vector<std::vector<Poly>>& group_polys,
+    const std::vector<size_t>& xvar_indices,
+    bool complete = false);
 
 }  // namespace lr_search
 }  // namespace hyperflint

@@ -16,6 +16,12 @@
 # The release is created exactly once, in the assemble job, to avoid a
 # double-create collision.
 #
+# Rehearsal without a tag: a manual run (workflow_dispatch) takes the tag to
+# rehearse as its input, builds every asset under that version from the
+# chosen branch, uploads the four paclets as the artifact "release-assets",
+# and creates NO release.  Example:
+#   gh workflow run release-paclet.yml --ref v2 -f tag=v2.0.0-rc2
+#
 # Install (core):
 #   PacletInstall["https://subtropi.ca/SubTropica.paclet"]
 # Install (macOS HyperFLINT add-on):
@@ -29,9 +35,20 @@ on:
       - "v*"
 
   workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag to rehearse, e.g. v2.0.0-rc2 (builds all assets, creates no release)"
+        required: true
+        type: string
 
 permissions:
   contents: write
+
+env:
+  # The tag this run builds for: the pushed tag, or on a manual run the "tag"
+  # input.  Every step reads REL_TAG and none reads the ref name of the run,
+  # which on a manual run is the name of the branch.
+  REL_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
 
 jobs:
   # ---------------------------------------------------------------------------
@@ -45,9 +62,25 @@ jobs:
       - name: Extract version from tag
         id: version
         run: |
-          TAG="${GITHUB_REF_NAME#v}"
+          TAG="${REL_TAG#v}"
           echo "version=$TAG" >> "$GITHUB_OUTPUT"
           echo "Version: $TAG"
+
+      - name: Compare the version of the package with the tag
+        run: |
+          # The engine takes its version from the tag, the package has its own,
+          # and the package loads only an engine of exactly its own version.
+          # A pushed tag of another version stops here; a rehearsal warns.
+          HFV="${REL_TAG#v}"; HFV="${HFV%%-rc*}"
+          VER=$(sed -n 's/.*\$SubTropicaVersion[[:space:]]*=[[:space:]]*"\([^"]*\)".*/\1/p' SubTropica.wl | head -1)
+          if [ "$VER" = "$HFV" ]; then
+            echo "Package and tag agree: $VER"
+          elif [ "$GITHUB_EVENT_NAME" = "push" ]; then
+            echo "::error::SubTropica.wl has version $VER, the tag gives $HFV: the package would refuse the engine"
+            exit 1
+          else
+            echo "::warning::SubTropica.wl has version $VER, the tag gives $HFV: the paclets of this rehearsal do not work together"
+          fi
 
       - name: Build core .paclet file
         shell: python3 {0}
@@ -142,7 +175,11 @@ jobs:
       matrix:
         include:
           - arch: macos-arm64
-            runner: macos-14
+            # macos-14 was retired (the v2.0.0-rc1 run stopped with "The
+            # configuration 'macos-14-arm64-us-xl' is not supported").  macos-15
+            # is the oldest arm64 image GitHub hosts, which keeps the minimum
+            # macOS of the Homebrew static archives as low as possible.
+            runner: macos-15
             brew: /opt/homebrew
           - arch: macos-x86_64
             runner: macos-15-intel
@@ -179,7 +216,7 @@ jobs:
           # HF_VERSION derives from the tag (v1.2.2 / v1.2.2-rc1 -> 1.2.2):
           # a HARDCODED version here stamped v1.2.2 binaries as 1.2.1, and the
           # loader's version gate would silently CLI-fall-back forever.
-          HFV="${GITHUB_REF_NAME#v}"; HFV="${HFV%%-rc*}"
+          HFV="${REL_TAG#v}"; HFV="${HFV%%-rc*}"
           FLAGS="-DHF_VERSION=$HFV -DHF_FLINT_STATIC_ARCHIVE=$FLINT_A"
           # On the x86_64 leg the brew prefix is /usr/local, but the CMake
           # GMP/MPFR static-archive defaults point at /opt/homebrew, so they
@@ -219,13 +256,14 @@ jobs:
           # guaranteed by the tag-derived -DHF_VERSION above.  Expect the
           # tag version here too (v1.2.2 / v1.2.2-rc1 -> 1.2.2): a
           # hardcoded grep failed the v1.2.2-rc1 cut on both macOS legs.
-          HFV="${GITHUB_REF_NAME#v}"; HFV="${HFV%%-rc*}"
+          HFV="${REL_TAG#v}"; HFV="${HFV%%-rc*}"
           grep -q "$HFV" "dist/${{ matrix.arch }}/VERSION"
           echo "VERSION manifest OK:"
           cat "dist/${{ matrix.arch }}/VERSION"
-          # hyperflint has no --version flag; --help must exit 0.
           "dist/${{ matrix.arch }}/hyperflint" --help >/dev/null
-          echo "Binary launches OK (--help exit 0)"
+          # the program states the version it was built with; it must be the one of the tag
+          "dist/${{ matrix.arch }}/hyperflint" --version | grep -qxF "HF_VERSION: $HFV"
+          echo "Binary launches and has version $HFV"
 
       - name: Upload HF dist artifact
         uses: actions/upload-artifact@v4
@@ -252,7 +290,26 @@ jobs:
     container:
       image: wolframresearch/wolframengine:latest
       options: --user root
+      # Preinstalled SDKs of the host that this job never uses, mounted so that
+      # the first step can delete them (Docker creates a missing source as an
+      # empty directory).  The container's writable layer is on the host disk,
+      # and the v2.0.0-rc1 run filled it during apt-get ("No space left on
+      # device"), after the Engine image had taken most of the free space.
+      volumes:
+        - /usr/local/lib/android:/host/android
+        - /usr/share/dotnet:/host/dotnet
+        - /usr/local/.ghcup:/host/ghcup
+        - /usr/share/swift:/host/swift
+        - /opt/hostedtoolcache/CodeQL:/host/codeql
     steps:
+      - name: Free disk space on the host
+        run: |
+          df -h /host/android | tail -1
+          for d in android dotnet ghcup swift codeql; do
+            find "/host/$d" -mindepth 1 -maxdepth 1 -exec rm -rf {} + 2>/dev/null || true
+          done
+          df -h /host/android | tail -1
+
       - name: Install build toolchain
         run: |
           export DEBIAN_FRONTEND=noninteractive
@@ -314,7 +371,7 @@ jobs:
           cmake -S HyperFLINT -B HyperFLINT/build-cli-linux \
             -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS="-O3" \
             -DHF_OPENMP=ON -DHF_MIMALLOC=OFF -DHF_LIBRARYLINK=OFF -DHF_CLI_STATIC_DEPS=ON \
-            -DHF_VERSION="$(v="${GITHUB_REF_NAME#v}"; echo "${v%%-rc*}")" \
+            -DHF_VERSION="$(v="${REL_TAG#v}"; echo "${v%%-rc*}")" \
             -DHF_FLINT_STATIC_ARCHIVE="$HF_DEPS/lib/libflint.a" \
             -DHF_GMP_STATIC_ARCHIVE="$HF_DEPS/lib/libgmp.a" \
             -DHF_MPFR_STATIC_ARCHIVE="$HF_DEPS/lib/libmpfr.a" \
@@ -369,7 +426,7 @@ jobs:
       - name: Extract version from tag
         id: version
         run: |
-          TAG="${GITHUB_REF_NAME#v}"
+          TAG="${REL_TAG#v}"
           echo "version=$TAG" >> "$GITHUB_OUTPUT"
           echo "Version: $TAG"
 
@@ -406,6 +463,7 @@ jobs:
           # SOFT-SKIP: the dylib is an optional speedup (the CLI fallback works),
           # so a missing/pointer/tiny file warns and ships CLI-only rather than
           # hard-failing the release. macOS-x86_64 stays CLI-only for now.
+          HFV="${REL_TAG#v}"; HFV="${HFV%%-rc*}"
           SRC="HyperFLINT/dist/macos-arm64/libhyperflint_librarylink.dylib"
           BYTES=$( [ -f "$SRC" ] && wc -c < "$SRC" || echo 0 )
           if [ ! -f "$SRC" ]; then
@@ -414,6 +472,14 @@ jobs:
             echo "::warning::$SRC is an unexpanded LFS pointer (checkout needs lfs: true) -- shipping CLI-only"
           elif [ "$BYTES" -lt 1000000 ]; then
             echo "::warning::$SRC suspiciously small (${BYTES} B) -- shipping CLI-only"
+          elif [ "$(strings -a "$SRC" | grep -cxF "$HFV")" -eq 0 ]; then
+            # the package refuses a library of another version, so a stale one is an error
+            if [ "$GITHUB_EVENT_NAME" = "push" ]; then
+              echo "::error::$SRC does not have the version $HFV; rebuild it with build_librarylink_dylib.sh and commit it"
+              exit 1
+            fi
+            echo "::warning::$SRC does not have the version $HFV -- the package will refuse it"
+            cp "$SRC" "hf-dist/macos-arm64/libhyperflint_librarylink.dylib"
           else
             cp "$SRC" "hf-dist/macos-arm64/libhyperflint_librarylink.dylib"
             echo "Overlaid committed macOS-arm64 dylib (${BYTES} B) into the bundle"
@@ -430,7 +496,7 @@ jobs:
           # already-installed version is a no-op, so a same-version add-on
           # would leave old binaries installed and the dylib version gate
           # would silently fall back to the CLI.
-          addon_version = re.sub(r"-rc.*$", "", os.environ["GITHUB_REF_NAME"].lstrip("v"))
+          addon_version = re.sub(r"-rc.*$", "", os.environ["REL_TAG"].lstrip("v"))
           name = "HyperFLINT"
           paclet_name = f"{name}-{addon_version}.paclet"
           prefix = f"{name}-{addon_version}"
@@ -503,10 +569,25 @@ jobs:
           shutil.copy(paclet_name, f"{name}.paclet")
           print(f"Built {name}.paclet (stable-alias copy)")
 
+      - name: Upload the assets of a rehearsal (manual run, no release)
+        if: github.event_name != 'push'
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-assets
+          path: |
+            assets/SubTropica-${{ steps.version.outputs.version }}.paclet
+            assets/SubTropica.paclet
+            HyperFLINT-*.paclet
+            HyperFLINT.paclet
+          if-no-files-found: error
+
       - name: Create GitHub Release
+        if: github.event_name == 'push'
         run: |
-          ADDON_VERSION="${GITHUB_REF_NAME#v}"; ADDON_VERSION="${ADDON_VERSION%%-rc*}"
-          gh release create "$GITHUB_REF_NAME" \
+          ADDON_VERSION="${REL_TAG#v}"; ADDON_VERSION="${ADDON_VERSION%%-rc*}"
+          # A candidate is a pre-release: the /latest/ URLs stay with the last release.
+          PRE=(); case "$REL_TAG" in *-rc*) PRE=(--prerelease) ;; esac
+          gh release create "$REL_TAG" ${PRE[@]+"${PRE[@]}"} \
             "assets/SubTropica-${VERSION}.paclet" \
             "assets/SubTropica.paclet" \
             "HyperFLINT-${ADDON_VERSION}.paclet" \
@@ -524,7 +605,7 @@ jobs:
 
           Version-pinned:
           \`\`\`mathematica
-          PacletInstall[\"https://github.com/SubTropica/SubTropica/releases/download/${GITHUB_REF_NAME}/SubTropica-${VERSION}.paclet\"]
+          PacletInstall[\"https://github.com/SubTropica/SubTropica/releases/download/${REL_TAG}/SubTropica-${VERSION}.paclet\"]
           \`\`\`
 
           ### HyperFLINT add-on (macOS + Linux, optional)

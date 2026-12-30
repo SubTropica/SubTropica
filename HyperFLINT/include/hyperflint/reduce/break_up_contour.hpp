@@ -28,8 +28,11 @@
 #include "hyperflint/reduce/mzv_reduce.hpp"
 #include "hyperflint/symbols/word.hpp"
 
+#include <flint/fmpq.h>
+
 #include <cstddef>
 #include <memory>                                 // std::shared_ptr (C0b.4 iter-42)
+#include <optional>
 #include <vector>
 
 namespace hyperflint {
@@ -109,5 +112,58 @@ RegulatorSym break_up_contour_sym(const PolyCtx& ctx,
                                     const std::vector<OnAxisSymEntry>& on_axis,
                                     const MzvReductionTable& table,
                                     std::shared_ptr<ZWTable> zw_tab);
+
+// ---- MPL program, item 2: positive rational letters ----
+//
+// With HF_PER_STEP_CLOSURE set (per_step_closure_enabled()), the contour
+// closure treats every positive number as a letter on the contour, as
+// HyperInt does (HyperInt.mpl:358), and the periods it produces are reduced
+// beyond the letters 0, -1, -2. Unset, everything below behaves as in
+// 1.2.16.1.
+
+// The value of a letter that is a number, into `out`; false for a letter
+// that depends on a variable.
+bool letter_number(fmpq_t out, const Rat& letter);
+
+// True iff the contour closure splits the contour at `letter`: a positive
+// integer, or with HF_PER_STEP_CLOSURE any positive number. `out` then
+// holds its value.
+bool contour_letter_value(fmpq_t out, const Rat& letter);
+
+// -log(s) for a number s > 0, with log 2 written as the period of the
+// tables (Hlog(inf; -2) = -log 2) and the logarithm of an odd prime p as
+// SymCoef::log_factor(p).
+SymCoef neg_log_number(const PolyCtx& ctx, const fmpq_t s,
+                       const MzvReductionTable& table);
+
+// Hlog(inf; w) for a word of numbers <= 0 whose nonzero letters are -a or
+// -2a for a single a > 0. The rescaling t -> a t gives
+//   Hlog(inf; w) = sum_k (-log a)^k / k! Hlog(inf; (w/a)_{k+1..n})
+// for w not ending in 0 (HyperIntica.wl:3705, ZeroInfPeriodRescale), and
+// w/a has the letters 0, -1, -2 of zero_inf_period. nullopt for any other
+// word, which stays a key.
+std::optional<SymCoef> constant_period_sym(const PolyCtx& ctx, const Word& w,
+                                           const MzvReductionTable& table);
+
+// The contour sign delta[var] that a closure writes, for the step-output
+// closure (`limit` false) and for a limit of reglim_word (`limit` true).
+// With the diagnostic HF_CONTOUR_DELTA_SPLIT set, the two kinds write
+// delta[cl_var] and delta[lim_var] instead, so that a result shows which
+// closures its contour signs come from.
+SymCoef contour_delta(const PolyCtx& ctx, const std::string& var, bool limit);
+
+// True when the diagnostic HF_CONTOUR_DELTA_SPLIT is set (read once).
+bool contour_delta_split_enabled();
+
+// Pi^(2k) -> (6 mzv_2)^k in every coefficient (simplify_symcoef), so
+// that a result whose contour signs cancel prints in the reduced basis.
+RegulatorSym fold_pi_squared_sym(const RegulatorSym& r,
+                                 const MzvReductionTable& table);
+
+// Moves every key word that constant_period_sym evaluates into the
+// coefficient of its term.
+RegulatorSym reduce_constant_words_sym(const PolyCtx& ctx,
+                                       const RegulatorSym& r,
+                                       const MzvReductionTable& table);
 
 }  // namespace hyperflint

@@ -16,6 +16,8 @@
 #include "hyperflint/core/poly.hpp"
 #include "hyperflint/core/zw_table.hpp"               // ZWTable (B1.c v1 round-trip)
 #include "hyperflint/instrumentation/dag_hashcons_probe.hpp"  // §A.1 iter-50: op_call emit at function entry
+#include "hyperflint/integrator/env_flags.hpp"         // HF_FLAG_CONTOUR_SIDE_TRACE
+#include "hyperflint/integrator/integration_step.hpp"  // per_step_closure_enabled, IntegrationStepFailed
 #include "hyperflint/integrator/regularize.hpp"     // regzero_word_in_ctx (Bug #6 trailing-letter port)
 #include "hyperflint/reduce/break_up_contour.hpp"   // break_up_contour (Bug #6 Fragment P1)
 #include "hyperflint/runtime/scalar_rep.hpp"         // runtime::scalar_rep_enabled (B1.c dispatch)
@@ -25,7 +27,10 @@
 #include "hyperflint/core/canonical_signature.hpp"
 
 #include <algorithm>
+#include <atomic>       // dropped-nonlinear-factor counter (v2)
 #include <cctype>
+#include <cstdio>
+#include <cstring>
 #include <cstdlib>      // std::abort (iter-44 require_persistent assertion)
 #include <iostream>     // std::cerr (iter-44 require_persistent assertion)
 #include <memory>
@@ -296,6 +301,43 @@ bool all_letters_equal_str(const Word& word, const std::string& rhs_str) {
     return true;
 }
 
+// MPL program, item 2: the sign of `r` on the whole integration domain,
+// +1 or -1 when it is provably definite there, 0 otherwise. Provable here
+// means that the numerator and the denominator each have coefficients of
+// one sign and depend only on integration variables, which are positive:
+// `var` and the remaining ones of the step (lf_current_forbidden_vars).
+// A kinematic variable or an atom, whose sign is not known, makes the sign
+// unproven.
+int definite_sign(const Rat& r, size_t var_idx) {
+    const std::vector<size_t>* remaining = lf_current_forbidden_vars();
+    auto integration_var = [&](size_t v) {
+        if (v == var_idx) return true;
+        if (remaining == nullptr) return false;
+        for (size_t u : *remaining) if (u == v) return true;
+        return false;
+    };
+    auto poly_sign = [&](const Poly& p) -> int {
+        if (p.is_zero()) return 0;
+        for (size_t v : p.used_var_indices()) if (!integration_var(v)) return 0;
+        const fmpq_mpoly_ctx_struct* c = p.ctx().raw();
+        fmpq_t q;
+        fmpq_init(q);
+        int sign = 0;
+        const size_t n = p.n_terms();
+        for (size_t i = 0; i < n; ++i) {
+            fmpq_mpoly_get_term_coeff_fmpq(q, p.raw(), static_cast<slong>(i), c);
+            const int si = fmpq_sgn(q);
+            if (sign == 0) sign = si;
+            else if (si != sign) { sign = 0; break; }
+        }
+        fmpq_clear(q);
+        return sign;
+    };
+    const int a = poly_sign(r.num());
+    const int b = poly_sign(r.den());
+    return (a == 0 || b == 0) ? 0 : a * b;
+}
+
 // True if every letter in `word` is one of "0", "-1", "-2".  Mirrors
 // HyperIntica's  SubsetQ[{-2, -1, 0}, Union[word]]  check, which routes
 // such words through BreakUpContour or ZeroInfPeriod symbolically
@@ -443,6 +485,17 @@ RegulatorSym reglim_word(const PolyCtx& ctx,
             return apply_v1_roundtrip(evaluate_period(word),
                                         "reglim_word/free_var_period");
         }
+        if (per_step_closure_enabled()) {
+            // MPL program, item 2: also words in rescaled letters.
+            if (auto val = constant_period_sym(ctx, word, table)) {
+                RegulatorSym out;
+                if (!val->is_zero()) {
+                    out.push_back(RegTermSym{std::move(*val), RegKey{}});
+                }
+                return apply_v1_roundtrip(std::move(out),
+                                            "reglim_word/free_var_period");
+            }
+        }
         // Generic: symbolic "period" is the word itself.
         RegulatorSym out;
         out.push_back(RegTermSym{SymCoef::from_rat(rat_one), RegKey{word}});
@@ -560,35 +613,48 @@ RegulatorSym reglim_word(const PolyCtx& ctx,
         return apply_v1_roundtrip(evaluate_period(scaled),
                                     "reglim_word/scaled_period");
     }
+    if (per_step_closure_enabled()) {
+        // MPL program, item 2: also words in rescaled letters.
+        if (auto val = constant_period_sym(ctx, scaled, table)) {
+            RegulatorSym out;
+            if (!val->is_zero()) {
+                out.push_back(RegTermSym{std::move(*val), RegKey{}});
+            }
+            return apply_v1_roundtrip(std::move(out),
+                                        "reglim_word/scaled_period");
+        }
+    }
 
     // Bug #6 Fragment P2: positive-letter contour deformation.
-    // Mirrors HyperIntica.wl:5322-5468. Scan `scaled` for literal
-    // positive-integer letters; if any are found, build `on_axis` with
-    // delta[var] factors carrying signs determined by the next-to-
-    // leading term of (original-letter - positive-letter) at
+    // Mirrors HyperIntica.wl:5322-5468. Scan `scaled` for positive
+    // letters (positive integers, or with HF_PER_STEP_CLOSURE every
+    // positive number, contour_letter_value); if any are found, build
+    // `on_axis` with delta[var] factors carrying signs determined by the
+    // next-to-leading term of (original-letter - positive-letter) at
     // vars=1, then call break_up_contour_sym.
-    auto is_pos_int_literal = [](const std::string& s) {
-        if (s.empty() || s[0] == '-' || s == "0") return false;
-        for (char c : s) {
-            if (!std::isdigit(static_cast<unsigned char>(c))) return false;
-        }
-        return true;
-    };
-
     std::vector<Rat> pos_letters;
-    std::vector<long> pos_vals;
     std::vector<size_t> pos_first_idx;
-    for (long i = 0; i < n; ++i) {
-        const std::string s = scaled[static_cast<size_t>(i)].to_string();
-        if (!is_pos_int_literal(s)) continue;
-        long v = std::stol(s);
-        bool seen = false;
-        for (long u : pos_vals) if (u == v) { seen = true; break; }
-        if (!seen) {
-            pos_vals.push_back(v);
-            pos_letters.push_back(scaled[static_cast<size_t>(i)]);
-            pos_first_idx.push_back(static_cast<size_t>(i));
+    std::vector<std::vector<size_t>> pos_all_idx;
+    {
+        fmpq_t v, u;
+        fmpq_init(v);
+        fmpq_init(u);
+        for (long i = 0; i < n; ++i) {
+            if (!contour_letter_value(v, scaled[static_cast<size_t>(i)])) continue;
+            size_t seen = pos_letters.size();
+            for (size_t k = 0; k < pos_letters.size(); ++k) {
+                letter_number(u, pos_letters[k]);
+                if (fmpq_equal(u, v)) { seen = k; break; }
+            }
+            if (seen == pos_letters.size()) {
+                pos_letters.push_back(scaled[static_cast<size_t>(i)]);
+                pos_first_idx.push_back(static_cast<size_t>(i));
+                pos_all_idx.emplace_back();
+            }
+            pos_all_idx[seen].push_back(static_cast<size_t>(i));
         }
+        fmpq_clear(v);
+        fmpq_clear(u);
     }
 
     if (!pos_letters.empty()) {
@@ -596,8 +662,19 @@ RegulatorSym reglim_word(const PolyCtx& ctx,
         // on_axis[0].letter as `smallest` for the recursion).
         std::vector<size_t> perm(pos_letters.size());
         for (size_t k = 0; k < perm.size(); ++k) perm[k] = k;
-        std::sort(perm.begin(), perm.end(),
-            [&](size_t a, size_t b) { return pos_vals[a] < pos_vals[b]; });
+        {
+            fmpq_t x, y;
+            fmpq_init(x);
+            fmpq_init(y);
+            std::sort(perm.begin(), perm.end(),
+                [&](size_t a, size_t b) {
+                    letter_number(x, pos_letters[a]);
+                    letter_number(y, pos_letters[b]);
+                    return fmpq_cmp(x, y) < 0;
+                });
+            fmpq_clear(x);
+            fmpq_clear(y);
+        }
 
         // Build vars-at-1 valuation for sign extraction. We only use
         // this to take Sign[Re[nextCoef]] per HyperIntica.wl's Case 4.
@@ -617,12 +694,35 @@ RegulatorSym reglim_word(const PolyCtx& ctx,
         };
 
         const std::string& var_name = ctx.vars()[var_idx];
-        SymCoef delta_v = SymCoef::delta_factor(ctx, var_name);
+        SymCoef delta_v = contour_delta(ctx, var_name, /*limit=*/true);
+
+        // MPL program, item 2: HF_CONTOUR_SIDE_TRACE prints every side
+        // choice, for an audit of the sign at all variables = 1.
+        static const bool s_side_trace = []() {
+            const char* e = HF_FLAG_CONTOUR_SIDE_TRACE;
+            return e != nullptr && *e != '\0' && std::strcmp(e, "0") != 0;
+        }();
+        auto trace_side = [&](size_t idx, const Rat& letter, const Rat& coef,
+                              int side) {
+            std::ostringstream o;
+            o << "{\"contour_side\":true,\"var\":\"" << var_name
+              << "\",\"letter\":\"" << letter.to_string()
+              << "\",\"min_order\":" << minOrder
+              << ",\"of\":\"" << word[idx].to_string()
+              << "\",\"coef\":\"" << coef.to_string()
+              << "\",\"side\":" << side << "}\n";
+            const std::string line = o.str();
+            std::fwrite(line.data(), 1, line.size(), stderr);
+        };
 
         std::vector<OnAxisSymEntry> on_axis;
         for (size_t k : perm) {
             const Rat& letter_rat = pos_letters[k];
             SymCoef origin(ctx);
+            if (s_side_trace && minOrder != 0) {
+                trace_side(pos_first_idx[k], letter_rat, rat_one,
+                           minOrder > 0 ? 1 : -1);
+            }
             if (minOrder > 0) {
                 origin = delta_v;
             } else if (minOrder < 0) {
@@ -638,9 +738,49 @@ RegulatorSym reglim_word(const PolyCtx& ctx,
                 // With minOrder == 0, var^0 = 1, so
                 //   nextCoef = RatResidue[word[idx] - letter, var].
                 const Word& orig_word = word;
-                Rat diff = orig_word[pos_first_idx[k]] - letter_rat;
-                Rat next_coef = diff.rat_residue(var_idx);
-                int s = rat_sign_at_ones(next_coef);
+                auto side_at = [&](size_t idx) {
+                    Rat diff = orig_word[idx] - letter_rat;
+                    Rat next = diff.rat_residue(var_idx);
+                    const int side = rat_sign_at_ones(next);
+                    if (s_side_trace) trace_side(idx, letter_rat, next, side);
+                    return side;
+                };
+                int s = side_at(pos_first_idx[k]);
+                if (per_step_closure_enabled() && pos_all_idx[k].size() > 1) {
+                    // MPL program, item 2: a letter that occurs more than
+                    // once in the word must reach the contour from one
+                    // side at every occurrence, or it pinches the contour,
+                    // where HyperInt stops (HyperInt.mpl:372-376). The
+                    // side at all variables = 1 cannot show that, so the
+                    // sides must be provably equal: the next-to-leading
+                    // coefficients are all the same, or all provably of
+                    // one sign on the domain (definite_sign). Otherwise
+                    // the run stops, as HyperInt does when the side
+                    // expressions of two occurrences differ.
+                    const Rat c0 =
+                        (orig_word[pos_first_idx[k]] - letter_rat).rat_residue(var_idx);
+                    bool same = true;
+                    for (size_t idx : pos_all_idx[k]) {
+                        if (!(orig_word[idx] - letter_rat).rat_residue(var_idx).equal(c0)) {
+                            same = false;
+                            break;
+                        }
+                    }
+                    if (!same) {
+                        const int d0 = definite_sign(c0, var_idx);
+                        for (size_t idx : pos_all_idx[k]) {
+                            const int d = definite_sign(
+                                (orig_word[idx] - letter_rat).rat_residue(var_idx), var_idx);
+                            if (d == 0 || d != d0) {
+                                throw IntegrationStepFailed(
+                                    "pinch at " + ctx.vars()[var_idx] + ": the"
+                                    " letter " + letter_rat.to_string() + " occurs more"
+                                    " than once in a word without provably equal sides");
+                            }
+                        }
+                        s = d0;
+                    }
+                }
                 if (s > 0) {
                     origin = delta_v;
                 } else if (s < 0) {
@@ -740,6 +880,19 @@ std::string regulator_sym_content_key(const RegulatorSym& r) {
 }
 
 // --------------------------------------------------- transform_word --
+
+// Number of nonlinear factors that transform_word_impl skipped since the
+// last reset (see transform.hpp).  Atomic: integration steps run their
+// transforms on several threads.
+static std::atomic<long> g_dropped_nonlinear_count{0};
+
+void reset_dropped_nonlinear_count() {
+    g_dropped_nonlinear_count.store(0, std::memory_order_relaxed);
+}
+
+long read_dropped_nonlinear_count() {
+    return g_dropped_nonlinear_count.load(std::memory_order_relaxed);
+}
 
 namespace {
 
@@ -908,6 +1061,15 @@ TransformResultSym transform_word_impl(const PolyCtx& ctx,
         LinearFactorization lf_den = linear_factors(p.den(), var_idx,
                                                      zw_tab,
                                                      introduce_algebraic_letters);
+        // v2 diagnostic: the factors of degree >= 2 in the integration
+        // variable contribute no pole below.  Count them; the bridge
+        // reports the total per integration request.
+        if (!lf_num.nonlinear.empty() || !lf_den.nonlinear.empty()) {
+            g_dropped_nonlinear_count.fetch_add(
+                static_cast<long>(lf_num.nonlinear.size()
+                                  + lf_den.nonlinear.size()),
+                std::memory_order_relaxed);
+        }
         std::vector<LinearFactor> facts = lf_num.linear;
         for (auto& f : lf_den.linear) {
             facts.push_back(LinearFactor{-f.multiplicity, std::move(f.pole)});

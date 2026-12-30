@@ -426,12 +426,21 @@
         <details class="cfg-accordion">
           <summary>Execution</summary>
           <div class="cfg-row">
+            <label class="cfg-label">Subtraction</label>
+            <select class="cfg-select" id="cfg-subtraction">
+              <option value="Automatic" selected>Automatic</option>
+              <option value="Damped">Damped</option>
+              <option value="Undamped">Undamped</option>
+            </select>
+          </div>
+          <div class="cfg-row">
             <label class="cfg-label">Stop at</label>
             <select class="cfg-select" id="cfg-stop-at">
               <option value="Automatic" selected>Full run</option>
               <option value="AfterBuildingIntegrand">After building integrand</option>
               <option value="AfterExpansion">After expansion</option>
               <option value="AfterLinearOrder">After linear order</option>
+              <option value="AfterIntegration">After integration</option>
               <option value="AfterMinimalLRCheck">After LR check</option>
               <option value="AfterMinimalLRCheckOneShot">After LR check (one-shot)</option>
             </select>

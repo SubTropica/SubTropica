@@ -43,7 +43,16 @@
         }
       ],
       "resultDataId": "614f3405272138cb",
-      "resultTeXPreview": "\\frac{M^8}{17280 \\varepsilon^2}+\\frac{M^8 \\left(-15 \\log \\left(M^2\\right)-15 i \\pi +71\\right)}{43200 \\varepsilon}-\\frac{M^8 \\left(-64800 \\log ^2\\left(M^2\\right)+8640 (71-15 i \\pi ) \\log \\left(M^2\\right)+3600 \\zeta(2)+62400 \\pi ^2+613440 i \\pi -1652161\\right)}{62208000}+O\\left(\\varepsilon^1\\right)"
+      "resultTeXPreview": "\\varepsilon^{-2}\\colon \\frac{M^8}{17280} \\\\ \\varepsilon^{-1}\\colon \\frac{M^8 \\left(-15 \\log \\left(M^2\\right)+15 i \\pi +71\\right)}{43200} \\\\ \\varepsilon^{0}\\colon -\\frac{M^8 \\left(-64800 \\log ^2\\left(M^2\\right)+8640 (71+15 i \\pi ) \\log \\left(M^2\\right)+3600 \\zeta(2)+62400 \\pi ^2-613440 i \\pi -1652161\\right)}{62208000}",
+      "structural": {
+        "corrections": [
+          {
+            "date": "2026-10-31",
+            "action": "result_conjugated",
+            "note": "The stored result was the complex conjugate of the F - i0 result: a power such as (-MM)^(1-2eps) had been split as (-1)^(1-2eps) MM^(1-2eps), which is the MM - i0 side. Replaced by its complex conjugate (I -> -I), which is real at Euclidean points."
+          }
+        ]
+      }
     },
     {
       "resultType": "singularities",

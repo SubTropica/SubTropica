@@ -707,20 +707,17 @@ std::vector<long>& bucket_collision_pre_terms_storage()
 std::vector<long>& bucket_collision_post_terms_storage()
     { static std::vector<long> v; return v; }
 
-// Avenue F gate. Default ON.
-// iter-86 §T7 sixteenth chunk Track-rat-counter macro layer:
-// raw std::getenv call replaced by HF_FLAG_DEFER_BUMP from
-// hyperflint/integrator/env_flags.hpp. Call-site gate logic
-// (default-ON: !(e && e[0]=='0')) preserved verbatim. The
-// default-direction discrepancy vs the docs §2 table row for
-// this gate (table says unset-implies-OFF; code is unset-implies-ON)
-// is observed but not addressed here (mirrors iter-65 F8
-// advisory pattern; macro-layer LAND scope is mechanical
-// literal-to-symbol).
+// Avenue F gate. Default OFF since the MPL program's Q2 (2026-10): the
+// eager path adds each colliding pole-bucket contribution to its key at
+// once, which leaves results byte-identical and lowers tst3's peak memory
+// 6.8-fold at 13 threads and 16.6 to 33-fold serially (Phase 0, P0.2).
+// `HF_DEFER_BUMP`=1 restores the deferred ref-count bumps that releases
+// up to 1.2.16.1 used by default. The default now matches the docs §2
+// table row for this gate (unset-implies-OFF).
 bool defer_bump_enabled() {
     static const bool on = []{
         const char* e = HF_FLAG_DEFER_BUMP;
-        return !(e && e[0] == '0');
+        return e != nullptr && e[0] != '\0' && e[0] != '0';
     }();
     return on;
 }
@@ -840,6 +837,16 @@ long sum_merge_out_terms_per_thread() {
 #include "hyperflint/integrator/poles_bucket.hpp"
 
 namespace hyperflint {
+
+// See integration_step.hpp. Read once.
+bool per_step_closure_enabled() {
+    static const bool s_enabled = []() {
+        const char* s = HF_FLAG_PER_STEP_CLOSURE;
+        return s != nullptr && *s != '\0' && std::strcmp(s, "0") != 0;
+    }();
+    return s_enabled;
+}
+
 namespace {
 
 // Phase 0.5 Item U Stage 1: per-thread accumulator bundle for the outer
@@ -898,6 +905,17 @@ inline PolesStreamConfig poles_stream_config() {
         return PolesStreamConfig{E, T};
     }();
     return cfg;
+}
+
+// MPL program (qbox, 2026-10-28): HF_POLES_STREAM_SUM=1, with
+// HF_POLES_STREAM=1, makes the shared map sum the flushed chunks eagerly
+// (ShardedFlatMap::eager_sum). Read once; unset or "0" is off.
+inline bool poles_stream_sum_enabled() {
+    static const bool on = []{
+        const char* e = std::getenv("HF_POLES_STREAM_SUM");
+        return e != nullptr && e[0] != '\0' && e[0] != '0';
+    }();
+    return on;
 }
 
 // PolesBucket flush callback: walk the bucket and merge entries into
@@ -989,6 +1007,17 @@ bool is_positive_integer_literal(const std::string& s) {
 }
 
 bool word_has_positive_letter(const Word& w) {
+    if (per_step_closure_enabled()) {
+        // MPL program, item 2: every positive number is on the contour.
+        fmpq_t v;
+        fmpq_init(v);
+        bool found = false;
+        for (const auto& l : w.letters) {
+            if (contour_letter_value(v, l)) { found = true; break; }
+        }
+        fmpq_clear(v);
+        return found;
+    }
     for (const auto& l : w.letters) {
         if (is_positive_integer_literal(l.to_string())) return true;
     }
@@ -1002,19 +1031,29 @@ bool word_has_positive_letter(const Word& w) {
 //   - If exactly one positive-letter word exists, call
 //     break_up_contour_sym on it and re-bucket the result into the
 //     remaining (positive-letter-free) key.
-//   - 0 or >= 2 positive-letter words: pass through unchanged
-//     (matches Mma's Continue[] skip for the multi-positive case).
-// Used by integration_step_sym on the final Rat-integrated output,
+//   - 0 positive-letter words: pass through unchanged.
+//   - >= 2 positive-letter words: pass through unchanged (matches Mma's
+//     Continue[] skip for the multi-positive case), or, when
+//     `stop_on_multi_positive`, throw IntegrationStepFailed, as HyperInt
+//     stops on such a key (HyperInt.mpl:1126).
+// Used by integration_step_sym on each step's Rat-integrated output,
 // and by check_divergences_pass on each non-(0,0) pole bin before
 // the zero test (P1 caveat-2 fix — without this, convergent
 // integrands whose bin residues cancel only after positive-letter
 // closure would be falsely flagged divergent).
 RegulatorSym close_positive_letters_in_regulator_sym(
         const PolyCtx& ctx,
-        const RegulatorSym& base,
+        const RegulatorSym& base_in,
         const std::string& var_name,
-        const MzvReductionTable& table) {
+        const MzvReductionTable& table,
+        bool stop_on_multi_positive = false) {
     const auto t_body0 = std::chrono::steady_clock::now();
+    // MPL program, item 2: with per-step closure, terms whose coefficients
+    // vanish once Pi^2 = 6 mzv_2 are dropped before the closure, so that
+    // they cannot trigger the stop on keys with several positive words.
+    RegulatorSym folded;
+    if (per_step_closure_enabled()) folded = fold_pi_squared_sym(base_in, table);
+    const RegulatorSym& base = per_step_closure_enabled() ? folded : base_in;
 
     // Phase 9b-3: per-term parallelism.  Each iteration of the loop
     // below is fully independent — no shared mutation of `base` or any
@@ -1094,6 +1133,12 @@ RegulatorSym close_positive_letters_in_regulator_sym(
             if (word_has_positive_letter(w)) with_pos.push_back(w);
             else                             without_pos.push_back(w);
         }
+        if (with_pos.size() >= 2 && stop_on_multi_positive) {
+            throw IntegrationStepFailed(
+                "contour closure at " + var_name + ": a key holds "
+                + std::to_string(with_pos.size())
+                + " words with positive letters");
+        }
         if (with_pos.size() != 1) {
             local.push_back(RegTermSym{t.coef,
                                          canonicalize_regkey(t.key)});
@@ -1102,7 +1147,32 @@ RegulatorSym close_positive_letters_in_regulator_sym(
         const Word& word = with_pos[0];
         std::vector<Rat> pos_letters;
         std::vector<long> pos_letters_val;
+        if (per_step_closure_enabled()) {
+            // MPL program, item 2: the positive numbers of the word,
+            // distinct and in increasing order.
+            fmpq_t v, u;
+            fmpq_init(v);
+            fmpq_init(u);
+            for (const auto& l : word.letters) {
+                if (!contour_letter_value(v, l)) continue;
+                bool found = false;
+                for (const auto& q : pos_letters) {
+                    letter_number(u, q);
+                    if (fmpq_equal(u, v)) { found = true; break; }
+                }
+                if (!found) pos_letters.push_back(l);
+            }
+            std::sort(pos_letters.begin(), pos_letters.end(),
+                [&](const Rat& x, const Rat& y) {
+                    letter_number(u, x);
+                    letter_number(v, y);
+                    return fmpq_cmp(u, v) < 0;
+                });
+            fmpq_clear(v);
+            fmpq_clear(u);
+        }
         for (const auto& l : word.letters) {
+            if (per_step_closure_enabled()) break;
             std::string s = l.to_string();
             if (!is_positive_integer_literal(s)) continue;
             long v = std::stol(s);
@@ -1110,17 +1180,19 @@ RegulatorSym close_positive_letters_in_regulator_sym(
             for (long u : pos_letters_val) if (u == v) { found = true; break; }
             if (!found) { pos_letters_val.push_back(v); pos_letters.push_back(l); }
         }
-        std::vector<size_t> perm(pos_letters_val.size());
+        std::vector<size_t> perm(pos_letters.size());
         for (size_t k = 0; k < perm.size(); ++k) perm[k] = k;
-        std::sort(perm.begin(), perm.end(),
-            [&](size_t a, size_t b) {
-                return pos_letters_val[a] < pos_letters_val[b];
-            });
+        if (!per_step_closure_enabled()) {
+            std::sort(perm.begin(), perm.end(),
+                [&](size_t a, size_t b) {
+                    return pos_letters_val[a] < pos_letters_val[b];
+                });
+        }
         std::vector<OnAxisSymEntry> on_axis;
         for (size_t k : perm) {
             on_axis.push_back(OnAxisSymEntry{
                 pos_letters[k],
-                SymCoef::delta_factor(ctx, var_name)});
+                contour_delta(ctx, var_name, /*limit=*/false)});
         }
         WordlistSym seed;
         seed.terms.push_back(WordlistSymTerm{
@@ -1260,6 +1332,12 @@ RegulatorSym close_positive_letters_in_regulator_sym(
     // Phase-B telemetry: split closure-body time from final-canonicalize time.
     const auto t_canon0 = std::chrono::steady_clock::now();
     RegulatorSym canon = canonicalize_regulator_sym(acc);
+    if (per_step_closure_enabled()) {
+        // MPL program, item 2: the constant words of the keys, among them
+        // those the closure just made, become periods where they can.
+        canon = fold_pi_squared_sym(
+            reduce_constant_words_sym(ctx, canon, table), table);
+    }
     const auto t_canon1 = std::chrono::steady_clock::now();
     g_closure_body_s  +=
         std::chrono::duration<double>(t_canon0 - t_body0).count();
@@ -1280,8 +1358,12 @@ RegulatorSym close_positive_letters_in_regulator_sym(
 // recognized as zero. HyperIntica does the same (HyperIntica.wl:4832
 // redistributes polesInf BEFORE running TestZeroFunction on it).
 //
-// Runs SERIALLY (no OpenMP) — this path is opt-in and rarely hit;
-// simplicity beats parallelism here.
+// MPL program Q4: the per-entry re-runs fill per-thread bins in an OpenMP
+// region when more than one thread is available, and the bins are merged
+// before the zero tests, which stay serial and run in sorted bin order (so
+// the bin reported first does not depend on hash-map order). Bin sums are
+// exact, so the verdicts equal the serial pass's. `HF_DIVCHECK_SERIAL`=1
+// keeps the whole pass serial.
 //
 // `remaining_var_indices` is forwarded to `test_zero_function_sym` so
 // the zero-check runs across the full fibration basis when the caller
@@ -1304,11 +1386,12 @@ void check_divergences_pass(const PolyCtx& ctx,
                    std::hash<long>{}(k.second);
         }
     };
-    std::unordered_map<BinKey, PolesBucket, BinKeyHash> bins_zero;
-    std::unordered_map<BinKey, PolesBucket, BinKeyHash> bins_inf;
+    using BinMap = std::unordered_map<BinKey, PolesBucket, BinKeyHash>;
 
-    for (const auto& entry : input) {
-        if (entry.coef.is_zero()) continue;
+    // The non-(0,0) bins of one entry, accumulated into the given maps.
+    auto accumulate = [&](const ShuffleEntrySym& entry, BinMap& bins_zero,
+                          BinMap& bins_inf) {
+        if (entry.coef.is_zero()) return;
         // A3 defense-in-depth (adversarial review 2026-06-15): this pass
         // integrates entry.coef WITHOUT threading the deferred-denominator
         // side-channel, so a factored_den entry reaching here would integrate
@@ -1442,6 +1525,78 @@ void check_divergences_pass(const PolyCtx& ctx,
                 }
             }
         }
+    };
+
+#ifdef HF_HAVE_OPENMP
+    const int n_threads = omp_get_max_threads();
+#else
+    const int n_threads = 1;
+#endif
+    const long n_entries = static_cast<long>(input.size());
+    static const bool s_serial_forced = [] {
+        const char* e = HF_FLAG_DIVCHECK_SERIAL;
+        return e != nullptr && e[0] != '\0' && e[0] != '0';
+    }();
+    const bool parallel = n_threads > 1 && n_entries > 1 && !s_serial_forced;
+    std::vector<BinMap> zero_parts(parallel ? static_cast<size_t>(n_threads) : 1);
+    std::vector<BinMap> inf_parts(parallel ? static_cast<size_t>(n_threads) : 1);
+    if (!parallel) {
+        for (const auto& entry : input) accumulate(entry, zero_parts[0], inf_parts[0]);
+    } else {
+#ifdef HF_HAVE_OPENMP
+        reset_captured_region_exception();
+        #pragma omp parallel num_threads(n_threads)
+        {
+            // The serial pass ran with this step's forbidden-variable
+            // guard, which integration_step set on the calling thread
+            // only (a thread-local pointer); give the workers the same.
+            std::optional<LFForbiddenVarsScope> forbid_scope;
+            if (lf_current_forbidden_vars() == nullptr) {
+                forbid_scope.emplace(remaining_var_indices);
+            }
+            #pragma omp for schedule(dynamic, 1)
+            for (long ei = 0; ei < n_entries; ++ei) {
+                hf_promote_qos_once();
+                if (::hyperflint::runtime::mem_budget_hit(
+                        "check_divergences_pass")) continue;
+                const size_t tid = static_cast<size_t>(omp_get_thread_num());
+                try {
+                    accumulate(input[static_cast<size_t>(ei)],
+                               zero_parts[tid], inf_parts[tid]);
+                } catch (...) {
+                    // No exception may leave the region; the host thread
+                    // rethrows the first one after the barrier.
+                    capture_region_exception();
+                }
+            }
+        }
+        ::hyperflint::runtime::mem_budget_throw_if_hit(
+            "check_divergences_pass post-barrier");
+        rethrow_captured_region_exception();
+#endif
+    }
+
+    // Merge the per-thread bins; each entry carries its pending
+    // contributions (deferred path) into the merged bucket.
+    BinMap bins_zero = std::move(zero_parts[0]);
+    BinMap bins_inf = std::move(inf_parts[0]);
+    auto merge_into = [](BinMap& dst, BinMap& src) {
+        for (auto& kv : src) {
+            PolesBucket& d = dst[kv.first];
+            PolesBucket& b = kv.second;
+            for (size_t i = 0; i < b.terms.size(); ++i) {
+                SymCoef full = std::move(b.terms[i].coef);
+                if (i < b.pending.size()) {
+                    for (auto& pc : b.pending[i]) full += pc;
+                }
+                if (full.is_zero()) continue;
+                d.bump(b.terms[i].key, full);
+            }
+        }
+    };
+    for (size_t t = 1; t < zero_parts.size(); ++t) {
+        merge_into(bins_zero, zero_parts[t]);
+        merge_into(bins_inf, inf_parts[t]);
     }
 
     // Test each non-(0,0) bin (both zero and infinity): its accumulated
@@ -1454,7 +1609,12 @@ void check_divergences_pass(const PolyCtx& ctx,
     // base case (per-term is_zero check).
     const std::string& var_name = ctx.vars()[var_idx];
     auto check_bin_map = [&](auto& bin_map, const char* boundary_desc) {
-        for (auto& kv : bin_map) {
+        std::vector<BinKey> bin_keys;
+        bin_keys.reserve(bin_map.size());
+        for (const auto& kv : bin_map) bin_keys.push_back(kv.first);
+        std::sort(bin_keys.begin(), bin_keys.end());
+        for (const auto& bin_key : bin_keys) {
+            auto& kv = *bin_map.find(bin_key);
             RegulatorSym rsym;
             rsym.reserve(kv.second.terms.size());
             // HF-DIVCHECK-PARITY fix (notes/hf_divcheck_parity.md): the
@@ -1583,12 +1743,25 @@ RegulatorSym integration_step(const PolyCtx& ctx,
     hyperflint::ShardedFlatMap<16> sharded_zero;
     hyperflint::ShardedFlatMap<16> sharded_inf;
     if (stream_active) {
+        // MPL program (qbox, 2026-10-28): HF_POLES_STREAM_SUM=1 adds each
+        // flushed chunk into one running sum per key, so that contributions
+        // of different threads cancel during the step (the serial run's
+        // memory at the parallel run's speed). Both bucket families then
+        // share sharded_zero: the merge below adds them into one map anyway.
+        const bool eager = poles_stream_sum_enabled();
+        sharded_zero.eager_sum = eager;
+        auto* inf_target = eager ? &sharded_zero : &sharded_inf;
+        if (step_trace_enabled()) {
+            std::fprintf(stderr, "[hf-poles-stream] %s, %d threads, flush threshold %zu\n",
+                         eager ? "eager sums" : "chunks appended", n_threads_outer,
+                         _stream_cfg.threshold);
+        }
         for (auto& a : accum_t) {
             a.polesZero.flush_threshold = _stream_cfg.threshold;
             a.polesZero.flush_user_data = &sharded_zero;
             a.polesZero.flush_callback  = &poles_flush_to_sharded;
             a.polesInf.flush_threshold  = _stream_cfg.threshold;
-            a.polesInf.flush_user_data  = &sharded_inf;
+            a.polesInf.flush_user_data  = inf_target;
             a.polesInf.flush_callback   = &poles_flush_to_sharded;
         }
     }
@@ -1796,6 +1969,16 @@ RegulatorSym integration_step(const PolyCtx& ctx,
         // exactly once.  Thread_local guard inside the helper keeps the
         // per-iteration overhead to a single compare after the first call.
         hf_promote_qos_once();
+        // The step's forbidden-variable guard (LFForbiddenVarsScope above)
+        // is a thread-local pointer set on the calling thread only. Without
+        // it here, a worker admits a Wm/Wp pair that the calling thread
+        // refuses, and the linear-factors cache, whose key omits the guard,
+        // hands whichever result came first to every thread. Set it on
+        // workers that lack it, as check_divergences_pass does.
+        std::optional<LFForbiddenVarsScope> forbid_scope;
+        if (lf_current_forbidden_vars() == nullptr) {
+            forbid_scope.emplace(remaining_var_indices);
+        }
         // HF_PROGRESS heartbeat (relocated 2026-06-05): this lambda is
         // the SINGLE entry-execution path shared by the GCD-dispatch
         // (default-ON since the Phase-1 verdict), OMP, and serial
@@ -3306,7 +3489,8 @@ RegulatorSym integration_step_sym(const PolyCtx& ctx,
                                            introduce_algebraic_letters,
                                            remaining_var_indices);
     return close_positive_letters_in_regulator_sym(
-        ctx, base, ctx.vars()[var_idx], table);
+        ctx, base, ctx.vars()[var_idx], table,
+        /*stop_on_multi_positive=*/per_step_closure_enabled());
 }
 
 // Rat-valued overload — delegates to the SymCoef one after promoting

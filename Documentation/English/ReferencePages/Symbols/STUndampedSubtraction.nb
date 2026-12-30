@@ -1,0 +1,157 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[      6260,        148]
+NotebookOptionsPosition[      4396,        110]
+NotebookOutlinePosition[      4836,        126]
+CellTagsIndexPosition[      4793,        123]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["STUndampedSubtraction", "ObjectName",ExpressionUUID->"eef06064-ae1a-4e58-9e84-886d91b509d3"],
+
+Cell[BoxData[GridBox[{
+   {Cell[TextData[{
+     StyleBox["STUndampedSubtraction[integrand, xvars, coeffs, order]", "TI"],
+     
+     " \[LineSeparator]expands an Euler integral by the undamped subtraction \
+formula of arXiv:2612.17265 along one integration order. integrand is \
+gauge-fixed and written for the measure Product dx/x, as STGenerateIntegrand \
+returns it; xvars are its integration variables, coeffs its kinematic \
+symbols, and order a permutation of xvars whose first element is integrated \
+first. The result has the format of STExpandIntegral: {{prefactor, {{{term}, \
+variables}, ...}}} with one block, the bulk term first and one term per \
+divergent cone of the normal fan, each in the flat measure on its coordinate \
+section with its volume included. Every term must be integrated in the order \
+in which its variables are listed, which is order restricted to them, with \
+the expansion in eps taken first and with the endpoint finite part as the \
+meaning of the integral; an integration stage that takes its order from \
+elsewhere must be given the same order. A ray of degree k > 0 contributes \
+through the slice of depth k, also on a cone that is not simplicial. The \
+formula assumes polynomials with positive coefficients: the function rejects \
+a numerical coefficient that is not positive in a factor with a negative or \
+eps-dependent exponent, and kinematic coefficients must be positive at the \
+point of evaluation. STUndampedSubtraction returns $Failed with the message \
+STUndampedSubtraction::rejected when a guard rejects the integrand or the \
+order."
+    }], "TableText",ExpressionUUID->"1c2e3085-4a39-437b-8021-a492dd57306d"]}
+  },
+  GridBoxAlignment->{"Columns" -> {{Left}}},
+  GridBoxItemSize->{
+   "Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}}]], "Usage",
+ CellID->1,ExpressionUUID->"e88bebc6-1e44-4bcc-b979-71e7566984f5"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["See Also", "SeeAlsoSection",ExpressionUUID->"1532695e-e380-4e8f-9883-e3c9d90b1abb"],
+
+Cell[TextData[{
+ Cell[BoxData[
+  ButtonBox["STExpandIntegral",
+   BaseStyle->"Link",
+   ButtonData->"paclet:SubTropica/ref/STExpandIntegral"]], "InlineFormula",
+  ExpressionUUID->"27509fb3-8bea-415f-9525-98e5df189881"],
+ " \[EmptyVerySmallSquare] ",
+ Cell[BoxData[
+  ButtonBox["STIntegrate",
+   BaseStyle->"Link",
+   ButtonData->"paclet:SubTropica/ref/STIntegrate"]], "InlineFormula",
+  ExpressionUUID->"7b75f8bc-46ac-47c2-a3c1-c70f32d119bd"]
+}], "SeeAlso",ExpressionUUID->"d900031f-74f6-4016-ac05-72b3ab6b11d8"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Metadata", "MetadataSection",ExpressionUUID->"fd6d69db-64ea-49e8-b59b-a78d71cd876b"],
+
+Cell[CellGroupData[{
+
+Cell["Categorization", "CategorizationSection",ExpressionUUID->"72c636fa-0c70-46c1-a0fb-f2897e294ec4"],
+
+Cell["Symbol", "Categorization",
+ CellLabel->
+  "Entity Type",ExpressionUUID->"9881fca7-928d-45a8-9037-2eaac06c6c9a"],
+
+Cell["SubTropica", "Categorization",
+ CellLabel->
+  "Paclet Name",ExpressionUUID->"d54e9a34-dc5b-4d38-9ba7-e3661ecc35fe"],
+
+Cell["SubTropica`", "Categorization",
+ CellLabel->"Context",ExpressionUUID->"5c105bdf-c7fe-4e3f-8ab3-a08bc9a38ea6"],
+
+Cell["SubTropica/ref/STUndampedSubtraction", "Categorization",
+ CellLabel->"URI",ExpressionUUID->"03044fbe-3a94-4da7-8d9d-c2c27c9139f5"]
+}, Closed]],
+
+Cell[CellGroupData[{
+
+Cell["Keywords", "KeywordsSection",ExpressionUUID->"79297a94-b3d7-4ca8-a580-2dbf27921ca8"],
+
+Cell["Feynman integral", "Keywords",ExpressionUUID->"9ae2dffb-f928-4f31-aad1-8f3f3afbfd24"],
+
+Cell["tropical geometry", "Keywords",ExpressionUUID->"856a5b4d-8467-4971-aaf4-44272f05b03b"],
+
+Cell["dimensional regularization", "Keywords",ExpressionUUID->"696f5b5f-fe67-4870-97a1-b14d85d4dbce"]
+}, Closed]]
+}, Open  ]]
+},
+TaggingRules-><|"Paclet" -> "SubTropica"|>,
+FrontEndVersion->"15.0 for Mac OS X ARM (64-bit) (May 19, 2026)",
+StyleDefinitions->FrontEnd`FileName[{"Wolfram"}, "FunctionPageStylesExt.nb", 
+  CharacterEncoding -> "UTF-8"],
+ExpressionUUID->"eaf5f580-bb30-4581-b5e3-8f29afb0caa5"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[576, 22, 98, 0, 70, "ObjectName",ExpressionUUID->"eef06064-ae1a-4e58-9e84-886d91b509d3"],
+Cell[677, 24, 1875, 29, 70, "Usage",ExpressionUUID->"e88bebc6-1e44-4bcc-b979-71e7566984f5",
+ CellID->1]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[2589, 58, 89, 0, 70, "SeeAlsoSection",ExpressionUUID->"1532695e-e380-4e8f-9883-e3c9d90b1abb"],
+Cell[2681, 60, 512, 12, 70, "SeeAlso",ExpressionUUID->"d900031f-74f6-4016-ac05-72b3ab6b11d8"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[3230, 77, 90, 0, 70, "MetadataSection",ExpressionUUID->"fd6d69db-64ea-49e8-b59b-a78d71cd876b"],
+Cell[CellGroupData[{
+Cell[3345, 81, 102, 0, 70, "CategorizationSection",ExpressionUUID->"72c636fa-0c70-46c1-a0fb-f2897e294ec4"],
+Cell[3450, 83, 117, 2, 70, "Categorization",ExpressionUUID->"9881fca7-928d-45a8-9037-2eaac06c6c9a"],
+Cell[3570, 87, 121, 2, 70, "Categorization",ExpressionUUID->"d54e9a34-dc5b-4d38-9ba7-e3661ecc35fe"],
+Cell[3694, 91, 115, 1, 70, "Categorization",ExpressionUUID->"5c105bdf-c7fe-4e3f-8ab3-a08bc9a38ea6"],
+Cell[3812, 94, 136, 1, 70, "Categorization",ExpressionUUID->"03044fbe-3a94-4da7-8d9d-c2c27c9139f5"]
+}, Closed]],
+Cell[CellGroupData[{
+Cell[3985, 100, 90, 0, 70, "KeywordsSection",ExpressionUUID->"79297a94-b3d7-4ca8-a580-2dbf27921ca8"],
+Cell[4078, 102, 91, 0, 70, "Keywords",ExpressionUUID->"9ae2dffb-f928-4f31-aad1-8f3f3afbfd24"],
+Cell[4172, 104, 92, 0, 70, "Keywords",ExpressionUUID->"856a5b4d-8467-4971-aaf4-44272f05b03b"],
+Cell[4267, 106, 101, 0, 70, "Keywords",ExpressionUUID->"696f5b5f-fe67-4870-97a1-b14d85d4dbce"]
+}, Closed]]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)

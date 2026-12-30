@@ -84,7 +84,16 @@
       "symbolWeight": 1,
       "symbolTerms": 1,
       "resultDataId": "efdbe1cb2e0bfed7.1",
-      "resultTeXPreview": "\\frac{M^4}{36 \\varepsilon}+\\frac{1}{216} M^4 \\left(-18 \\log \\left(M^2\\right)-18 i \\pi +71\\right)+O\\left(\\varepsilon^1\\right)"
+      "resultTeXPreview": "\\varepsilon^{-1}\\colon \\frac{M^4}{36} \\\\ \\varepsilon^{0}\\colon \\frac{1}{216} M^4 \\left(-18 \\log \\left(M^2\\right)+18 i \\pi +71\\right)",
+      "structural": {
+        "corrections": [
+          {
+            "date": "2026-10-31",
+            "action": "result_conjugated",
+            "note": "The stored result was the complex conjugate of the F - i0 result: a power such as (-MM)^(1-2eps) had been split as (-1)^(1-2eps) MM^(1-2eps), which is the MM - i0 side. Replaced by its complex conjugate (I -> -I), which is real at Euclidean points."
+          }
+        ]
+      }
     },
     {
       "resultType": "singularities",
