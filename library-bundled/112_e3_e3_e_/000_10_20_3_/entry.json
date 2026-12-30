@@ -5,8 +5,8 @@
   "EpsilonOrder": "all",
   "References": [
     "hep-ph/9912329",
-    "arXiv:2512.13794",
-    "arXiv:hep-ph/9402223 (Phys. Lett. B 332 (1994) 159-167)"
+    "arXiv:hep-ph/9402223 (Phys. Lett. B 332 (1994) 159-167)",
+    "arXiv:1402.7078"
   ],
   "Records": [
     {
@@ -19,33 +19,33 @@
       "verifiedAt": "auto-loopedia"
     },
     {
-      "reference": "arXiv:2512.13794",
-      "authors": "Bargiela, Piotr, Frellesvig, Hjalte, Marzucca, Robin, Morales, Roger, Seefeld, Florian, Wilhelm, Matthias, Yang, Tong-Zhi",
-      "description": "$I^{*}_{3,1,1}$ two-loop topology with three internal paths of lengths a=3, b=1, c=1 (only one of v_L/v_R carries external legs); 3-point integral, planar (b=1). Geometry: 0 ISPs; algebraic leading singularity; dlog form (\u00a73.4 zero-ISPs)",
-      "epsOrders": "",
-      "familyName": "I^{*}_{3,1,1}",
-      "method": "maximal_cut, Baikov",
-      "tools": [],
-      "ancillaryFiles": false,
-      "doi": "",
-      "texkey": "Bargiela:2025vwl",
-      "masterCount": 0,
-      "dimScheme": "d=4-2*eps",
-      "computationLevel": "topology",
-      "location": "\u00a73.4 'Integrals with zero ISPs'",
-      "recordId": "bx_1e9ab40ee5a8",
-      "verified": false,
-      "verifiedAt": ""
-    },
-    {
       "reference": "arXiv:hep-ph/9402223 (Phys. Lett. B 332 (1994) 159-167)",
       "authors": "N. I. Usyukina, A. I. Davydychev",
       "texkey": "Usyukina:1994iw",
       "doi": "10.1016/0370-2693(94)90874-5",
-      "description": "Two-loop three-point diagrams with massless internal lines and three off-shell external momenta; closed forms for the off-shell triangle/ladder masters.",
+      "description": "Two-loop three-point diagrams with massless internal lines and three off-shell external momenta; closed forms for the off-shell triangle/ladder masters. Two-loop three-point diagram: one-loop triangle with a self-energy bubble inserted on one internal edge (the edge connecting the $p_2$-vertex to the $p_1$-vertex). The bubble on the edge generates a propagator with shifted power $1+\\varepsilon$. Result involves $\\Phi^{(1)}$ and $\\Psi^{(1)}$.",
       "verified": false,
       "verifiedAt": "",
-      "recordId": "bx_dbdc9f2ac0ca"
+      "recordId": "bx_dbdc9f2ac0ca",
+      "epsOrders": "1",
+      "familyName": "triangle with bubble on edge (fig.1e)",
+      "method": "IBP, direct_integration",
+      "ancillaryFiles": true,
+      "dimScheme": "d=4-2*eps",
+      "location": "eq.(32), sec.5"
+    },
+    {
+      "epsOrders": "0,1,2,3,4",
+      "reference": "arXiv:1402.7078",
+      "authors": "Johannes M. Henn, Kirill Melnikov, Vladimir A. Smirnov",
+      "description": "The authors compute all two-loop planar master integrals needed for the computation of the production of off-shell vector bosons in hadron collisions. The arXiv contains files with all these integrals, while the definitions and prefactors are given in the paper in Sect. 7. The \u03b5 expansion is given in terms of multiple polylogarithms of uniform weight through to weight four.",
+      "recordId": "1499255368.5UTP",
+      "verified": false,
+      "verifiedAt": "",
+      "ancillaryFiles": false,
+      "masterCount": 1,
+      "texkey": "Henn:2014lfa",
+      "doi": "10.1007/JHEP05(2014)090"
     }
   ],
   "Source": [

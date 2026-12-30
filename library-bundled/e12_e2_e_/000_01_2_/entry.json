@@ -4,49 +4,10 @@
   "FunctionClass": "MPL",
   "EpsilonOrder": "0",
   "References": [
-    "arXiv:0712.1851 (JHEP 02 (002), 2008)",
-    "arXiv:1806.04920 (Phys.Rev.Lett. 121 (), 2018)",
-    "arXiv:2405.18755"
+    "arXiv:2405.18755",
+    "arXiv:1502.06595 (Comput.Phys.Commun. 196 (470), 2015)"
   ],
   "Records": [
-    {
-      "reference": "arXiv:0712.1851 (JHEP 02 (002), 2008)",
-      "authors": "Ellis, R.Keith, Zanderighi, Giulia",
-      "description": "Divergent one-loop triangle I_3^D(0,p_2^2,m^2;0,0,m^2) with one massive internal line, p_1^2=0 and p_3^2=m^2. Contains double 1/eps^2 pole from soft singularity.",
-      "epsOrders": "0",
-      "familyName": "Triangle_4",
-      "method": "direct_integration",
-      "tools": [],
-      "ancillaryFiles": false,
-      "doi": "10.1088/1126-6708/2008/02/002",
-      "texkey": "Ellis:2007qk",
-      "masterCount": 1,
-      "dimScheme": "d=4-2*eps",
-      "computationLevel": "full",
-      "location": "Sec. 3.1, Sec. 4.3.4",
-      "recordId": "bx_a56619bd718e",
-      "verified": false,
-      "verifiedAt": ""
-    },
-    {
-      "reference": "arXiv:1806.04920 (Phys.Rev.Lett. 121 (), 2018)",
-      "authors": "Bjerrum-Bohr, N.E. J., Damgaard, Poul H., Festuccia, Guido, Planté, Ludovic, Vanhove, Pierre",
-      "description": "One-loop scalar triangle integral with one massive propagator (mass m1=Sqrt[p1^2]) and two massless propagators, finite in d=4. Defined in the main text (line 168) as the building block for the classical part of the one-loop two-graviton scattering amplitude M2 in Eq. (e:one). Fully evaluated in closed form in Appendix A using a Feynman parametric representation: integration over x1 yields a logarithmic integrand, and integration over x2 gives a result expressed via dilogarithms Li_2 and logarithms involving the variables rho_pm = -1/2 +- (1/2)*Sqrt[1 - 4*p1^2/q^2]. The large-mass limit |q^2|/|p1^2| << 1 gives I = (i/(32*q^2))*Sqrt[-q^2/p1^2] + O(q^2/p1^2), reproducing the leading classical contribution to general relativity through Eq. (e:Triresult).",
-      "epsOrders": "",
-      "familyName": "I_triangleright (one-loop massive triangle)",
-      "method": "direct_integration",
-      "tools": [],
-      "ancillaryFiles": false,
-      "doi": "10.1103/PhysRevLett.121.171601",
-      "texkey": "Bjerrum-Bohr:2018xdl",
-      "masterCount": 1,
-      "dimScheme": "d=4",
-      "computationLevel": "full",
-      "location": "Eq. between (1)-(2) at line 168 (main text) and Appendix A (Eqs. (A.1)-(A.5))",
-      "recordId": "bx_3654178b57bb",
-      "verified": false,
-      "verifiedAt": ""
-    },
     {
       "reference": "arXiv:2405.18755",
       "authors": [
@@ -70,11 +31,31 @@
       "recordId": "bx_f7f20456526d",
       "verified": false,
       "verifiedAt": ""
+    },
+    {
+      "reference": "arXiv:1502.06595 (Comput.Phys.Commun. 196 (470), 2015)",
+      "authors": "Borowka, S., Heinrich, G., Jones, S.P., Kerner, M., Schlenk, J., Zirke, T.",
+      "description": "One-loop three-point function with one massive propagator and one off-shell leg ($p_3^2=s$). Demonstrates the user-defined integrand setup of SecDec-3.0 by feeding the three primary-sector parametric integrands $G_{i,user}(z_1,z_2)$ of Eqs. (17a-c) directly via functionlist, bypassing the standard Feynman-parameter pipeline. Total runtime 7 s.",
+      "epsOrders": "0",
+      "familyName": "10_userdefined_triangle_1L",
+      "method": "sector_decomposition, direct_integration",
+      "tools": [
+        "SecDec"
+      ],
+      "ancillaryFiles": false,
+      "doi": "10.1016/j.cpc.2015.05.022",
+      "texkey": "Borowka:2015mxa",
+      "masterCount": 0,
+      "dimScheme": "d=4-2*eps",
+      "computationLevel": "numerical",
+      "location": "Section 5.10, Fig. 14, Eqs. (17a-c)",
+      "recordId": "bx_cc067a5017a6",
+      "verified": false,
+      "verifiedAt": ""
     }
   ],
   "Names": [
-    "Triangle_4",
-    "I_triangleright (one-loop massive triangle)"
+    "Triangle, 1 massive propagator (c)"
   ],
   "Source": [
     "arXiv"

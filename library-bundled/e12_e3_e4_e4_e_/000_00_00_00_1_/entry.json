@@ -6,7 +6,9 @@
   "References": [
     "arXiv:2005.04195",
     "arXiv:hep-ph/0106243",
-    "arXiv:2204.12983"
+    "arXiv:2204.12983",
+    "arXiv:2110.10111 (JHEP 01 (096), 2022)",
+    "arXiv:2409.12445 (JHEP 02 (002), 2025)"
   ],
   "Records": [
     {
@@ -22,13 +24,13 @@
       "computationLevel": "full",
       "texkey": "",
       "masterCount": 13,
-      "location": "Section 2, ancillary file anc/1loop/",
+      "location": "Section 3, Figure 1(d), ancillary file anc/1loop/",
       "transcendentalWeight": 4,
-      "method": [],
+      "method": "DE, IBP, series_expansion",
       "reference": "arXiv:2005.04195",
-      "ancillaryFiles": [],
+      "ancillaryFiles": true,
       "description": "One-loop massless pentagon for five-point one-mass kinematics. 5 massless propagators, 13 MIs. Captures bubble-pentagon factorized contributions.",
-      "epsOrders": "-1,0,1,2,3,4",
+      "epsOrders": "0,1,2,3,4",
       "tools": [
         "Kira",
         "pySecDec"
@@ -124,24 +126,61 @@
       "verifiedAt": ""
     },
     {
-      "reference": "arXiv:2005.04195",
-      "authors": "Abreu, Samuel, Ita, Harald, Moriello, Francesco, Page, Ben, Tschernow, Wladimir, Zeng, Mao",
-      "description": "One-loop massless pentagon for five-point one-mass kinematics. 5 massless propagators, 13 MIs. Captures bubble-pentagon factorized contributions.",
+      "reference": "arXiv:2110.10111 (JHEP 01 (096), 2022)",
+      "authors": [
+        {
+          "full_name": "Chicherin, Dmitry",
+          "inspire_id": 1259630
+        },
+        {
+          "full_name": "Sotnikov, Vasily",
+          "inspire_id": 1470871
+        },
+        {
+          "full_name": "Zoia, Simone",
+          "inspire_id": 1783520
+        }
+      ],
+      "description": "One-loop one-mass pentagon. 5 massless propagators. 13 MIs ($\\sigma_{id}$). Part of 856-function pentagon function basis with 156-letter $S_4$ alphabet.",
       "epsOrders": "4",
-      "familyName": "1loop pentagon",
-      "method": "DE, IBP, series_expansion",
+      "familyName": "1L pentagon",
+      "method": "DE, IBP",
       "tools": [
-        "Kira",
-        "pySecDec"
+        "GiNaC",
+        "DiffExp",
+        "PolyLogTools"
       ],
       "ancillaryFiles": true,
-      "doi": "",
-      "texkey": "",
+      "doi": "10.1007/JHEP01(2022)096",
+      "texkey": "Chicherin:2021dyp",
       "masterCount": 13,
       "dimScheme": "d=4-2*eps",
       "computationLevel": "full",
-      "location": "Section 3 (Fig. 1d), ancillary file anc/1loop/",
-      "recordId": "bx_09c3893aa67f",
+      "location": "Table 1, Eq. (2.1a)",
+      "recordId": "bx_da7291d9cea4",
+      "verified": true,
+      "verifiedAt": "auto-loopedia"
+    },
+    {
+      "reference": "arXiv:2409.12445 (JHEP 02 (002), 2025)",
+      "authors": "Guo, Yuanhong, Wang, Lei, Yang, Gang, Yin, YiXiong",
+      "description": "One-loop pentagon master-integral family with one massive leg (the operator momentum q = p1+p2+p3+p4 with q^2 != 0) and four on-shell massless external momenta p_i^2=0. Used in the IBP reduction of the one-loop and two-loop four-point form factor of the stress-tensor supermultiplet tr(phi_{12}^2) in planar N=4 SYM. The UT one-loop pentagon I^{(1)}_{Pen}(i,j,k,l) is multiplied by 4i*epsilon(1234)*mu_{ll}, contributes the parity-odd piece of the form factor at O(eps), and is part of the basis from Abreu:2020jxa, Canko:2020ylt. Propagator list given in PropList[(*P*)] of anc/2_UT_Masters_Definition.m.",
+      "epsOrders": "0",
+      "familyName": "1-mass 1-loop pentagon (5-point form factor topology with off-shell operator)",
+      "method": "unitarity, IBP, DE",
+      "tools": [
+        "Kira",
+        "FiniteFlow",
+        "AMFlow"
+      ],
+      "ancillaryFiles": true,
+      "doi": "10.1007/JHEP02(2025)002",
+      "texkey": "Guo:2024bsd",
+      "masterCount": 0,
+      "dimScheme": "d=4-2*eps",
+      "computationLevel": "full",
+      "location": "Section 4.1, Eq. (4.7); Appendix A, Eq. (A.3); ancillary file anc/2_UT_Masters_Definition.m (topology label P, also called \"1L\" in the paper following arXiv:2306.15431)",
+      "recordId": "bx_d4402711ec56",
       "verified": false,
       "verifiedAt": ""
     }

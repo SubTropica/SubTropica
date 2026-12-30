@@ -4,7 +4,8 @@
     "FunctionClass": "MPL",
     "EpsilonOrder": "-2,-1,0",
     "References": [
-        "arXiv:0712.1851"
+        "arXiv:0712.1851",
+        "arXiv:1711.09572 (Phys.Lett.B 779 (353), 2018)"
     ],
     "Records": [
         {
@@ -22,10 +23,31 @@
             "tools": [],
             "description": "Divergent one-loop box $I_4^D(m_2^2,p_2^2,p_3^2,m_4^2;s_{12},s_{23};0,m_2^2,m_3^2,m_4^2)$ with three massive and one massless internal line, $p_1^2=m_2^2$, $p_4^2=m_4^2$. Contains single $1/\\varepsilon$ soft pole. Result from Beenakker-Denner via replacement rule.",
             "epsOrders": "-2,-1,0",
-            "method": [],
+            "method": "direct_integration",
             "dimScheme": "d=4-2*eps",
             "location": "Sec. 3.2.5, Sec. 4.4.16",
             "familyName": "Box_16"
+        },
+        {
+            "reference": "arXiv:1711.09572 (Phys.Lett.B 779 (353), 2018)",
+            "authors": "Liu, Xiao, Ma, Yan-Qing, Wang, Chen-Yu",
+            "description": "Infrared-divergent multi-scale 1-loop box with one doubled propagator (massive line, indicated by cross). One internal mass $m$, two on-shell massive external legs ($p_3,p_4$ with masses $m_3,m_4$), and two off-shell legs ($p_1,p_2$). Kinematic point: $p_1^2=1.2$, $p_2^2=3.1$, $p_3^2=m_3^2=2.7$, $p_4^2=m_4^2=7.5$, $m^2=5.4$, $t=-1.0$, $s=(m_3+m_4)^2(1+\\delta)=19.2(1+\\delta)$ with $\\delta$ scanned in $10^{-7}..1$. Computed numerically via the new auxiliary-mass-flow ODE method using a dimension-recurrence based one-loop ODE [Eq. (8)]; results given as a Laurent series through $\\mathcal{O}(\\varepsilon)$ with at least 10 correct significant digits. Compared against FIESTA4.",
+            "epsOrders": "1",
+            "familyName": "1-loop box example, Fig. 1(a)",
+            "method": "series_expansion",
+            "tools": [
+                "FIESTA"
+            ],
+            "ancillaryFiles": false,
+            "doi": "10.1016/j.physletb.2018.02.026",
+            "texkey": "Liu:2017jxz",
+            "masterCount": 0,
+            "dimScheme": "d=4-2*eps",
+            "computationLevel": "numerical",
+            "location": "Section 'An one-loop example', Fig. 1(a)",
+            "recordId": "bx_8137efedb112",
+            "verified": false,
+            "verifiedAt": ""
         }
     ],
     "Names": [

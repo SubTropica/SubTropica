@@ -31,7 +31,6 @@
     "arXiv:1712.09737",
     "arXiv:2311.02370",
     "arXiv:1712.03760 (Phys.Rev.D 97 (), 2018)",
-    "arXiv:1508.02512 (Chin.Phys.C 40 (), 2016)",
     "arXiv:2110.07968 (JHEP 03 (079), 2022)",
     "arXiv:1511.01323 (Acta Phys.Polon.B 46 (2117), 2015)",
     "arXiv:1904.05299 (Phys.Rev.Lett. 123 (), 2019)",
@@ -41,31 +40,10 @@
     "arXiv:1709.06055 (Phys.Rev.D 96 (), 2017)",
     "arXiv:2309.16441 (JHEP 12 (140), 2023)",
     "arXiv:hep-th/0506126 (JHEP 11 (036), 2005)",
-    "arXiv:2512.13794",
     "arXiv:2311.14669 (Phys.Rev.Lett. 132 (101601), 2024)",
     "arXiv:2311.16219 (Comput.Phys.Commun. 303 (109278), 2024)"
   ],
   "Records": [
-    {
-      "reference": "arXiv:hep-ph/9905323, Phys.Lett.B 460 (397), 1999",
-      "authors": "Smirnov, Vladimir A.",
-      "description": "Massless on-shell planar double box with unit propagator powers, evaluated via 5-fold Mellin-Barnes representation. Result in $\\operatorname{Li}_a(-t/s)$ and $S_{a,b}(-t/s)$ through weight 4. Laurent expansion from $1/\\varepsilon^4$ through $\\varepsilon^0$.",
-      "epsOrders": "-4,-3,-2,-1,0",
-      "familyName": "Massless double box / PDB-massless-onshell",
-      "method": "Mellin-Barnes",
-      "tools": [],
-      "ancillaryFiles": false,
-      "doi": "10.1016/S0370-2693(99)00777-7",
-      "texkey": "Smirnov:1999gc",
-      "masterCount": 1,
-      "transcendentalWeight": 4,
-      "computationLevel": "full",
-      "dimScheme": "d=4-2*eps",
-      "location": "Eq. (1), Fig. 1",
-      "recordId": "bf_c9238fa5a377",
-      "verified": true,
-      "verifiedAt": "auto-loopedia"
-    },
     {
       "dimScheme": "d=4-2*eps",
       "recordId": "bf_aa69434930e3",
@@ -76,37 +54,17 @@
       "computationLevel": "full",
       "masterCount": 0,
       "reference": "arXiv:2104.03957, JHEP 10 (148), 2021",
-      "ancillaryFiles": [],
-      "description": "Two-loop H-type non-planar soft family at $\\mathcal{O}(G^3)$. 9-element indexing with positions 1,4 as ISPs (null). Five graviton lines forming H-shape with one matter line on each side.",
-      "familyName": "H / III / planar soft double box / H-type soft double box",
+      "ancillaryFiles": false,
+      "description": "Two-loop H-type planar soft family at $\\mathcal{O}(G^3)$. 9-element indexing with positions 1,4 as ISPs (null). Five graviton lines forming H-shape with one matter line on each side.",
+      "familyName": "H-type soft double box",
       "location": "Sec. 5.2-5.4, Appendix D",
-      "method": [],
+      "method": "unitarity, IBP, DE",
       "epsOrders": "",
       "tools": [
         "FIRE",
         "pySecDec"
       ],
       "doi": "10.1007/JHEP10(2021)148"
-    },
-    {
-      "authors": "Smirnov, Vladimir A., Veretin, O.L.",
-      "texkey": "Smirnov:1999wz",
-      "verified": true,
-      "verifiedAt": "auto-loopedia",
-      "reference": "arXiv:hep-ph/9907385, Nucl.Phys.B 566 (469), 2000",
-      "ancillaryFiles": [],
-      "recordId": "bf_b322f97cf7af",
-      "masterCount": 2,
-      "transcendentalWeight": 4,
-      "computationLevel": "full",
-      "doi": "10.1016/S0550-3213(99)00686-0",
-      "tools": [],
-      "description": "Planar massless on-shell double box with 7 propagators, arbitrary integer indices and polynomial numerators. Two master integrals: $K_1$ with all indices unity, and $K_2$ with index $a_6=2$ (second power of middle propagator). Results expressed in polylogarithms $\\operatorname{Li}_a(-t/s)$ up to $a=4$ and generalized polylogarithms $S_{a,b}(-t/s)$ with $a=1,2$ and $b=2$. The second master is reduced to the first via differential equations in $t$.",
-      "epsOrders": "-4,-3,-2,-1,0",
-      "method": [],
-      "dimScheme": "d=4-2*eps",
-      "location": "Eq. (1), Fig. 1",
-      "familyName": "planar_double_box"
     },
     {
       "authors": [
@@ -119,7 +77,7 @@
       "verified": true,
       "verifiedAt": "auto-loopedia",
       "reference": "arXiv:1612.02249",
-      "ancillaryFiles": [],
+      "ancillaryFiles": false,
       "recordId": "bf_2a778e97bbc7",
       "masterCount": 8,
       "computationLevel": "integrand_basis",
@@ -130,9 +88,9 @@
       ],
       "description": "Two-loop massless planar double box. Central example throughout the lecture notes: used to demonstrate multi-loop integrand reduction via Groebner bases, primary decomposition of heptacut solutions, Baikov representation, and IBP reduction via syzygies/module intersection. The 8 master integrals are listed (double box with/without numerator, slashed box, box-bubble, double bubble, bubble-triangle, $t$-channel sunset, $s$-channel sunset). No analytic results for the integrals.",
       "epsOrders": "",
-      "method": [],
-      "dimScheme": "D=4 and D=4-2eps",
-      "location": "Section 2.3 Eq. (2.25)-(2.33), Section 5.5, Examples 5.6-5.11",
+      "method": "IBP, unitarity",
+      "dimScheme": "d=4-2*eps",
+      "location": "Section 2.3, Section 2.5, Section 4.1, Section 4.4, Exercise 4.1",
       "familyName": "2L-massless-double-box"
     },
     {
@@ -373,23 +331,11 @@
         {
           "full_name": "Meyer, Christoph",
           "inspire_id": 1591111
-        },
-        {
-          "full_name": "Uwer, Peter",
-          "inspire_id": null
-        },
-        {
-          "full_name": "Kreimer, Dirk",
-          "inspire_id": null
-        },
-        {
-          "full_name": "Weinzierl, Stefan",
-          "inspire_id": null
         }
       ],
       "description": "Massless planar double-box topology with 7 propagators and 2 ISPs, 8 master integrals, for $2\\to 2$ scattering with all external legs on-shell ($p_i^2=0$). Called DBP in the paper. The reduction is performed with Reduze and CANONICA is used to construct a canonical basis with alphabet $\\{x,1+x\\}$ ($x=s/t$) in about two seconds. Contributes to NNLO QCD 2-jet production. Canonical form given via $d\\log$ alphabet in Eqs. (5.8)-(5.10).",
       "epsOrders": "",
-      "familyName": "massless 2-loop 4-point planar double box / massless 2-loop 4-point non-planar double box",
+      "familyName": "massless 2-loop 4-point planar double box",
       "method": "IBP, DE",
       "tools": [
         "Reduze",
@@ -403,46 +349,6 @@
       "computationLevel": "basis",
       "location": "Section 5.1, Eqs. (5.1)-(5.3)",
       "recordId": "bx_6412076f0cc0",
-      "verified": true,
-      "verifiedAt": "auto-loopedia"
-    },
-    {
-      "reference": "arXiv:2509.21769",
-      "authors": [
-        {
-          "full_name": "Feng, Bo",
-          "inspire_id": 1010183
-        },
-        {
-          "full_name": "Li, Xiang",
-          "inspire_id": 2838350
-        },
-        {
-          "full_name": "Liu, Yuanche",
-          "inspire_id": 2856186
-        },
-        {
-          "full_name": "Ma, Yan-Qing",
-          "inspire_id": 1056966
-        },
-        {
-          "full_name": "Zhang, Yang",
-          "inspire_id": 1062340
-        }
-      ],
-      "description": "Two-loop massless non-planar double-box (crossed box) top sector with four on-shell massless external legs and Mandelstam kinematics $(s,t)$. Seven inverse propagators $D_1..D_7$ plus two ISPs $D_8=k_1 \\cdot k_4$, $D_9=k_2 \\cdot k_1$. Complete symbolic reduction rules for the top sector are derived via the generating-function algorithm in three rounds, yielding 2 master integrals. The paper presents only the symbolic IBP reduction; the master integrals themselves are not evaluated analytically.",
-      "epsOrders": "",
-      "familyName": "massless non-planar double box / massless planar double box",
-      "method": "IBP",
-      "tools": [],
-      "ancillaryFiles": false,
-      "doi": "",
-      "texkey": "Feng:2025leo",
-      "masterCount": 2,
-      "dimScheme": "d=4-2*eps",
-      "computationLevel": "IBP_only",
-      "location": "Section `Example 2: the top sector of nonplanar double box diagrams', Eq. (nonplanerBox-1-1-1); Supplemental Material Section `Example 3'",
-      "recordId": "bx_e989ba34339f",
       "verified": true,
       "verifiedAt": "auto-loopedia"
     },
@@ -839,84 +745,39 @@
       "verifiedAt": "auto-loopedia"
     },
     {
-      "authors": "Li, Zhao, Wang, Jian, Yan, Qi-Shu, Zhao, Xiaoran",
-      "texkey": "Li:2015foa",
-      "verified": true,
-      "verifiedAt": "auto-loopedia",
-      "reference": "arXiv:1508.02512",
-      "ancillaryFiles": [],
-      "recordId": "bf_150802512IB",
-      "masterCount": 0,
-      "computationLevel": "numeric",
-      "doi": "10.1088/1674-1137/40/3/033103",
-      "tools": [
-        "MIRACLE",
-        "FIESTA3"
-      ],
-      "description": "Two-loop massless planar double box with two off-shell external legs. All internal lines are massless. Evaluated in the Euclidean kinematic region for three off-shell leg configurations. Results expressed as Laurent series in epsilon down to $1/\\varepsilon^4$.",
-      "epsOrders": -4,
-      "method": [],
-      "dimScheme": "D=4-2eps",
-      "location": "Eq. below Fig. 2, Sec. IV.B",
-      "familyName": "I_B"
-    },
-    {
-      "reference": "arXiv:1703.09692 (Comput.Phys.Commun. 222 (313), 2018)",
-      "authors": "Borowka, S., Heinrich, G., Jahn, S., Jones, S.P., Kerner, M., Schlenk, J., Zirke, T.",
-      "description": "Massless on-shell two-loop planar 7-propagator double box with an irreducible numerator $(k_1+p_3)^2 = D_8$. Two implementations are provided: (a) box2L_invprop.py with powerlist=[1,1,1,1,1,1,1,-1] treating the numerator as an inverse propagator, and (b) box2L_contracted_tensor.py with the numerator written as $k_1 \\cdot k_1 + 2 k_1 \\cdot p_3 + p_3 \\cdot p_3$. pySecDec evaluates the integral numerically through $\\varepsilon^0$ at $s=-3$, $t=-2$ (Tab. box2l), with leading pole at $\\varepsilon^{-4}$.",
-      "epsOrders": "0",
-      "familyName": "box2L_numerator",
-      "method": "sector_decomposition",
-      "tools": [
-        "pySecDec"
-      ],
-      "ancillaryFiles": false,
-      "doi": "10.1016/j.cpc.2017.09.015",
-      "texkey": "Borowka:2017idc",
-      "masterCount": 0,
-      "dimScheme": "d=4-2*eps",
-      "computationLevel": "numerical",
-      "location": "Section 5.3, Eq. (around (5.3)), Tab. box2l",
-      "recordId": "bx_556d326d4b46",
-      "verified": true,
-      "verifiedAt": "auto-loopedia"
-    },
-    {
-      "reference": "arXiv:1709.06055 (Phys.Rev.D 96 (), 2017)",
-      "authors": "Bern, Zvi, Enciso, Michael, Ita, Harald, Zeng, Mao",
-      "description": "Two-loop massless planar double box with 7 propagators and 2 ISPs. Two IBP-generating vectors from dual conformal symmetry reduce to 2 MIs. No integral evaluation.",
-      "epsOrders": "",
-      "familyName": "planar double box",
-      "method": "IBP",
-      "tools": [],
-      "ancillaryFiles": false,
-      "doi": "10.1103/PhysRevD.96.096017",
-      "texkey": "Bern:2017gdk",
-      "masterCount": 2,
-      "dimScheme": "d=4-2*eps",
-      "computationLevel": "IBP_only",
-      "location": "Section 2.4, Section 4.4, Fig. 1",
-      "recordId": "bx_1d6161df39a8",
-      "verified": true,
-      "verifiedAt": "auto-loopedia"
-    },
-    {
       "epsOrders": "-4,-3,-2,-1,0",
-      "reference": "hep-ph/9905323",
+      "reference": "arXiv:hep-ph/9905323, Phys.Lett.B 460 (397), 1999",
       "authors": "V.A. Smirnov",
-      "description": "Massless on-shell double box, expressed in terms of polylogarithms and generalized polylogarithms.",
+      "description": "Massless on-shell double box, expressed in terms of polylogarithms and generalized polylogarithms. Massless on-shell planar double box with unit propagator powers, evaluated via 5-fold Mellin-Barnes representation. Result in $\\operatorname{Li}_a(-t/s)$ and $S_{a,b}(-t/s)$ through weight 4. Laurent expansion from $1/\\varepsilon^4$ through $\\varepsilon^0$.",
       "recordId": "1498659136.EQGL",
       "verified": true,
-      "verifiedAt": "auto-loopedia"
+      "verifiedAt": "auto-loopedia",
+      "familyName": "Massless double box / PDB-massless-onshell",
+      "method": "Mellin-Barnes",
+      "doi": "10.1016/S0370-2693(99)00777-7",
+      "texkey": "Smirnov:1999gc",
+      "masterCount": 1,
+      "transcendentalWeight": 4,
+      "computationLevel": "full",
+      "dimScheme": "d=4-2*eps",
+      "location": "Eq. (1), Fig. 1"
     },
     {
       "epsOrders": "-4,-3,-2,-1,0",
-      "reference": "hep-ph/9907385",
+      "reference": "arXiv:hep-ph/9907385, Nucl.Phys.B 566 (469), 2000",
       "authors": "V.A. Smirnov, O.L. Veretin",
-      "description": "The authors give relations derived from the IBP identities allowing the computation of any planar massless on-shell double box, with any powers of the propagators (including sub-topologies). All these integrals can be obtained using two master integrals for which the authors give analytic explicit results. These master integrals are the double box with all normal propagators and the double box with all normal propagators except the central line which is squared. The epsilon order is given for the master integrals.",
+      "description": "The authors give relations derived from the IBP identities allowing the computation of any planar massless on-shell double box, with any powers of the propagators (including sub-topologies). All these integrals can be obtained using two master integrals for which the authors give analytic explicit results. These master integrals are the double box with all normal propagators and the double box with all normal propagators except the central line which is squared. The epsilon order is given for the master integrals. Planar massless on-shell double box with 7 propagators, arbitrary integer indices and polynomial numerators. Two master integrals: $K_1$ with all indices unity, and $K_2$ with index $a_6=2$ (second power of middle propagator). Results expressed in polylogarithms $\\operatorname{Li}_a(-t/s)$ up to $a=4$ and generalized polylogarithms $S_{a,b}(-t/s)$ with $a=1,2$ and $b=2$. The second master is reduced to the first via differential equations in $t$.",
       "recordId": "1498747645.3kcT",
       "verified": true,
-      "verifiedAt": "auto-loopedia"
+      "verifiedAt": "auto-loopedia",
+      "texkey": "Smirnov:1999wz",
+      "masterCount": 2,
+      "transcendentalWeight": 4,
+      "computationLevel": "full",
+      "doi": "10.1016/S0550-3213(99)00686-0",
+      "dimScheme": "d=4-2*eps",
+      "location": "Eq. (1), Fig. 1",
+      "familyName": "planar_double_box"
     },
     {
       "reference": "arXiv:1511.01071 (Phys.Rev.D 93 (), 2016)",
@@ -965,28 +826,6 @@
       "verifiedAt": ""
     },
     {
-      "reference": "arXiv:2104.03957 (JHEP 10 (148), 2021)",
-      "authors": "Herrmann, Enrico, Parra-Martinez, Julio, Ruf, Michael S., Zeng, Mao",
-      "description": "Two-loop H-type non-planar soft family at O(G^3). 9-element indexing with positions 1,4 as ISPs (null). Five graviton lines forming H-shape with one matter line on each side.",
-      "epsOrders": "",
-      "familyName": "H-type soft double box",
-      "method": "unitarity, IBP, DE",
-      "tools": [
-        "FIRE",
-        "pySecDec"
-      ],
-      "ancillaryFiles": false,
-      "doi": "10.1007/JHEP10(2021)148",
-      "texkey": "Herrmann:2021tct",
-      "masterCount": 0,
-      "dimScheme": "d=4-2*eps",
-      "computationLevel": "full",
-      "location": "Sec. 5.2-5.4, Appendix D",
-      "recordId": "bx_06b470a81316",
-      "verified": false,
-      "verifiedAt": ""
-    },
-    {
       "reference": "arXiv:2008.04823 (JHEP 03 (027), 2021)",
       "authors": "Frellesvig, Hjalte, Gasparotto, Federico, Laporta, Stefano, Mandal, Manoj K., Mastrolia, Pierpaolo, Mattiazzi, Luca et al.",
       "description": "Two-loop massless planar double-box on triple cut. 7 propagators + 2 ISPs, 4 master integrals on the cut.",
@@ -1025,28 +864,6 @@
       "verifiedAt": ""
     },
     {
-      "reference": "arXiv:1612.02249",
-      "authors": "",
-      "description": "Two-loop massless planar double box. Central example throughout the lecture notes: used to demonstrate multi-loop integrand reduction via Groebner bases, primary decomposition of heptacut solutions, Baikov representation, and IBP reduction via syzygies/module intersection. The 8 master integrals are listed (double box with/without numerator, slashed box, box-bubble, double bubble, bubble-triangle, t-channel sunset, s-channel sunset). No analytic results for the integrals.",
-      "epsOrders": "",
-      "familyName": "2L-massless-double-box",
-      "method": "IBP, unitarity",
-      "tools": [
-        "Singular",
-        "Macaulay2"
-      ],
-      "ancillaryFiles": false,
-      "doi": "",
-      "texkey": "",
-      "masterCount": 8,
-      "dimScheme": "d=4-2*eps",
-      "computationLevel": "basis",
-      "location": "Section 2.3 (Issues at higher loop orders), Section 2.7 (Multi-loop integrand reduction via Groebner basis), Section 4.1 (Baikov representation), Section 4.5 (IBPs from syzygies and unitarity), Exercise 4.1",
-      "recordId": "bx_e4bea1e4564a",
-      "verified": false,
-      "verifiedAt": ""
-    },
-    {
       "reference": "arXiv:2311.16907 (Phys.Rev.D 110 (), 2024)",
       "authors": "Gambuti, Giulio, Kosower, David A., Novichkov, Pavel P., Tancredi, Lorenzo",
       "description": "Massless planar double box, the primary two-loop example. Eight double-collinear IR-divergent surfaces plus soft subdivergences are found, all logarithmic. The truncated ideal of locally finite numerators has 10 generators (2 at rank 2, 4 at rank 3, 4 at rank 4), yielding 247 finite integrals up to rank 5. One evanescent generator at rank 4. Generators given in dual-vector and Gram-determinant form. The rank-2 finite numerators are used as master integrals in the two-loop four-gluon amplitude decomposition.",
@@ -1064,28 +881,6 @@
       "computationLevel": "basis",
       "location": "Sec. 7.1, Eqs. (7.1)-(7.13), Tables II-V, Figs. 5-6, Appendix A.1",
       "recordId": "bx_bbd41ebb910b",
-      "verified": false,
-      "verifiedAt": ""
-    },
-    {
-      "reference": "arXiv:1802.02419",
-      "authors": "",
-      "description": "Massless non-planar double-box topology with 7 propagators and 2 ISPs, 12 master integrals, contributing to NNLO QCD 2-jet production. Called DBNP in the paper. Canonical basis constructed with CANONICA in about four seconds; alphabet {x,1+x} with x=s/t. Edge list reflects the standard non-planar 4-point 2-loop graph; specific edge-to-propagator mapping is approximate.",
-      "epsOrders": "",
-      "familyName": "massless 2-loop 4-point non-planar double box",
-      "method": "IBP, DE",
-      "tools": [
-        "Reduze",
-        "Canonica"
-      ],
-      "ancillaryFiles": false,
-      "doi": "",
-      "texkey": "",
-      "masterCount": 12,
-      "dimScheme": "d=4-2*eps",
-      "computationLevel": "basis",
-      "location": "Section 5.2, Eqs. (5.14)-(5.16)",
-      "recordId": "bx_ddb9a3aafd79",
       "verified": false,
       "verifiedAt": ""
     },
@@ -1128,25 +923,6 @@
       "verifiedAt": ""
     },
     {
-      "reference": "arXiv:2512.13794",
-      "authors": "Bargiela, Piotr, Frellesvig, Hjalte, Marzucca, Robin, Morales, Roger, Seefeld, Florian, Wilhelm, Matthias, Yang, Tong-Zhi",
-      "description": "$I^{**}_{3,1,3}$ two-loop topology with three internal paths of lengths a=3, b=1, c=3 (neither v_L nor v_R carries external legs); 4-point integral, planar (b=1). Geometry: 1 ISP; max cut ∫dz/(√Q_2(z)·√P_2(z)); elliptic curve (§3.4 Type 1.3)",
-      "epsOrders": "",
-      "familyName": "I^{**}_{3,1,3}",
-      "method": "maximal_cut, Baikov",
-      "tools": [],
-      "ancillaryFiles": false,
-      "doi": "",
-      "texkey": "Bargiela:2025vwl",
-      "masterCount": 0,
-      "dimScheme": "d=4-2*eps",
-      "computationLevel": "topology",
-      "location": "§3.4 Type 1.3",
-      "recordId": "bx_0e454c811b19",
-      "verified": false,
-      "verifiedAt": ""
-    },
-    {
       "reference": "arXiv:2311.14669 (Phys.Rev.Lett. 132 (101601), 2024)",
       "authors": "Fevola, C., Mizera, S., Telen, S.",
       "description": "Landau singularities of the double box computed via principal Landau determinants.",
@@ -1184,6 +960,46 @@
       "doi": "10.1007/JHEP02(2022)153",
       "verified": false,
       "seedCaveat": "Scalar skeleton only: the canonical master(s) for this sector (L2PL_sec247) include an irreducible-numerator (ISP) insertion; the stored topology is the numerator-free scalar skeleton and carries no value yet."
+    },
+    {
+      "reference": "arXiv:1709.06055 (Phys.Rev.D 96 (), 2017)",
+      "authors": "Bern, Zvi, Enciso, Michael, Ita, Harald, Zeng, Mao",
+      "description": "Two-loop massless planar double box with 7 propagators and 2 ISPs. Two IBP-generating vectors from dual conformal symmetry reduce to 2 MIs. No integral evaluation.",
+      "epsOrders": "",
+      "familyName": "planar double box",
+      "method": "IBP",
+      "tools": [],
+      "ancillaryFiles": false,
+      "doi": "10.1103/PhysRevD.96.096017",
+      "texkey": "Bern:2017gdk",
+      "masterCount": 2,
+      "dimScheme": "d=4-2*eps",
+      "computationLevel": "IBP_only",
+      "location": "Section 2.4, Section 4.4, Fig. 1",
+      "recordId": "bx_1d6161df39a8",
+      "verified": true,
+      "verifiedAt": "auto-loopedia"
+    },
+    {
+      "reference": "arXiv:1703.09692 (Comput.Phys.Commun. 222 (313), 2018)",
+      "authors": "Borowka, S., Heinrich, G., Jahn, S., Jones, S.P., Kerner, M., Schlenk, J., Zirke, T.",
+      "description": "Massless on-shell two-loop planar 7-propagator double box with an irreducible numerator $(k_1+p_3)^2 = D_8$. Two implementations are provided: (a) box2L_invprop.py with powerlist=[1,1,1,1,1,1,1,-1] treating the numerator as an inverse propagator, and (b) box2L_contracted_tensor.py with the numerator written as $k_1 \\cdot k_1 + 2 k_1 \\cdot p_3 + p_3 \\cdot p_3$. pySecDec evaluates the integral numerically through $\\varepsilon^0$ at $s=-3$, $t=-2$ (Tab. box2l), with leading pole at $\\varepsilon^{-4}$.",
+      "epsOrders": "0",
+      "familyName": "box2L_numerator",
+      "method": "sector_decomposition",
+      "tools": [
+        "pySecDec"
+      ],
+      "ancillaryFiles": false,
+      "doi": "10.1016/j.cpc.2017.09.015",
+      "texkey": "Borowka:2017idc",
+      "masterCount": 0,
+      "dimScheme": "d=4-2*eps",
+      "computationLevel": "numerical",
+      "location": "Section 5.3, Eq. (around (5.3)), Tab. box2l",
+      "recordId": "bx_556d326d4b46",
+      "verified": true,
+      "verifiedAt": "auto-loopedia"
     }
   ],
   "Names": [
@@ -1212,12 +1028,10 @@
     "planar double-box t-channel",
     "double_box_massless_2L",
     "$P_{2,2}^{**}$ (four-mass double box, class a)",
-    "I_B",
     "massless on-shell planar double box",
     "massless double-box with equally massive circumferential propagators (g_10)",
     "two-loop massless planar double box with four off-shell external legs",
-    "Massless two-loop 4-point planar double box (7 propagators)",
-    "$I^{**}_{3,1,3}$"
+    "Massless two-loop 4-point planar double box (7 propagators)"
   ],
   "Source": [
     "arXiv",

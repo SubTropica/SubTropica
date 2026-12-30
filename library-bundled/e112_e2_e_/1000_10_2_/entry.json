@@ -1,0 +1,107 @@
+{
+  "CNickelIndex": "e112|e2|e|:1000|10|2|",
+  "MassScales": 2,
+  "FunctionClass": "unknown",
+  "EpsilonOrder": "0",
+  "References": [
+    "arXiv:2311.14669 (Phys.Rev.Lett. 132 (101601), 2024)",
+    "arXiv:2507.17815 (JHEP 01 (014), 2026)",
+    "arXiv:1404.4853"
+  ],
+  "Records": [
+    {
+      "reference": "arXiv:2311.14669 (Phys.Rev.Lett. 132 (101601), 2024)",
+      "authors": "Fevola, C., Mizera, S., Telen, S.",
+      "description": "Landau singularities of the parachute with zero internal, equal external masses, computed via principal Landau determinants.",
+      "familyName": "PLD: par",
+      "recordId": "bf_7851d5b0b5df",
+      "verified": false
+    },
+    {
+      "reference": "arXiv:2507.17815 (JHEP 01 (014), 2026)",
+      "authors": [
+        {
+          "full_name": "Barrera, Oscar",
+          "inspire_id": 2957072
+        },
+        {
+          "full_name": "Dersy, Aurélien",
+          "inspire_id": 2083042
+        },
+        {
+          "full_name": "Husain, Rabia",
+          "inspire_id": 1925286
+        },
+        {
+          "full_name": "Schwartz, Matthew D.",
+          "inspire_id": 1019662
+        },
+        {
+          "full_name": "Zhang, Xiaoyuan",
+          "inspire_id": 1806305
+        }
+      ],
+      "description": "Called $I_1(x)$ in the paper. 2-loop 3-point master integral for $q\\bar{q}\\to VV$ planar topologies from Gehrmann, Tancredi, Weihs (1306.6344). Triangle topology with doubled edge $[1,2]$ (4 propagators, one squared indicated by dot). Two on-shell legs $p_1^2=p_2^2=0$ combined into $p_{12}=p_1+p_2$, two off-shell legs $q_1^2=q_2^2=Q^2$. Single variable $x$. Prefactor $P_1(x)=x/(m^2(1-x^2))$. Fitted at $\\varepsilon^{-1}$ (weight 2, 17 functions) and $\\varepsilon^0$ (weight 3, 58 functions). AMFlow: 8.5 CPU-min/point, 58 points, 28 digits.",
+      "epsOrders": "0",
+      "familyName": "2-loop sunrise-triangle with doubled propagator",
+      "method": "DE, IBP",
+      "tools": [
+        "AMFlow",
+        "SOFIA",
+        "BLADE",
+        "GiNaC"
+      ],
+      "ancillaryFiles": false,
+      "doi": "10.1007/JHEP01(2026)014",
+      "texkey": "Barrera:2025uin",
+      "masterCount": 0,
+      "dimScheme": "d=4-2*eps",
+      "computationLevel": "full",
+      "location": "Eq. (19), Section 4.2, first diagram",
+      "recordId": "bx_c159f6fb6c0a",
+      "verified": true,
+      "verifiedAt": "auto-loopedia"
+    },
+    {
+      "epsOrders": "0,1,2,3,4",
+      "reference": "arXiv:1404.4853",
+      "authors": "Thomas Gehrmann, Andreas von Manteuffel, Lorenzo Tancredi, Erich Weihs",
+      "description": "The authors compute the full set of massless two-loop four-point functions with two off-shell legs with the same invariant mass relevant for diboson production at hadron colliders (qq̄→VV and gg→VV). The ε expansion is given in terms of multiple polylogarithms of uniform weight through to weight four. Results for physical scattering kinematics are optimized for numerical evaluations using Li2,2, Lin and log functions. In addition, expansions are provided at the production threshold and in the small mass limit.",
+      "recordId": "1503427763.rVjj",
+      "verified": false,
+      "verifiedAt": "",
+      "ancillaryFiles": false,
+      "masterCount": 2,
+      "texkey": "Gehrmann:2014bfa",
+      "doi": "10.1007/JHEP06(2014)032"
+    }
+  ],
+  "Names": [
+    "PLD: par",
+    "2-loop sunrise-triangle with doubled propagator"
+  ],
+  "Source": [
+    "arXiv",
+    "Loopedia"
+  ],
+  "Loops": 2,
+  "NumPropagators": 4,
+  "Results": [],
+  "edges": "{{{1, 2}, 0}, {{1, 2}, 0}, {{1, 3}, 0}, {{2, 3}, 0}}",
+  "nodes": "{{1, M[1]}, {2, M[1]}, {3, M[2]}}",
+  "CanonicalName": "Sunrise triangle, massless propagators, 2 equal external masses",
+  "MassConfig": {
+    "numEdges": 4,
+    "numMassiveEdges": 0,
+    "numMasslessEdges": 4,
+    "distinctInternalMasses": 0,
+    "internalMassLabels": [],
+    "edgeMassPattern": "0000",
+    "numExtLegs": 3,
+    "numOnshellMassiveExtLegs": 3,
+    "numMasslessExtLegs": 0,
+    "extLegSignature": "MMM"
+  },
+  "Subsectors": [],
+  "ParentSectors": []
+}

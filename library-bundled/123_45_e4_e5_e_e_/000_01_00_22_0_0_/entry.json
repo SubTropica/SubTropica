@@ -1,0 +1,95 @@
+{
+  "CNickelIndex": "123|45|e4|e5|e|e|:000|01|00|22|0|0|",
+  "MassScales": 4,
+  "FunctionClass": "MPL",
+  "EpsilonOrder": "4",
+  "References": [
+    "arXiv:2111.14130"
+  ],
+  "Records": [
+    {
+      "reference": "arXiv:2111.14130",
+      "authors": [
+        {
+          "full_name": "Long, Ming-Ming",
+          "inspire_id": 2646439
+        },
+        {
+          "full_name": "Zhang, Ren-You",
+          "inspire_id": 1029685
+        },
+        {
+          "full_name": "Ma, Wen-Gan",
+          "inspire_id": 1029684
+        },
+        {
+          "full_name": "Jiang, Yi",
+          "inspire_id": 1070526
+        },
+        {
+          "full_name": "Han, Liang",
+          "inspire_id": 1029683
+        },
+        {
+          "full_name": "Li, Zhe",
+          "inspire_id": 3093806
+        },
+        {
+          "full_name": "Wang, Shuai-Shuai",
+          "inspire_id": 1072115
+        }
+      ],
+      "description": "Non-factorizable mixed QCD-QED two-loop virtual box family for $q\\bar{q}' \\to \\ell\\nu$ with massive charged lepton ($p_3^2=m_\\ell^2$) and W-boson propagator. 46 master integrals via Kira IBP brought to canonical form with a 15-letter dlog alphabet; solved through weight 4 in GPLs of $x,y,z$. Boundary constants fixed via regularity and auxiliary vertex integrals. Cross-checked with FIESTA and HyperInt/PolyLogTools/GiNaC. Called `F` in the paper.",
+      "epsOrders": "4",
+      "familyName": "2-mass 2-loop 4-point non-factorizable box family for charged-current Drell-Yan (9 propagators) / 2-mass 2-loop 4-point non-factorizable box family crossed (p1<->p2, 9 propagators)",
+      "method": "IBP, DE, direct_integration",
+      "tools": [
+        "Kira",
+        "LiteRed",
+        "PolyLogTools",
+        "GiNaC",
+        "HyperInt",
+        "FIESTA"
+      ],
+      "ancillaryFiles": true,
+      "doi": "",
+      "texkey": "",
+      "masterCount": 46,
+      "dimScheme": "d=4-2*eps",
+      "computationLevel": "full",
+      "location": "Section 2, Fig. 1; MIs in Section 3 and Fig. 2; canonical basis Eq. (3.8); alphabet Eqs. (3.4)-(3.5). Called `F` in the paper.",
+      "recordId": "bx_19aace746328",
+      "verified": false,
+      "verifiedAt": ""
+    }
+  ],
+  "Names": [
+    "2-mass 2-loop 4-point non-factorizable box family for charged-current Drell-Yan (9 propagators) / 2-mass 2-loop 4-point non-factorizable box family crossed (p1<->p2, 9 propagators)"
+  ],
+  "Source": [
+    "arXiv"
+  ],
+  "Loops": 2,
+  "NumPropagators": 7,
+  "Results": [],
+  "edges": "{{{1, 2}, 0}, {{1, 3}, 0}, {{1, 4}, 0}, {{2, 5}, 0}, {{2, 6}, m[1]}, {{3, 5}, 0}, {{4, 6}, m[2]}}",
+  "nodes": "{{3, 0}, {4, m[2]}, {5, 0}, {6, 0}}",
+  "CanonicalName": "Double box, 2 massive propagators (2 distinct masses)",
+  "MassConfig": {
+    "numEdges": 7,
+    "numMassiveEdges": 2,
+    "numMasslessEdges": 5,
+    "distinctInternalMasses": 2,
+    "internalMassLabels": [
+      "m[1]",
+      "m[2]"
+    ],
+    "edgeMassPattern": "0000102",
+    "numExtLegs": 4,
+    "numOnshellMassiveExtLegs": 1,
+    "numMasslessExtLegs": 3,
+    "extLegSignature": "0M00"
+  },
+  "Subsectors": [],
+  "ParentSectors": []
+}

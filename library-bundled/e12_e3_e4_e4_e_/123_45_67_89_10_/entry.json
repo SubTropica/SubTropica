@@ -4,7 +4,9 @@
   "FunctionClass": "unknown",
   "EpsilonOrder": "",
   "References": [
-    "arXiv:2112.00055"
+    "arXiv:2112.00055",
+    "arXiv:2512.14363",
+    "arXiv:1803.05894"
   ],
   "Records": [
     {
@@ -30,10 +32,65 @@
       "tools": [],
       "description": "Generic massive one-loop pentagon integral family with 5 propagators and generic internal and external masses, used as the maximal topology for $d_{int}=4$ one-loop integrals. Serves as the framework for constructing dual forms (elements of twisted relative cohomology) and computing generalized unitarity coefficients via intersection numbers. The paper shows a complete basis of 31 master integrals for generic masses (1 pentagon, 5 boxes, 10 triangles, 10 bubbles, 5 tadpoles).",
       "epsOrders": "",
-      "method": [],
+      "method": "intersection, unitarity",
       "dimScheme": "d=4-2*eps",
       "location": "eq. (2.7), Section 2.3",
       "familyName": "one-loop massive pentagon"
+    },
+    {
+      "reference": "arXiv:2512.14363",
+      "authors": "Duhr, Claude, Mork, Paul",
+      "description": "Fully massive one-loop pentagon with 5 propagator masses and 10 external invariants (15 scales), computed to $\\mathcal{O}(\\varepsilon^1)$ in $D=6-2\\varepsilon$. Decomposed into 120 orthoschemes. Three types of square root rationalization. First explicit MPL result for the generic massive pentagon at any $\\varepsilon$ order.",
+      "epsOrders": "1",
+      "familyName": "fully massive 1-loop pentagon (15 scales, higher eps)",
+      "method": "direct_integration",
+      "tools": [],
+      "ancillaryFiles": true,
+      "doi": "",
+      "texkey": "Duhr:2025azh",
+      "masterCount": 1,
+      "dimScheme": "d=D",
+      "computationLevel": "full",
+      "location": "Section 4.3, Eq. (4.29)-(4.36)",
+      "recordId": "bx_5e1f9968ec4e",
+      "verified": false,
+      "verifiedAt": ""
+    },
+    {
+      "reference": "arXiv:1803.05894",
+      "authors": [
+        {
+          "full_name": "Abreu, Samuel",
+          "inspire_id": 1287226
+        },
+        {
+          "full_name": "Britto, Ruth",
+          "inspire_id": 1015279
+        },
+        {
+          "full_name": "Duhr, Claude",
+          "inspire_id": 1040449
+        },
+        {
+          "full_name": "Gardi, Einan",
+          "inspire_id": 1019159
+        }
+      ],
+      "description": "Generic one-loop pentagon normalised to unit leading singularity in $D = 6 - 2\\varepsilon$ dimensions with arbitrary internal and external mass configuration. The paper uses the diagrammatic coaction to derive the total differential of the pentagon entirely from its cuts: contributions come from triple cuts (labelled by triples $(ijk)$) weighted by triangle-like coefficients, quadruple cuts (labelled by $(ijkl)$) weighted by box-like coefficients, and the maximal five-fold cut at order $\\varepsilon^1$ multiplied by the pentagon itself. The result bypasses IBP reduction and yields the canonical-form differential equation for any one-loop integral.",
+      "epsOrders": "",
+      "familyName": "generic_massive_pentagon_in_d6_minus_2eps",
+      "method": "DE, unitarity",
+      "tools": [],
+      "ancillaryFiles": true,
+      "doi": "",
+      "texkey": "",
+      "masterCount": 0,
+      "dimScheme": "d=2m-2*eps",
+      "computationLevel": "DE_only",
+      "location": "Sec. 4.1.2, eq. (pent)",
+      "recordId": "bx_bd25fd5cc0f3",
+      "verified": false,
+      "verifiedAt": ""
     }
   ],
   "Names": [

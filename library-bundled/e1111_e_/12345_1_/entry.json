@@ -36,7 +36,7 @@
       "doi": "10.1007/978-3-030-04480-0_17",
       "tools": [],
       "description": "Three-loop massive sunset in $D=2$ with four distinct masses. Picard-Fuchs operator of order 6 computed. Geometry is a K3 surface in equal-mass case.",
-      "method": [],
+      "method": "direct_integration",
       "dimScheme": "d=2",
       "familyName": "3L-sunset-4m"
     },
@@ -51,10 +51,13 @@
       "masterCount": 15,
       "computationLevel": "partial_cut",
       "doi": "10.1007/JHEP03(2023)155",
-      "tools": [],
+      "tools": [
+        "Maple",
+        "Macaulay2"
+      ],
       "description": "Three-loop four-mass banana. Maximal cut yields elliptically fibered K3 surface ($h^{1,1}=19$, $h^{2,0}=1$). 15 master integrals. Full DE left to future work.",
       "epsOrders": "",
-      "method": [],
+      "method": "DE, intersection",
       "dimScheme": "d=4-2*eps",
       "location": "Section 7",
       "familyName": "four-mass banana (3-loop)"
@@ -291,7 +294,7 @@
       ],
       "description": "Unequal-mass three-loop banana graph family with 4 massive propagators carrying distinct masses $m_1$-$m_4$ in $d=2-2\\varepsilon$. 15 master integrals with 11 coupled in the top sector. Associated with a Calabi-Yau 2-fold. Cross-checked against pySecDec.",
       "epsOrders": "-3,-2,-1,0,1,2,3,4",
-      "method": [],
+      "method": "DE, series_expansion, IBP",
       "dimScheme": "d=2-2*eps",
       "location": "Section 6.2, Eqs. (6.11)-(6.13)",
       "familyName": "Unequal-mass three-loop banana"

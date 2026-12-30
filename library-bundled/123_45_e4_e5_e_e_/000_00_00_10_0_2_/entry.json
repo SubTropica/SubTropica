@@ -10,54 +10,93 @@
         "arXiv:hep-ph/9907385",
         "arXiv:2008.04823",
         "arXiv:1612.02249",
-        "arXiv:1408.6409"
+        "arXiv:1408.6409",
+        "arXiv:1802.02419",
+        "arXiv:hep-ph/0305234 (Nucl.Phys.B 680 (375), 2004)",
+        "arXiv:1402.7078"
     ],
     "Records": [
         {
+            "reference": "arXiv:1802.02419",
             "authors": [
                 {
-                    "full_name": "Caola, Fabrizio",
-                    "inspire_id": 1053709
-                },
-                {
-                    "full_name": "Henn, Johannes M.",
-                    "inspire_id": 1040053
-                },
-                {
-                    "full_name": "Melnikov, Kirill",
-                    "inspire_id": 997847
-                },
-                {
-                    "full_name": "Smirnov, Alexander V.",
-                    "inspire_id": 1024152
-                },
-                {
-                    "full_name": "Smirnov, Vladimir A.",
-                    "inspire_id": 988366
+                    "full_name": "Meyer, Christoph",
+                    "inspire_id": 1591111
                 }
             ],
-            "ancillaryFiles": [],
-            "recordId": "bf_6f9e5c5eda08",
-            "transcendentalWeight": 4,
-            "epsOrders": "-4,-3,-2,-1,0,1,2",
-            "location": "Section 2 of arXiv:1404.5590, Eq.(2.5)-(2.6); used in Section 3 of arXiv:1408.6409",
-            "texkey": "",
-            "verified": true,
-            "verifiedAt": "auto-loopedia",
-            "reference": "arXiv:1408.6409",
-            "masterCount": 0,
-            "computationLevel": "analytic",
+            "description": "Two-loop planar 4-point topology with massless internal lines and two on-shell massive external legs $p_3^2=m_3^2$, $p_4^2=m_4^2$ ($V V'$); called VV1 in the paper. 31 master integrals; canonical basis with a 12-letter alphabet in variables $(x,y,z)$ built from $(1+x)(1+xy)=s/m_3^2$, $-xz=t/m_3^2$, $x^2 y=m_4^2/m_3^2$. Contributes to NNLO QCD corrections to massive vector-boson pair production. Canonical basis computed with CANONICA in about 8 minutes.",
+            "epsOrders": "",
+            "familyName": "2-loop 4-point planar double box with two massive external legs (VV topology 1)",
+            "method": "IBP, DE",
+            "tools": [
+                "Reduze",
+                "Canonica"
+            ],
+            "ancillaryFiles": false,
             "doi": "",
+            "texkey": "Meyer:2018feh",
+            "masterCount": 31,
+            "dimScheme": "d=4-2*eps",
+            "computationLevel": "basis",
+            "location": "Section 5.6, Topology 1, Eq. (5.66)",
+            "recordId": "bx_267c0f9eceaa",
+            "verified": true,
+            "verifiedAt": "auto-loopedia"
+        },
+        {
+            "reference": "arXiv:1408.6409",
+            "authors": "",
+            "description": "Planar double-box integral family (P12) for two-loop qq' -> V1* V2* with massless internal lines and two off-shell external legs. Momentum mapping p1_fam=-q3, p2_fam=-q4, p3_fam=q1, p4_fam=q2; Mandelstam: s_fam=S, t_fam=T, u_fam=U. Master integrals computed via canonical differential equations in arXiv:1402.7078.",
+            "epsOrders": "2",
+            "familyName": "planar double-box s-channel",
+            "method": "IBP, DE",
             "tools": [
                 "QGRAF",
                 "FORM",
                 "FIRE",
                 "GiNaC"
             ],
-            "description": "Non-planar (crossed) double-box integral family for two-loop $qq'\\to V_1^* V_2^*$ with massless internal lines. Family N12: momentum mapping $p_{1,\\mathrm{fam}}=-q_4$, $p_{2,\\mathrm{fam}}=-q_3$, $p_{3,\\mathrm{fam}}=q_2$, $p_{4,\\mathrm{fam}}=q_1$. Mandelstam: $s_\\mathrm{fam}=S$, $t_\\mathrm{fam}=T$, $u_\\mathrm{fam}=U$.",
-            "method": [],
-            "dimScheme": "CDR",
-            "familyName": "N12 / P12 / P13 / P23 / N13 / N34"
+            "ancillaryFiles": false,
+            "doi": "",
+            "texkey": "",
+            "masterCount": 0,
+            "dimScheme": "d=4-2*eps",
+            "computationLevel": "full",
+            "location": "Section 2 of arXiv:1402.7078, Eq.(2.8)-(2.9); used in Section 3 of arXiv:1408.6409",
+            "recordId": "bx_b5cb482e176b",
+            "verified": false,
+            "verifiedAt": ""
+        },
+        {
+            "reference": "arXiv:hep-ph/0305234 (Nucl.Phys.B 680 (375), 2004)",
+            "authors": "Binoth, T., Heinrich, G.",
+            "description": "Massless planar double box (7 propagators, 2 loops, 4 external legs) with two off-shell external legs and two on-shell external legs. Three master integrals corresponding to the topologically distinct positions of the two off-shell legs. Numerical results given in Table 1 at two Euclidean kinematic points {(-s,-t,-u) = (2/3, 2/3, 2/3) with three (-s_i)-assignments (1,0,0,1), (0,1,0,1), (0,0,1,1)} and {(-s,-t,-u) = (1/2, 1/3, 5/6) with (2/3,0,0,1), (0,2/3,0,1), (0,0,2/3,1)}; expansion as G = Gamma(1+eps)^2 sum_{i=0}^{4} P_i/eps^i, all coefficients P_4..P_0 reported. Symanzik U,F polynomials given explicitly in Eq. (eqplanar). Computed via the iterated sector-decomposition algorithm of Binoth-Heinrich, integrated with BASES Monte Carlo to ~1% precision.",
+            "epsOrders": "0",
+            "familyName": "Massless planar double box, two off-shell legs (7 propagators)",
+            "method": "direct_integration, sector_decomposition",
+            "tools": [
+                "BASES"
+            ],
+            "ancillaryFiles": false,
+            "doi": "10.1016/j.nuclphysb.2003.12.023",
+            "texkey": "Binoth:2003ak",
+            "masterCount": 3,
+            "dimScheme": "d=4-2*eps",
+            "computationLevel": "numerical",
+            "location": "Section 3.1, Eq. (eqplanar); Table 1",
+            "recordId": "bx_d99c473bb9da",
+            "verified": false,
+            "verifiedAt": ""
+        },
+        {
+            "epsOrders": "0,1,2,3,4",
+            "reference": "arXiv:1402.7078",
+            "authors": "Johannes M. Henn, Kirill Melnikov and Vladimir A. Smirnov",
+            "description": "The authors compute all two-loop planar master integrals needed for the computation of the production of off-shell vector bosons in hadron collisions. The arXiv contains files with all these integrals, while the definitions and prefactors are given in the paper in section 7. The $\\varepsilon$ expansion is given in terms of multiple polylogarithms of uniform weight through to weight four.",
+            "masterCount": 3,
+            "recordId": "1499255369.pRFw",
+            "verified": true,
+            "verifiedAt": "auto-loopedia"
         }
     ],
     "Names": [
@@ -65,11 +104,8 @@
         "Planar double box",
         "PDB",
         "2-loop ladder",
-        "P13",
-        "P23",
-        "N12",
-        "N13",
-        "N34"
+        "2-mass planar double box",
+        "two-mass planar double box"
     ],
     "Source": [
         "arXiv",

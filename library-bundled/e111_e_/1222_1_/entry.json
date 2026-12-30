@@ -41,8 +41,7 @@
     "arXiv:2512.07727",
     "arXiv:2405.18178 (JHEP 09 (018), 2024)",
     "arXiv:1912.06201",
-    "arXiv:2008.10574",
-    "arXiv:2512.13794"
+    "arXiv:2008.10574"
   ],
   "Records": [
     {
@@ -61,72 +60,6 @@
       "computationLevel": "full",
       "location": "Section 9",
       "recordId": "bx_010cefb2dc36",
-      "verified": false,
-      "verifiedAt": ""
-    },
-    {
-      "reference": "arXiv:2305.14090 (JHEP 07 (206), 2023)",
-      "authors": [
-        {
-          "full_name": "Görges, Lennard",
-          "inspire_id": 2661968
-        },
-        {
-          "full_name": "Nega, Christoph",
-          "inspire_id": 1969299
-        },
-        {
-          "full_name": "Tancredi, Lorenzo",
-          "inspire_id": 1284289
-        },
-        {
-          "full_name": "Wagner, Fabian J.",
-          "inspire_id": 2606401
-        }
-      ],
-      "description": "Two-loop sunrise graph with three equal internal masses in $d=2-2\\varepsilon$. The geometry is a single elliptic curve. Epsilon-factorised DE obtained via semi-simple part of period matrix; no extra functions $G_i$ needed. The GM connection involves the holomorphic period $\\varpi_0$ but not its derivative.",
-      "epsOrders": "",
-      "familyName": "two-loop sunrise (equal mass)",
-      "method": "",
-      "tools": [],
-      "ancillaryFiles": true,
-      "doi": "10.1007/JHEP07(2023)206",
-      "texkey": "Gorges:2023zgv",
-      "masterCount": 3,
-      "dimScheme": "d=2-2*eps",
-      "computationLevel": "DE_only",
-      "location": "Section 2.2 (Sec2.2_Sunrise.tex), eq. (2.34)-(2.52)",
-      "recordId": "bx_5c5c7a344715",
-      "verified": false,
-      "verifiedAt": ""
-    },
-    {
-      "reference": "arXiv:2010.05271 (Comput.Phys.Commun. 265 (108020), 2021)",
-      "authors": [
-        {
-          "full_name": "Walden, Moritz",
-          "inspire_id": 1922937
-        },
-        {
-          "full_name": "Weinzierl, Stefan",
-          "inspire_id": 983857
-        }
-      ],
-      "description": "Equal-mass sunrise (banana) integral $S_{111}(x)$ in two space-time dimensions with three equal-mass propagators and one external momentum $p$, where $x=p^2/m^2$. The result is expressed as iterated integrals of modular forms for $\\Gamma_1(6)$, evaluated numerically to arbitrary precision via $\\bar{q}$-expansion in GiNaC. The analytical formula involves the Clausen function $\\operatorname{Cl}_2(\\pi/3)$ and a depth-2 iterated integral of an Eisenstein series of weight 3. Numerical values are given for $x=9.01$ (slow convergence near threshold $p^2=9m^2$) and $x=0.01$ (fast convergence). The underlying analytical result in terms of modular forms is from Adams-Weinzierl (arXiv:1704.08895).",
-      "epsOrders": "0",
-      "familyName": "equal-mass sunrise S_111",
-      "method": "series_expansion",
-      "tools": [
-        "GiNaC"
-      ],
-      "ancillaryFiles": false,
-      "doi": "10.1016/j.cpc.2021.108020",
-      "texkey": "Walden:2020odh",
-      "masterCount": 0,
-      "dimScheme": "d=2",
-      "computationLevel": "numerical",
-      "location": "Eq. in Section 5.3 (line after 'Let us consider the equal-mass sunrise integral'), Section 5.3",
-      "recordId": "bx_e0ec95635a7b",
       "verified": false,
       "verifiedAt": ""
     },
@@ -186,8 +119,8 @@
     {
       "reference": "arXiv:1309.5865 (J.Number Theor. 148 (328), 2015)",
       "authors": "Bloch, Spencer, Vanhove, Pierre",
-      "description": "Two-loop sunset (sunrise) self-energy with three equal masses in $D=2$. Result is the elliptic dilogarithm $E_{\\text{sunset}}(q)$ plus periods of the elliptic curve. Satisfies Picard-Fuchs ODE in $t=K^2/m^2$.",
-      "epsOrders": "",
+      "description": "The 2-loop sunset graph is computed in D = 2 dimensions for the all-equal-mass case in term of elliptic dilogarithm. The variation of the Hodge structure for the family of elliptic curve given by the graph polynomial is discussed. Two-loop sunset (sunrise) self-energy with three equal masses in $D=2$. Result is the elliptic dilogarithm $E_{\\text{sunset}}(q)$ plus periods of the elliptic curve. Satisfies Picard-Fuchs ODE in $t=K^2/m^2$.",
+      "epsOrders": "0",
       "familyName": "sunrise-equal-mass",
       "method": "DE, direct_integration",
       "tools": [],
@@ -198,7 +131,7 @@
       "dimScheme": "d=2",
       "computationLevel": "full",
       "location": "Eq. (2.1), Section 2; main result Eq. (6.15)",
-      "recordId": "bx_e0ac9f5ca349",
+      "recordId": "1504678827.9FTi",
       "verified": false,
       "verifiedAt": ""
     },
@@ -222,44 +155,6 @@
       "computationLevel": "full",
       "location": "Eq. (2.1), Section 2.1",
       "recordId": "bx_7301d4e83bdf",
-      "verified": false,
-      "verifiedAt": ""
-    },
-    {
-      "reference": "arXiv:2201.03593 (doi: 10.1007/978-3-030-99558-4)",
-      "authors": "Weinzierl, Stefan",
-      "description": "Equal-mass two-loop sunrise (sunset/London-transport) integral with $q_1=k_1$, $q_2=k_2-k_1$, $q_3=-k_2-p$; three master integrals $\\{I_{110}, I_{111}, I_{211}\\}$. Pre-canonical DE has singular points at $x \\in \\{0,-1,-9\\}$; in $D=2-2\\varepsilon$ the family is solved in $\\varepsilon$-form via the elliptic curve $E^{\\text{cut}}$, modular parameter $\\tau$, and iterated integrals of Eisenstein-type modular forms for $\\Gamma_1(6)$. Closed-form $\\bar{q}$-expansion in eq. sunrise_final_qbar_expansion. Canonical example of an elliptic Feynman integral.",
-      "epsOrders": "0",
-      "familyName": "equal-mass two-loop sunrise I_{nu1 nu2 nu3}",
-      "method": "IBP, DE",
-      "tools": [],
-      "ancillaryFiles": false,
-      "doi": "10.1007/978-3-030-99558-4",
-      "texkey": "Weinzierl:2022eaz",
-      "masterCount": 3,
-      "dimScheme": "d=2-2*eps",
-      "computationLevel": "full",
-      "location": "Chapter 'Iterated integrals', Sec. 'Differential equations', Example 4 (line ~1386, eq. dgl_equal_mass_sunrise); Chapter 'Elliptics', Sec. 'Feynman integrals depending on one kinematic variable', eq. def_equal_mass_sunrise (line ~2891) and full solution lines ~2880-3700",
-      "recordId": "bx_8a410e4f7a2b",
-      "verified": false,
-      "verifiedAt": ""
-    },
-    {
-      "reference": "arXiv:1901.11510 (JHEP 05 (153), 2019)",
-      "authors": "Frellesvig, Hjalte, Gasparotto, Federico, Laporta, Stefano, Mandal, Manoj K., Mastrolia, Pierpaolo, Mattiazzi, Luca, Mizera, Sebastian",
-      "description": "Equal-mass massive two-loop sunrise (Broadhurst hep-ph/9304249, Laporta hep-ph/0410259) with three propagators of mass $m=1$ and one ISP $z=k_2^2$ in the variable $x=\\sqrt{s}$. Intersection-number reduction in the dlog basis yields 3 masters, reduced to 2 independent ones via a sunrise symmetry relation between dotted integrals. A second-order ODE is derived for the canonical-like form, and at $d=2$ the homogeneous solutions are explicit complete elliptic integrals $K$ and $E$ with modulus $\\chi(x)=16 x/((x-1)^3(x+3))$, exhibiting the elliptic structure of this graph.",
-      "epsOrders": "",
-      "familyName": "Two-Loop Equal-Mass Massive Sunrise",
-      "method": "intersection, DE",
-      "tools": [],
-      "ancillaryFiles": false,
-      "doi": "10.1007/JHEP05(2019)153",
-      "texkey": "Frellesvig:2019kgj",
-      "masterCount": 3,
-      "dimScheme": "d=D",
-      "computationLevel": "maximal_cut",
-      "location": "Section 8.2, Eqs. (8.6)-(8.27), Fig. 7",
-      "recordId": "bx_f0ec92f124d5",
       "verified": false,
       "verifiedAt": ""
     },
@@ -493,126 +388,10 @@
       ],
       "description": "Two-loop sunrise integral with three equal massive propagators in $d=2-2\\varepsilon$ dimensions. Master integrals $S_{111}$ and $S_{211}$ computed analytically in terms of elliptic multiple polylogarithms (eMPLs) by direct Feynman parameter integration. $S_{110}$ is a product of one-loop integrals. Results given at $\\mathcal{O}(\\varepsilon^0)$ and $\\mathcal{O}(\\varepsilon^1)$ for $S_{111}$, $\\mathcal{O}(\\varepsilon^0)$ for $S_{211}$; algorithm extends to all orders in $\\varepsilon$.",
       "epsOrders": "-2,-1,0,1",
-      "method": [],
+      "method": "direct_integration, IBP",
       "dimScheme": "d=2-2*eps",
       "location": "eq. (3.1), sections 4-6",
       "familyName": "sunrise_equal_mass"
-    },
-    {
-      "reference": "arXiv:1512.05630 (J.Math.Phys. 57 (), 2016)",
-      "authors": "Adams, Luise, Bogner, Christian, Weinzierl, Stefan",
-      "description": "Two-loop sunrise with equal masses in $d=2-2\\varepsilon$. All-order algorithm for $\\varepsilon$ expansion using elliptic ELi functions parametrized by the nome $q$.",
-      "epsOrders": "all_orders",
-      "familyName": "sunrise_equal_mass",
-      "method": "DE",
-      "tools": [],
-      "ancillaryFiles": false,
-      "doi": "10.1063/1.4944722",
-      "texkey": "Adams:2015ydq",
-      "masterCount": 1,
-      "dimScheme": "d=2-2*eps",
-      "computationLevel": "full",
-      "location": "Eq.(1), Section 2",
-      "recordId": "bx_5b968ee781a8",
-      "verified": false,
-      "verifiedAt": ""
-    },
-    {
-      "reference": "arXiv:1704.08895 (Commun.Num.Theor.Phys. 12 (193), 2018)",
-      "authors": "Adams, Luise, Weinzierl, Stefan",
-      "description": "Two-loop equal-mass sunrise self-energy integral with three massive propagators in $d=2-2\\varepsilon$. Expressed to all orders in $\\varepsilon$ as iterated integrals of modular forms of $\\Gamma_1(6)$. Alphabet: $\\{1, f_2, f_3, f_4\\}$. Three master integrals: $S_{110}, S_{111}, S_{211}$.",
-      "epsOrders": "all_orders",
-      "familyName": "equal mass sunrise",
-      "method": "DE",
-      "tools": [],
-      "ancillaryFiles": false,
-      "doi": "10.4310/CNTP.2018.v12.n2.a1",
-      "texkey": "Adams:2017ejb",
-      "masterCount": 3,
-      "dimScheme": "d=2-2*eps",
-      "computationLevel": "full",
-      "location": "eq.(3)-(5), Section 3, eq.(72)",
-      "recordId": "bx_966ad0880a69",
-      "verified": false,
-      "verifiedAt": ""
-    },
-    {
-      "reference": "arXiv:1809.10698 (JHEP 01 (023), 2019)",
-      "authors": "Broedel, Johannes, Duhr, Claude, Dulat, Falko, Penante, Brenda, Tancredi, Lorenzo",
-      "description": "Two-loop equal-mass sunrise integral family in $D=2-2\\varepsilon$ with three master integrals computed in terms of elliptic multiple polylogarithms (pure eMPLs) of uniform transcendental weight two.",
-      "epsOrders": "1",
-      "familyName": "sunrise_equal_mass",
-      "method": "DE, IBP, direct_integration",
-      "tools": [],
-      "ancillaryFiles": false,
-      "doi": "10.1007/JHEP01(2019)023",
-      "texkey": "Broedel:2018qkq",
-      "masterCount": 3,
-      "dimScheme": "d=2-2*eps",
-      "computationLevel": "full",
-      "location": "Section 3.1, eq. (3.1)",
-      "recordId": "bx_f2121beb1e91",
-      "verified": false,
-      "verifiedAt": ""
-    },
-    {
-      "reference": "arXiv:2108.05310 (JHEP 09 (156), 2022)",
-      "authors": [
-        {
-          "full_name": "Bönisch, Kilian",
-          "inspire_id": 1903621
-        },
-        {
-          "full_name": "Duhr, Claude",
-          "inspire_id": 1040449
-        },
-        {
-          "full_name": "Fischbach, Fabian",
-          "inspire_id": 1847737
-        },
-        {
-          "full_name": "Klemm, Albrecht",
-          "inspire_id": 1002654
-        },
-        {
-          "full_name": "Nega, Christoph",
-          "inspire_id": 1969299
-        }
-      ],
-      "description": "Two-loop equal-mass sunrise in $d=2-2\\varepsilon$. Picard-Fuchs operator is 2nd order, singular at $z=0,1/9,1,\\infty$. $D=2$ result as iterated Eisenstein series for $\\Gamma_1(6)$. Numerical to $\\mathcal{O}(\\varepsilon^2)$.",
-      "epsOrders": "2",
-      "familyName": "2-loop equal-mass banana (sunrise)",
-      "method": "DE, Mellin-Barnes, series_expansion",
-      "tools": [],
-      "ancillaryFiles": false,
-      "doi": "10.1007/JHEP09(2022)156",
-      "texkey": "Bonisch:2021yfw",
-      "masterCount": 3,
-      "dimScheme": "d=2-2*eps",
-      "computationLevel": "full",
-      "location": "Sections 2-6, Eq. (2.3)-(2.10)",
-      "recordId": "bx_e5a0b241c117",
-      "verified": false,
-      "verifiedAt": ""
-    },
-    {
-      "reference": "arXiv:1907.03787 (JHEP 09 (112), 2019)",
-      "authors": "Broedel, Johannes, Duhr, Claude, Dulat, Falko, Marzucca, Robin, Penante, Brenda, Tancredi, Lorenzo",
-      "description": "Two-loop sunrise graph with three equal non-zero internal masses, reviewed to establish connection with the banana family. 3 master integrals (2 non-trivial + 1 tadpole). Results in $d=2$ as iterated integrals of modular forms for $\\Gamma_1(6)$.",
-      "epsOrders": "0",
-      "familyName": "equal-mass sunrise graph",
-      "method": "DE, IBP",
-      "tools": [],
-      "ancillaryFiles": false,
-      "doi": "10.1007/JHEP09(2019)112",
-      "texkey": "Broedel:2019kmn",
-      "masterCount": 3,
-      "dimScheme": "d=2-2*eps",
-      "computationLevel": "full",
-      "location": "eq.(3.1), Section 3; results eq.(3.22)",
-      "recordId": "bx_e1f577d9f0ec",
-      "verified": false,
-      "verifiedAt": ""
     },
     {
       "reference": "arXiv:2310.03939 (JHEP 03 (096), 2024)",
@@ -937,21 +716,224 @@
       "verifiedAt": ""
     },
     {
-      "reference": "arXiv:2512.13794",
-      "authors": "Bargiela, Piotr, Frellesvig, Hjalte, Marzucca, Robin, Morales, Roger, Seefeld, Florian, Wilhelm, Matthias, Yang, Tong-Zhi",
-      "description": "$I_{1,1,1}$ two-loop topology with three internal paths of lengths a=1, b=1, c=1 (both v_L and v_R carry external legs); 2-point integral, planar (b=1). Geometry: 1 ISP; max cut ∫dz/(√Q_2(z)·√P_2(z)); elliptic curve (§3.4 Type 1.3)",
-      "epsOrders": "",
-      "familyName": "I_{1,1,1}",
-      "method": "maximal_cut, Baikov",
+      "reference": "arXiv:2201.03593 (doi: 10.1007/978-3-030-99558-4)",
+      "authors": "Weinzierl, Stefan",
+      "description": "Equal-mass two-loop sunrise (sunset/London-transport) integral with $q_1=k_1$, $q_2=k_2-k_1$, $q_3=-k_2-p$; three master integrals $\\{I_{110}, I_{111}, I_{211}\\}$. Pre-canonical DE has singular points at $x \\in \\{0,-1,-9\\}$; in $D=2-2\\varepsilon$ the family is solved in $\\varepsilon$-form via the elliptic curve $E^{\\text{cut}}$, modular parameter $\\tau$, and iterated integrals of Eisenstein-type modular forms for $\\Gamma_1(6)$. Closed-form $\\bar{q}$-expansion in eq. sunrise_final_qbar_expansion. Canonical example of an elliptic Feynman integral.",
+      "epsOrders": "0",
+      "familyName": "equal-mass two-loop sunrise I_{nu1 nu2 nu3}",
+      "method": "IBP, DE",
       "tools": [],
       "ancillaryFiles": false,
-      "doi": "",
-      "texkey": "Bargiela:2025vwl",
+      "doi": "10.1007/978-3-030-99558-4",
+      "texkey": "Weinzierl:2022eaz",
+      "masterCount": 3,
+      "dimScheme": "d=2-2*eps",
+      "computationLevel": "full",
+      "location": "Chapter 'Iterated integrals', Sec. 'Differential equations', Example 4 (line ~1386, eq. dgl_equal_mass_sunrise); Chapter 'Elliptics', Sec. 'Feynman integrals depending on one kinematic variable', eq. def_equal_mass_sunrise (line ~2891) and full solution lines ~2880-3700",
+      "recordId": "bx_8a410e4f7a2b",
+      "verified": false,
+      "verifiedAt": ""
+    },
+    {
+      "reference": "arXiv:1512.05630 (J.Math.Phys. 57 (), 2016)",
+      "authors": "Adams, Luise, Bogner, Christian, Weinzierl, Stefan",
+      "description": "The two-loop sunrise integral with three equal masses is computed in D = 2 dimensions in the Euclidean region to arbitrary order. The results are obtained in terms of elliptic generalizations of polylogarithms. Two-loop sunrise with equal masses in $d=2-2\\varepsilon$. All-order algorithm for $\\varepsilon$ expansion using elliptic ELi functions parametrized by the nome $q$.",
+      "epsOrders": "all",
+      "familyName": "sunrise_equal_mass",
+      "method": "DE",
+      "tools": [
+        "sector_decomposition"
+      ],
+      "ancillaryFiles": false,
+      "doi": "10.1063/1.4944722",
+      "texkey": "Adams:2015ydq",
+      "masterCount": 1,
+      "dimScheme": "d=2-2*eps",
+      "computationLevel": "full",
+      "location": "Eq.(1), Section 2",
+      "recordId": "1501610510.crDo",
+      "verified": false,
+      "verifiedAt": ""
+    },
+    {
+      "reference": "arXiv:1901.11510 (JHEP 05 (153), 2019)",
+      "authors": "Frellesvig, Hjalte, Gasparotto, Federico, Laporta, Stefano, Mandal, Manoj K., Mastrolia, Pierpaolo, Mattiazzi, Luca, Mizera, Sebastian",
+      "description": "Equal-mass massive two-loop sunrise (Broadhurst hep-ph/9304249, Laporta hep-ph/0410259) with three propagators of mass $m=1$ and one ISP $z=k_2^2$ in the variable $x=\\sqrt{s}$. Intersection-number reduction in the dlog basis yields 3 masters, reduced to 2 independent ones via a sunrise symmetry relation between dotted integrals. A second-order ODE is derived for the canonical-like form, and at $d=2$ the homogeneous solutions are explicit complete elliptic integrals $K$ and $E$ with modulus $\\chi(x)=16 x/((x-1)^3(x+3))$, exhibiting the elliptic structure of this graph.",
+      "epsOrders": "",
+      "familyName": "Two-Loop Equal-Mass Massive Sunrise",
+      "method": "intersection, DE",
+      "tools": [],
+      "ancillaryFiles": false,
+      "doi": "10.1007/JHEP05(2019)153",
+      "texkey": "Frellesvig:2019kgj",
+      "masterCount": 3,
+      "dimScheme": "d=D",
+      "computationLevel": "maximal_cut",
+      "location": "Section 8.2, Eqs. (8.6)-(8.27), Fig. 7",
+      "recordId": "bx_f0ec92f124d5",
+      "verified": false,
+      "verifiedAt": ""
+    },
+    {
+      "reference": "arXiv:1704.08895 (Commun.Num.Theor.Phys. 12 (193), 2018)",
+      "authors": "Adams, Luise, Weinzierl, Stefan",
+      "description": "Two-loop equal-mass sunrise self-energy integral with three massive propagators in $d=2-2\\varepsilon$. Expressed to all orders in $\\varepsilon$ as iterated integrals of modular forms of $\\Gamma_1(6)$. Alphabet: $\\{1, f_2, f_3, f_4\\}$. Three master integrals: $S_{110}, S_{111}, S_{211}$.",
+      "epsOrders": "all_orders",
+      "familyName": "equal mass sunrise",
+      "method": "DE",
+      "tools": [],
+      "ancillaryFiles": false,
+      "doi": "10.4310/CNTP.2018.v12.n2.a1",
+      "texkey": "Adams:2017ejb",
+      "masterCount": 3,
+      "dimScheme": "d=2-2*eps",
+      "computationLevel": "full",
+      "location": "eq.(3)-(5), Section 3, eq.(72)",
+      "recordId": "bx_966ad0880a69",
+      "verified": false,
+      "verifiedAt": ""
+    },
+    {
+      "reference": "arXiv:1809.10698 (JHEP 01 (023), 2019)",
+      "authors": "Broedel, Johannes, Duhr, Claude, Dulat, Falko, Penante, Brenda, Tancredi, Lorenzo",
+      "description": "Two-loop equal-mass sunrise integral family in $D=2-2\\varepsilon$ with three master integrals computed in terms of elliptic multiple polylogarithms (pure eMPLs) of uniform transcendental weight two.",
+      "epsOrders": "1",
+      "familyName": "sunrise_equal_mass",
+      "method": "DE, IBP, direct_integration",
+      "tools": [],
+      "ancillaryFiles": false,
+      "doi": "10.1007/JHEP01(2019)023",
+      "texkey": "Broedel:2018qkq",
+      "masterCount": 3,
+      "dimScheme": "d=2-2*eps",
+      "computationLevel": "full",
+      "location": "Section 3.1, eq. (3.1)",
+      "recordId": "bx_f2121beb1e91",
+      "verified": false,
+      "verifiedAt": ""
+    },
+    {
+      "reference": "arXiv:2108.05310 (JHEP 09 (156), 2022)",
+      "authors": [
+        {
+          "full_name": "Bönisch, Kilian",
+          "inspire_id": 1903621
+        },
+        {
+          "full_name": "Duhr, Claude",
+          "inspire_id": 1040449
+        },
+        {
+          "full_name": "Fischbach, Fabian",
+          "inspire_id": 1847737
+        },
+        {
+          "full_name": "Klemm, Albrecht",
+          "inspire_id": 1002654
+        },
+        {
+          "full_name": "Nega, Christoph",
+          "inspire_id": 1969299
+        }
+      ],
+      "description": "Two-loop equal-mass sunrise in $d=2-2\\varepsilon$. Picard-Fuchs operator is 2nd order, singular at $z=0,1/9,1,\\infty$. $D=2$ result as iterated Eisenstein series for $\\Gamma_1(6)$. Numerical to $\\mathcal{O}(\\varepsilon^2)$.",
+      "epsOrders": "2",
+      "familyName": "2-loop equal-mass banana (sunrise)",
+      "method": "DE, Mellin-Barnes, series_expansion",
+      "tools": [],
+      "ancillaryFiles": false,
+      "doi": "10.1007/JHEP09(2022)156",
+      "texkey": "Bonisch:2021yfw",
+      "masterCount": 3,
+      "dimScheme": "d=2-2*eps",
+      "computationLevel": "full",
+      "location": "Sections 2-6, Eq. (2.3)-(2.10)",
+      "recordId": "bx_e5a0b241c117",
+      "verified": false,
+      "verifiedAt": ""
+    },
+    {
+      "reference": "arXiv:1907.03787 (JHEP 09 (112), 2019)",
+      "authors": "Broedel, Johannes, Duhr, Claude, Dulat, Falko, Marzucca, Robin, Penante, Brenda, Tancredi, Lorenzo",
+      "description": "Two-loop sunrise graph with three equal non-zero internal masses, reviewed to establish connection with the banana family. 3 master integrals (2 non-trivial + 1 tadpole). Results in $d=2$ as iterated integrals of modular forms for $\\Gamma_1(6)$.",
+      "epsOrders": "0",
+      "familyName": "equal-mass sunrise graph",
+      "method": "DE, IBP",
+      "tools": [],
+      "ancillaryFiles": false,
+      "doi": "10.1007/JHEP09(2019)112",
+      "texkey": "Broedel:2019kmn",
+      "masterCount": 3,
+      "dimScheme": "d=2-2*eps",
+      "computationLevel": "full",
+      "location": "eq.(3.1), Section 3; results eq.(3.22)",
+      "recordId": "bx_e1f577d9f0ec",
+      "verified": false,
+      "verifiedAt": ""
+    },
+    {
+      "reference": "arXiv:2305.14090 (JHEP 07 (206), 2023)",
+      "authors": [
+        {
+          "full_name": "Görges, Lennard",
+          "inspire_id": 2661968
+        },
+        {
+          "full_name": "Nega, Christoph",
+          "inspire_id": 1969299
+        },
+        {
+          "full_name": "Tancredi, Lorenzo",
+          "inspire_id": 1284289
+        },
+        {
+          "full_name": "Wagner, Fabian J.",
+          "inspire_id": 2606401
+        }
+      ],
+      "description": "Two-loop sunrise graph with three equal internal masses in $d=2-2\\varepsilon$. The geometry is a single elliptic curve. Epsilon-factorised DE obtained via semi-simple part of period matrix; no extra functions $G_i$ needed. The GM connection involves the holomorphic period $\\varpi_0$ but not its derivative.",
+      "epsOrders": "",
+      "familyName": "two-loop sunrise (equal mass)",
+      "method": "DE",
+      "tools": [],
+      "ancillaryFiles": true,
+      "doi": "10.1007/JHEP07(2023)206",
+      "texkey": "Gorges:2023zgv",
+      "masterCount": 3,
+      "dimScheme": "d=2-2*eps",
+      "computationLevel": "DE_only",
+      "location": "Section 2.2 (Sec2.2_Sunrise.tex), eq. (2.34)-(2.52)",
+      "recordId": "bx_5c5c7a344715",
+      "verified": false,
+      "verifiedAt": ""
+    },
+    {
+      "reference": "arXiv:2010.05271 (Comput.Phys.Commun. 265 (108020), 2021)",
+      "authors": [
+        {
+          "full_name": "Walden, Moritz",
+          "inspire_id": 1922937
+        },
+        {
+          "full_name": "Weinzierl, Stefan",
+          "inspire_id": 983857
+        }
+      ],
+      "description": "Equal-mass sunrise (banana) integral $S_{111}(x)$ in two space-time dimensions with three equal-mass propagators and one external momentum $p$, where $x=p^2/m^2$. The result is expressed as iterated integrals of modular forms for $\\Gamma_1(6)$, evaluated numerically to arbitrary precision via $\\bar{q}$-expansion in GiNaC. The analytical formula involves the Clausen function $\\operatorname{Cl}_2(\\pi/3)$ and a depth-2 iterated integral of an Eisenstein series of weight 3. Numerical values are given for $x=9.01$ (slow convergence near threshold $p^2=9m^2$) and $x=0.01$ (fast convergence). The underlying analytical result in terms of modular forms is from Adams-Weinzierl (arXiv:1704.08895).",
+      "epsOrders": "0",
+      "familyName": "equal-mass sunrise S_111",
+      "method": "series_expansion",
+      "tools": [
+        "GiNaC"
+      ],
+      "ancillaryFiles": false,
+      "doi": "10.1016/j.cpc.2021.108020",
+      "texkey": "Walden:2020odh",
       "masterCount": 0,
-      "dimScheme": "d=4-2*eps",
-      "computationLevel": "topology",
-      "location": "§3.4 Type 1.3",
-      "recordId": "bx_833f56fd4292",
+      "dimScheme": "d=2",
+      "computationLevel": "numerical",
+      "location": "Eq. in Section 5.3 (line after 'Let us consider the equal-mass sunrise integral'), Section 5.3",
+      "recordId": "bx_e0ec95635a7b",
       "verified": false,
       "verifiedAt": ""
     }
@@ -1426,7 +1408,8 @@
     "equal-mass 2-loop sunrise"
   ],
   "Source": [
-    "arXiv"
+    "arXiv",
+    "Loopedia"
   ],
   "Loops": 2,
   "NumPropagators": 3,

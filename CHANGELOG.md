@@ -7,6 +7,53 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
+## [Unreleased]
+
+### Fixed
+- **Library: the massless envelope listed one paper twice** (issue 56). The paper
+  arXiv:1312.2588 computes the three-loop envelope both with all legs on shell and with one
+  leg off shell, and both records stood in the massless entry. The record of the off-shell
+  case is now in a new entry, "1-mass envelope"
+  (`e123|e23|e3|e|:0000|000|00|1|`).
+- **Library: 30 records that were imported twice.** In 23 entries one paper appeared twice with
+  the same content. Each pair is now one record with the fields of both copies. Where the
+  copies disagreed on the location in the paper or on the orders in ε, the record follows the
+  paper.
+- **Library: the author of arXiv:1802.02419.** Nine records of this thesis listed further
+  people as authors, or no author.
+- **Library: masses of the records imported from Loopedia.** Loopedia lists the vertices of a
+  graph in another order. The import in April 2026 renumbered the graph and left the masses in
+  the old order, so that masses of external legs stood on propagators. 68 records are now in the
+  entries of their own graphs. Four more records of arXiv:1705.06483 had the identifiers of
+  other graphs; the stored series were right and are unchanged.
+- **Library: 222 records filed under a wrong graph or wrong masses.** Most of them name an
+  integral with an off-shell leg or with different external masses, and stood in the entry with
+  massless legs or equal masses. Others had a planar graph in place of a non-planar one, or the
+  reverse. We compared the doubtful ones with the propagators or the figures of the paper.
+- **Library: 119 further records merged** with a second record of the same integral from the same
+  paper.
+- **Library: the 79 records of arXiv:2512.13794.** This paper takes all internal and external
+  masses nonzero and different; 78 of its records stood in entries with massless propagators. The
+  stated geometry is now that of the maximal cut, and five massless entries that had taken their
+  function class from this paper are corrected.
+- **Library: 122 records of Loopedia were missing.** During the import, configurations whose masses
+  Loopedia marks as "nonzero" or "arbitrary" overwrote each other. 85 records are back, and 32 are
+  joined with a second record of the same integral from the same paper. The other five have a
+  vertex with only two lines, which the library excludes.
+- **Library: graphs with a line that starts and ends at one vertex.** Two records stood under
+  graphs without that line. The double tadpole is a new topology.
+- **Library: eight records with off-shell legs** stood in entries with massless legs. Two records
+  had the tenth and eleventh mass equal to the first.
+- **The library now has 1,830 records in 1,122 entries.** No computed result was changed or
+  removed.
+- **Library: 30 links to Loopedia** opened the page of another graph.
+- **Diagrams with ten or more masses.** The library page and `STCNickelToGraph` read the mass
+  string of an index one character at a time, so that the mass 10 became the masses 1 and 0. Both now
+  read numbers. `STCNickelToGraph` also reads vertices from 10 on when they are written as
+  decimal numbers.
+- **Drawings of diagrams with a line that starts and ends at one vertex.** The library page did
+  not draw this line, or drew two of them on top of each other.
+
 ## [2.0.0] - 2026-12-30
 
 Version 2.0.0 contains the changes of this section and those of the section "Fixes of the

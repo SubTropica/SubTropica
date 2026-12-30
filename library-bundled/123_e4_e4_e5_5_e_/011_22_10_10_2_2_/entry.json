@@ -1,11 +1,13 @@
 {
   "CNickelIndex": "123|e4|e4|e5|5|e|:011|22|10|10|2|2|",
   "MassScales": 4,
-  "FunctionClass": "",
+  "FunctionClass": "MPL",
   "EpsilonOrder": "",
   "References": [
     "arXiv:2311.14669 (Phys.Rev.Lett. 132 (101601), 2024)",
-    "arXiv:2311.16219 (Comput.Phys.Commun. 303 (109278), 2024)"
+    "arXiv:2311.16219 (Comput.Phys.Commun. 303 (109278), 2024)",
+    "arXiv:2005.04236 (JHEP 11 (023), 2020)",
+    "arXiv:2302.08955"
   ],
   "Records": [
     {
@@ -15,6 +17,64 @@
       "familyName": "PLD: Bhabha-npl-dbox",
       "recordId": "bf_37ead8abcdcd",
       "verified": false
+    },
+    {
+      "reference": "arXiv:2005.04236 (JHEP 11 (023), 2020)",
+      "authors": "Parra-Martinez, Julio, Ruf, Michael S., Zeng, Mao",
+      "description": "Two-loop non-planar double-box (IX/XB) topology with two massive matter lines ($m_1$ top, $m_2$ bottom) connected by three gravitons in a non-planar (crossed-rungs) configuration. Scalar integral $I_{IX} = I_{1,1,1,1,1,1,1,0,0}$ in the family of Eq. (4.99). After soft expansion the family has 15 master integrals (split even/odd in $|q|$), organized into a canonical pure basis $f_{IX,1..15}$. Canonical DE in dlog form with alphabet $\\{x, x-1, x+1\\}$; the differential equations and pure-basis structure parallel those of the planar RT family. The crossed xIX integral is identical to XI and obtained by crossing.",
+      "epsOrders": "0",
+      "familyName": "Non-planar double-box (IX)",
+      "method": "IBP, DE",
+      "tools": [
+        "FIRE",
+        "epsilon",
+        "Fuchsia"
+      ],
+      "ancillaryFiles": true,
+      "doi": "10.1007/JHEP11(2020)023",
+      "texkey": "Parra-Martinez:2020dzs",
+      "masterCount": 15,
+      "dimScheme": "d=4-2*eps",
+      "computationLevel": "full",
+      "location": "Section 4.2.3, Eq. (4.99) (eq:XBPropsFull), Fig. 12 (props_XB). Pure basis: Eqs. (4.103)-(4.117). Crossed version xIX.",
+      "recordId": "bx_03e28ac71931",
+      "verified": false,
+      "verifiedAt": ""
+    },
+    {
+      "reference": "arXiv:2302.08955",
+      "authors": [
+        {
+          "full_name": "Borinsky, Michael",
+          "inspire_id": 1640938
+        },
+        {
+          "full_name": "Munch, Henrik J.",
+          "inspire_id": 2000628
+        },
+        {
+          "full_name": "Tellander, Felix",
+          "inspire_id": 1898337
+        }
+      ],
+      "description": "Non-planar two-loop four-point diagram contributing to muon-electron scattering ($\\mu e \\to \\mu e$) in $D = 6 - 2\\varepsilon$ dimensions, finite in that dimension. Contains muon lines of mass $M$, electron lines of mass $m$ (with $M/m \\sim 200$), and three photon (massless) propagators. Evaluated at a phase space point close to that of DiVita et al. [1806.08241] but including the electron mass, up to $\\varepsilon^4$ with $N=10^8$. The kinematic configuration is exceptional (generalized permutahedron not guaranteed) but feyntrop still converges; numbers verified against AMFlow and pySecDec.",
+      "epsOrders": "4",
+      "familyName": "Two-loop four-point non-planar mu-e scattering diagram (massive electron and muon lines)",
+      "method": "tropical, direct_integration",
+      "tools": [
+        "pySecDec",
+        "AMFlow"
+      ],
+      "ancillaryFiles": false,
+      "doi": "",
+      "texkey": "",
+      "masterCount": 0,
+      "dimScheme": "",
+      "computationLevel": "full",
+      "location": "Section 5.3 (A 2-loop 4-point mu e-scattering diagram), label sec:2L_4pt",
+      "recordId": "bx_6233c237f105",
+      "verified": false,
+      "verifiedAt": ""
     }
   ],
   "Names": [

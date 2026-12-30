@@ -214,8 +214,8 @@ class Nickel {
     // The library's bundled CNIs are in the decimal form.  Disambiguation:
     // each '|'-separated group is the upper-triangular neighbor list of one
     // vertex; for the i-th group, every neighbor j must satisfy
-    // groupIdx < j ≤ V-1, where V is the total vertex count (= number of
-    // groups).  We take the SHORTEST digit prefix that fits (a single digit
+    // groupIdx < j ≤ V-1 (or j = groupIdx for a self-loop), where V is the total
+    // vertex count (= number of groups).  We take the SHORTEST digit prefix that fits (a single digit
     // when it is in range), falling back to longer prefixes only when the
     // single digit is out of range (e.g. '10' where the next vertices start
     // at 10).
@@ -254,7 +254,10 @@ class Nickel {
         let runEnd = i;
         while (runEnd < str.length && str[runEnd] >= '0' && str[runEnd] <= '9') runEnd++;
         const runLen = runEnd - i;
-        const minV = groupIdx + 1;
+        // A self-loop is the neighbour j = groupIdx ('e011|e|', '00|').  With at
+        // most ten vertices every label is one digit, so it can be read as it
+        // stands; above that '10' in group 1 must stay vertex 10.
+        const minV = V <= 10 ? groupIdx : groupIdx + 1;
         const maxV = Math.max(V - 1, 0);
         let consumed = 0;
         let value = -1;
@@ -463,4 +466,44 @@ function canonicalize(edges) {
 
 // ─── Exports ─────────────────────────────────────────────────────────
 
-export { Nickel, canonicalize, LEG, isConnected, adjacentNodes };
+/**
+ * Split the mass string of an index into labels, one per entry of the Nickel
+ * list ('123|45|67|89|1011|12|' for a pentagon has the masses 1 to 12).
+ *
+ * Masses are numbered by first appearance and written as decimal numbers
+ * without separators, so '1011' can be four masses or two.  The number of
+ * entries in each group of the Nickel list and the order of first appearance
+ * decide.  Strings with one character per entry are read as they stand; this
+ * includes the wildcards 'n', 'z' and 's'.
+ *
+ * @param {string} massString  the part of the index after the colon
+ * @param {string} [bare]      the part before the colon
+ * @returns {string[]} labels in the order of the Nickel list
+ */
+function splitMassString(massString, bare) {
+  const perChar = () => [...massString].filter(c => c !== '|');
+  if (!bare) return perChar();
+  const groups = massString.split('|');
+  const counts = Nickel.nickelFromString(bare).map(g => g.length);
+  if (counts.every((c, g) => (groups[g] || '').length === c)) return perChar();
+  const out = [];
+  const walk = (g, pos, left, max) => {
+    if (g === counts.length) return true;
+    const s = groups[g] || '';
+    if (left === 0) return pos === s.length && walk(g + 1, 0, counts[g + 1], max);
+    if (pos >= s.length) return false;
+    // The next new mass first, then the masses seen so far, longest first.
+    const lens = s[pos] === '0' ? [1] : [3, 2, 1];
+    const opts = lens.map(l => s.substr(pos, l)).filter((t, k) => t.length === lens[k] && /^\d+$/.test(t))
+      .filter(t => +t <= max + 1).sort((a, b) => (+b === max + 1) - (+a === max + 1) || b.length - a.length);
+    for (const t of opts) {
+      out.push(t);
+      if (walk(g, pos + t.length, left - 1, Math.max(max, +t))) return true;
+      out.pop();
+    }
+    return false;
+  };
+  return walk(0, 0, counts[0], 0) ? out : perChar();
+}
+
+export { splitMassString, Nickel, canonicalize, LEG, isConnected, adjacentNodes };

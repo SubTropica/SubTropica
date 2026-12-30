@@ -177,27 +177,6 @@
             "verifiedAt": ""
         },
         {
-            "reference": "arXiv:1607.01571 (J.Math.Phys. 57 (), 2016)",
-            "authors": "Adams, Luise, Bogner, Christian, Schweitzer, Armin, Weinzierl, Stefan",
-            "description": "Two-loop kite to all orders in $\\varepsilon$ using elliptic polylogarithms (ELi functions). Contains sunrise sub-topology. Singular at $t=0, m^2, 9m^2$.",
-            "epsOrders": "all_orders",
-            "familyName": "kite",
-            "method": "DE",
-            "tools": [
-                "Reduze"
-            ],
-            "ancillaryFiles": false,
-            "doi": "10.1063/1.4969060",
-            "texkey": "Adams:2016xah",
-            "masterCount": 8,
-            "dimScheme": "d=4-2*eps",
-            "computationLevel": "full",
-            "location": "Eq.(1)-(2), Section 2",
-            "recordId": "bx_d75fd9e4fffc",
-            "verified": false,
-            "verifiedAt": ""
-        },
-        {
             "reference": "arXiv:1802.05020 (Phys.Lett.B 781 (270), 2018)",
             "authors": "Adams, Luise, Weinzierl, Stefan",
             "description": "The kite integral family is a two-loop self-energy topology in $D=4-2\\varepsilon$ with five propagators, three massive. The system of eight master integrals is brought to epsilon-form using periods of the elliptic curve from the maximal cut of the sunrise sub-topology. Integration kernels are modular forms of $\\Gamma_1(6)$.",
@@ -217,50 +196,6 @@
             "verifiedAt": ""
         },
         {
-            "reference": "arXiv:1705.08952 (Nucl.Phys.B 922 (528), 2017)",
-            "authors": "Bogner, Christian, Schweitzer, Armin, Weinzierl, Stefan",
-            "description": "Kite family with full analytic continuation over $t \\in \\mathbb{R}$ via ELi-functions. All MIs to all orders in $\\varepsilon$.",
-            "epsOrders": "all_orders",
-            "familyName": "kite",
-            "method": "DE",
-            "tools": [
-                "SecDec"
-            ],
-            "ancillaryFiles": false,
-            "doi": "10.1016/j.nuclphysb.2017.07.008",
-            "texkey": "Bogner:2017vim",
-            "masterCount": 8,
-            "dimScheme": "d=4-2*eps",
-            "computationLevel": "full",
-            "location": "Eq.(58)-(59), Sec. 5",
-            "recordId": "bx_e148615c5579",
-            "verified": false,
-            "verifiedAt": ""
-        },
-        {
-            "authors": "Remiddi, Ettore, Tancredi, Lorenzo",
-            "texkey": "Remiddi:2016gno",
-            "verified": false,
-            "verifiedAt": "",
-            "reference": "arXiv:1602.01481, Nucl.Phys.B 907 (400), 2016",
-            "ancillaryFiles": [],
-            "recordId": "bf_2983db9e4633",
-            "masterCount": 8,
-            "computationLevel": "full",
-            "doi": "10.1016/j.nuclphysb.2016.04.013",
-            "tools": [
-                "Reduze",
-                "FORM",
-                "SecDec"
-            ],
-            "description": "Two-loop kite (QED electron self-energy) with 3 massive and 2 massless propagators. 8 MIs, 3 elliptic. Solved via dispersion relations inserting sunrise solutions into DEs.",
-            "epsOrders": "-4,-3,-2,-1,0,1",
-            "method": [],
-            "dimScheme": "d=4-2*eps",
-            "location": "Eq.(5.1)-(5.2), Sections 5-6, 10",
-            "familyName": "kite"
-        },
-        {
             "authors": "Adams, Luise, Weinzierl, Stefan",
             "texkey": "Adams:2017ejb",
             "verified": false,
@@ -274,9 +209,71 @@
             "tools": [],
             "description": "Two-loop kite self-energy integral with 5 propagators (3 massive, 2 massless). Contains the sunrise as subtopology. All integration kernels are modular forms of $\\Gamma_1(12)$. Expressed to all orders in $\\varepsilon$ as iterated integrals of modular forms.",
             "epsOrders": "all orders",
-            "method": [],
+            "method": "DE",
             "dimScheme": "d=2-2*eps",
             "location": "fig.4, Section 5, eq.(40)-(44)",
+            "familyName": "kite"
+        },
+        {
+            "epsOrders": "all",
+            "reference": "arXiv:1607.01571 (J.Math.Phys. 57 (), 2016)",
+            "authors": "Luise Adams, Christian Bogner, Armin Schweitzer, Stefan Weinzierl",
+            "description": "Explicit formulae to compute the kite integral to arbitrary order in epsilon are derived. The results are obtained in the Euclidean region in terms of elliptic generalizations of polylogarithms. Two-loop kite to all orders in $\\varepsilon$ using elliptic polylogarithms (ELi functions). Contains sunrise sub-topology. Singular at $t=0, m^2, 9m^2$.",
+            "recordId": "1501193512.S1wS",
+            "computationLevel": "full",
+            "dimScheme": "d=4-2*eps",
+            "location": "Eq.(1)-(2), Section 2",
+            "verified": true,
+            "verifiedAt": "auto-loopedia",
+            "familyName": "kite",
+            "method": "DE",
+            "tools": [
+                "Reduze"
+            ],
+            "doi": "10.1063/1.4969060",
+            "texkey": "Adams:2016xah",
+            "masterCount": 8
+        },
+        {
+            "epsOrders": "all",
+            "reference": "arXiv:1705.08952 (Nucl.Phys.B 922 (528), 2017)",
+            "authors": "Christian Bogner, Armin Schweitzer, Stefan Weinzierl",
+            "description": "The results of arXiv:1512.05630 and arXiv:1607.01571 for the sunrise integral and the kite integral are analytically continued to the full phase space. Kite family with full analytic continuation over $t \\in \\mathbb{R}$ via ELi-functions. All MIs to all orders in $\\varepsilon$.",
+            "recordId": "1501193868.2LDz",
+            "computationLevel": "full",
+            "dimScheme": "d=4-2*eps",
+            "location": "Eq.(43)-(44)",
+            "verified": true,
+            "verifiedAt": "auto-loopedia",
+            "familyName": "kite",
+            "method": "DE",
+            "tools": [
+                "SecDec"
+            ],
+            "doi": "10.1016/j.nuclphysb.2017.07.008",
+            "texkey": "Bogner:2017vim",
+            "masterCount": 8
+        },
+        {
+            "epsOrders": "≤ 1",
+            "reference": "arXiv:1602.01481, Nucl.Phys.B 907 (400), 2016",
+            "authors": "Ettore Remiddi, Lorenzo Tancredi",
+            "description": "A result for the kite integral derived from differential equations and dispersion relations. The result involves integrals over elliptic integrals and polylogarithms. Two-loop kite (QED electron self-energy) with 3 massive and 2 massless propagators. 8 MIs, 3 elliptic. Solved via dispersion relations inserting sunrise solutions into DEs.",
+            "recordId": "1501194241.d6em",
+            "computationLevel": "full",
+            "dimScheme": "d=4-2*eps",
+            "location": "Eq.(5.1)-(5.2), Sections 5-6, 10",
+            "verified": true,
+            "verifiedAt": "auto-loopedia",
+            "texkey": "Remiddi:2016gno",
+            "masterCount": 8,
+            "doi": "10.1016/j.nuclphysb.2016.04.013",
+            "tools": [
+                "Reduze",
+                "FORM",
+                "SecDec"
+            ],
+            "method": "DE, dispersion",
             "familyName": "kite"
         }
     ],
@@ -287,10 +284,14 @@
         "3-equal-mass two-loop 2-point kite family (5 propagators)",
         "on-shell 2-loop 2-point kite self-energy (5 propagators)",
         "top self-energy family A (SMEFT two-loop, 3 massive lines)",
-        "two-loop two-point kite-type integral containing equal-mass sunrise subtopology"
+        "two-loop two-point kite-type integral containing equal-mass sunrise subtopology",
+        "Kite (4 massive, 1 massless)",
+        "Kite",
+        "2-loop propagator"
     ],
     "Source": [
-        "arXiv"
+        "arXiv",
+        "Loopedia"
     ],
     "Loops": 2,
     "NumPropagators": 5,

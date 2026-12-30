@@ -1,7 +1,9 @@
 {
   "CNickelIndex": "e12|e2|e|:123|45|6|",
-  "CanonicalName": "Massless triangle",
-  "Names": [],
+  "CanonicalName": "Triangle, 3-mass propagators, 3 distinct external masses",
+  "Names": [
+    "Triangle, 3-mass propagators, 3 distinct external masses"
+  ],
   "commonNames": [],
   "edges": "{{{1, 2}, m[1]}, {{2, 3}, m[2]}, {{1, 3}, m[3]}}",
   "nodes": "{{1, M[1]}, {2, M[2]}, {3, M[3]}}",
@@ -12,15 +14,19 @@
   "MassScales": 6,
   "MassConfig": {
     "numEdges": 3,
-    "numMassiveEdges": 0,
-    "numMasslessEdges": 3,
-    "distinctInternalMasses": 0,
-    "internalMassLabels": [],
-    "edgeMassPattern": "000",
+    "numMassiveEdges": 3,
+    "numMasslessEdges": 0,
+    "distinctInternalMasses": 3,
+    "internalMassLabels": [
+      "m[1]",
+      "m[2]",
+      "m[3]"
+    ],
+    "edgeMassPattern": "123",
     "numExtLegs": 3,
-    "numOnshellMassiveExtLegs": 0,
-    "numMasslessExtLegs": 3,
-    "extLegSignature": "000"
+    "numOnshellMassiveExtLegs": 3,
+    "numMasslessExtLegs": 0,
+    "extLegSignature": "MMM"
   },
   "Subsectors": [],
   "ParentSectors": [],
@@ -29,7 +35,12 @@
     "arXiv:1912.11067 (JHEP 08 (2020) 029)",
     "arXiv:2012.15646 (Phys.Rev.D 103 (), 2021)",
     "arXiv:2209.10962 (Lett.Math.Phys. 113 (37), 2023)",
-    "arXiv:hep-th/0012189 (Nucl.Phys.B 605 (266), 2001)"
+    "arXiv:hep-th/0012189 (Nucl.Phys.B 605 (266), 2001)",
+    "arXiv:2208.01000 (Nucl.Phys.B 989 (116145), 2023)",
+    "arXiv:2512.14363",
+    "arXiv:1911.01540 (Commun.Num.Theor.Phys. 15 (221), 2021)",
+    "arXiv:1605.03181",
+    "Nucl. Phys. B153 (1979) 365–401"
   ],
   "Records": [
     {
@@ -110,10 +121,102 @@
       "recordId": "bx_320fa55683b5",
       "verified": false,
       "verifiedAt": ""
+    },
+    {
+      "reference": "arXiv:2208.01000 (Nucl.Phys.B 989 (116145), 2023)",
+      "authors": [
+        {
+          "full_name": "Bera, Souvik",
+          "inspire_id": 1969293
+        }
+      ],
+      "description": "One-loop massive three-point (vertex/triangle) integral with three distinct internal masses and three off-shell external legs, expressed in closed form as an Appell $F_1$ double hypergeometric function of kinematic variables $(x,y)$. The paper performs the epsilon expansion ($d=4-2\\varepsilon$) of $F_1(1-\\varepsilon, 1, 1/2, 2-\\varepsilon, x, y)$ by first analytically continuing $F_1$ onto a region where $|1/(1-x)|<1$ and applying the authors' Taylor/Laurent-expansion methodology, giving coefficients through $\\mathcal{O}(\\varepsilon^2)$ as linear combinations of Kampe de Feriet / $F_1$ / $F_2$-type hypergeometric functions. Numerical cross-check at $(x,y) = (11.1 - i \\cdot 10^{-12}, 12.1 - i \\cdot 10^{-12})$ against Table B.2 of Phan:2018cnz.",
+      "epsOrders": "2",
+      "familyName": "one-loop massive vertex (triangle) via Appell F1",
+      "method": "series_expansion, direct_integration",
+      "tools": [
+        "Mathematica",
+        "Olsson.wl",
+        "HypExp",
+        "Hyperdire"
+      ],
+      "ancillaryFiles": true,
+      "doi": "10.1016/j.nuclphysb.2023.116145",
+      "texkey": "Bera:2022ecn",
+      "masterCount": 0,
+      "dimScheme": "d=4-2*eps",
+      "computationLevel": "full",
+      "location": "Section: Taylor series of Appell F_1 (Eq. B.2 of Phan:2018cnz reproduced as F1((d-2)/2,1,1/2,d/2,x_c,y_c))",
+      "recordId": "bx_b7fec141cc3c",
+      "verified": false,
+      "verifiedAt": ""
+    },
+    {
+      "reference": "arXiv:2512.14363",
+      "authors": "Duhr, Claude, Mork, Paul",
+      "description": "Fully massive one-loop triangle with 3 distinct propagator masses and 3 distinct external masses (6 scales), computed to $\\mathcal{O}(\\varepsilon^2)$. Decomposed into 6 orthoschemes via projective dissection of hyperbolic simplex. All square roots rationalized. First explicit MPL result at higher $\\varepsilon$ orders for the generic massive triangle.",
+      "epsOrders": "2",
+      "familyName": "fully massive 1-loop triangle (6 scales, higher eps)",
+      "method": "direct_integration",
+      "tools": [],
+      "ancillaryFiles": true,
+      "doi": "",
+      "texkey": "Duhr:2025azh",
+      "masterCount": 1,
+      "dimScheme": "d=4-2*eps",
+      "computationLevel": "full",
+      "location": "Section 4.1, Eq. (4.2)-(4.14)",
+      "recordId": "bx_fbc3403e10ce",
+      "verified": false,
+      "verifiedAt": ""
+    },
+    {
+      "reference": "arXiv:1911.01540 (Commun.Num.Theor.Phys. 15 (221), 2021)",
+      "authors": "Tapušković, Matija",
+      "description": "One-loop three-edge cycle (triangle) graph with all three internal masses m_1,m_2,m_3 non-vanishing and all three external momenta q_1,q_2,q_3 non-vanishing. Symanzik polynomials: Psi_G = alpha_1+alpha_2+alpha_3, Xi_G = q_1^2 alpha_2 alpha_3 + q_2^2 alpha_1 alpha_3 + q_3^2 alpha_1 alpha_2 + (m_1^2 alpha_1 + m_2^2 alpha_2 + m_3^2 alpha_3) Psi_G. Section 4 studies the full graph motive mot_G = H^2(P^2 \\ (Q union L), Delta \\ (Q union L) cap Delta)/S, computes its weight graded pieces (Lemma `triangle-general`: gr^W mot_G = Q(-2) + Q(-1)^5 + Q(0)) and the motivic Galois coaction. Result: weight 2 dilog.",
+      "epsOrders": "",
+      "familyName": "all-mass one-loop triangle (generic kinematics)",
+      "method": "direct_integration",
+      "tools": [],
+      "ancillaryFiles": false,
+      "doi": "10.4310/CNTP.2021.v15.n2.a1",
+      "texkey": "Tapuskovic:2019cpr",
+      "masterCount": 0,
+      "dimScheme": "d=4",
+      "computationLevel": "full",
+      "location": "Section 1.4 (subsubsection 'The triangle graph', figure `general-triangle`, Eq. for Psi_G and Xi_G); Section 4.1 (motive of the triangle graph)",
+      "recordId": "bx_49125d473759",
+      "verified": false,
+      "verifiedAt": ""
+    },
+    {
+      "epsOrders": "-2,-1,0",
+      "reference": "arXiv:1605.03181",
+      "authors": "Stefano Carrazza, R. Keith Ellis and Giulia Zanderighi",
+      "description": "The authors give a basis of triangle integrals, all available in the QCDLoops database. The integrals with 3 massive propagators are finite. The one with 3 massless propagators and only 1 massive leg and the one with only 1 massive propagator and only 2 massive legs, one of the two having the same mass as the propagator, have poles of order 2. The other integrals have poles of order 1.",
+      "recordId": "1498567499.BPrH",
+      "verified": false,
+      "verifiedAt": "",
+      "ancillaryFiles": false,
+      "texkey": "Carrazza:2016gav",
+      "doi": "10.1016/j.cpc.2016.07.033"
+    },
+    {
+      "epsOrders": "0",
+      "reference": "Nucl. Phys. B153 (1979) 365–401",
+      "authors": "G. 't Hooft and M. Veltman",
+      "description": "Integral computed in 4 dimensions. The masses of the propagators are all different.",
+      "recordId": "1498494896.ZJoT",
+      "verified": false,
+      "verifiedAt": "",
+      "ancillaryFiles": false,
+      "texkey": "tHooft:1978jhc",
+      "doi": "10.1016/0550-3213(79)90605-9"
     }
   ],
   "Source": [
-    "arXiv"
+    "arXiv",
+    "Loopedia"
   ],
   "Results": []
 }

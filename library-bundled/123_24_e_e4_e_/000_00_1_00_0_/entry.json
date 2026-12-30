@@ -6,7 +6,9 @@
   "References": [
     "arXiv:2603.18691",
     "arXiv:2311.14669 (Phys.Rev.Lett. 132 (101601), 2024)",
-    "arXiv:2311.16219 (Comput.Phys.Commun. 303 (109278), 2024)"
+    "arXiv:2311.16219 (Comput.Phys.Commun. 303 (109278), 2024)",
+    "arXiv:hep-ph/0304028 (Nucl.Phys.B 668 (3), 2003)",
+    "arXiv:1709.06055 (Phys.Rev.D 96 (), 2017)"
   ],
   "Records": [
     {
@@ -64,6 +66,46 @@
       "familyName": "PLD: pltrb",
       "recordId": "bf_1fc596d0773f",
       "verified": false
+    },
+    {
+      "reference": "arXiv:hep-ph/0304028 (Nucl.Phys.B 668 (3), 2003)",
+      "authors": "Aglietti, U., Bonciani, R.",
+      "description": "Two-loop massless planar double-box (ladder) topology contributing to the electroweak form factor for f fbar -> X with on-shell massless fermions p1^2=p2^2=0 and q=p1+p2. All six propagators massless (denominators D_1, D_2, D_4, D_5, D_7, D_8 in the paper's appendix A1). Computed in full through O(eps^0) in terms of one-dimensional harmonic polylogarithms H(w;x) of x=-s/m^2 (the variable is shared with the massive sibling family for direct comparison). Leading IR pole eps^{-4} (double soft-collinear singularity per loop). The diagram is reducible by IBP but listed as a complete result; cross-checks against Gonsalves (1983) and Van Neerven (1986). Computation chain: tensor reduction with FORM and Mathematica, IBP via SOLVE, differential equations in x integrated in the HPL basis.",
+      "epsOrders": "0",
+      "familyName": "massless 2-loop 3-point planar double-box (form factor)",
+      "method": "IBP, DE, direct_integration",
+      "tools": [
+        "FORM"
+      ],
+      "ancillaryFiles": false,
+      "doi": "10.1016/j.nuclphysb.2003.07.004",
+      "texkey": "Aglietti:2003yc",
+      "masterCount": 22,
+      "dimScheme": "d=4-2*eps",
+      "computationLevel": "full",
+      "location": "Section 5.1 (planar topologies), Eq. with coefficients A_{-4}..A_0 (around line 4107--4150 of source); auxiliary-diagram setup Eqs. (denominators of Sec. 2.1, Eqs. for P_1..P_6 with a=0)",
+      "recordId": "bx_225f9928fc96",
+      "verified": false,
+      "verifiedAt": ""
+    },
+    {
+      "reference": "arXiv:1709.06055 (Phys.Rev.D 96 (), 2017)",
+      "authors": "Bern, Zvi, Enciso, Michael, Ita, Harald, Zeng, Mao",
+      "description": "Two-loop planar triangle-box with 6 propagators and one ISP, all massless internal, two massless and one massive external leg. No integral evaluation.",
+      "epsOrders": "",
+      "familyName": "triangle-box",
+      "method": "IBP",
+      "tools": [],
+      "ancillaryFiles": false,
+      "doi": "10.1103/PhysRevD.96.096017",
+      "texkey": "Bern:2017gdk",
+      "masterCount": 0,
+      "dimScheme": "d=4-2*eps",
+      "computationLevel": "IBP_only",
+      "location": "Section 4.3, Fig. 5",
+      "recordId": "bx_7b7b122ca4bc",
+      "verified": false,
+      "verifiedAt": ""
     }
   ],
   "Names": [

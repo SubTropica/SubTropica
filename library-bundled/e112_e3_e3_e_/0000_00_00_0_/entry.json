@@ -5,8 +5,6 @@
   "EpsilonOrder": "all orders",
   "References": [
     "arXiv:hep-ph/9912329 (Nucl.Phys.B 580 (485), 2000)",
-    "arXiv:2507.17815",
-    "arXiv:2512.13794",
     "arXiv:2311.14669 (Phys.Rev.Lett. 132 (101601), 2024)",
     "arXiv:2311.16219 (Comput.Phys.Commun. 303 (109278), 2024)"
   ],
@@ -33,70 +31,6 @@
       "doi": "10.1016/S0550-3213(00)00223-6"
     },
     {
-      "reference": "arXiv:2507.17815 (JHEP 01 (014), 2026)",
-      "authors": [
-        {
-          "full_name": "Barrera, Oscar",
-          "inspire_id": 2957072
-        },
-        {
-          "full_name": "Dersy, Aurélien",
-          "inspire_id": 2083042
-        },
-        {
-          "full_name": "Husain, Rabia",
-          "inspire_id": 1925286
-        },
-        {
-          "full_name": "Schwartz, Matthew D.",
-          "inspire_id": 1019662
-        },
-        {
-          "full_name": "Zhang, Xiaoyuan",
-          "inspire_id": 1806305
-        }
-      ],
-      "description": "Called $I_3(x,z)$ in the paper. 2-loop 4-point master integral for $q\\bar{q} \\to VV$ planar topologies from Gehrmann, Tancredi, Weihs (1306.6344). 5 massless propagators forming box with bubble on one edge (oval in diagram). Two massless on-shell legs $(p_1,p_2)$ and two off-shell legs $(q_1,q_2)$. Depends on $(x,z)$. Prefactor $P_3(x,z)=1/(m^2(1-z))$. Fitted at $\\varepsilon^{-2}/\\varepsilon^{-1}/\\varepsilon^0$. AMFlow: 21.2 CPU-min/point, 99 points, 28 digits.",
-      "epsOrders": "0",
-      "familyName": "2-loop box with bubble insertion",
-      "method": "DE, IBP",
-      "tools": [
-        "AMFlow",
-        "SOFIA",
-        "BLADE",
-        "GiNaC"
-      ],
-      "ancillaryFiles": false,
-      "doi": "10.1007/JHEP01(2026)014",
-      "texkey": "Barrera:2025uin",
-      "masterCount": 0,
-      "dimScheme": "d=4-2*eps",
-      "computationLevel": "full",
-      "location": "Eq. (19), Section 4.2, third diagram",
-      "recordId": "bx_265dfd42a2f5",
-      "verified": true,
-      "verifiedAt": "auto-loopedia"
-    },
-    {
-      "reference": "arXiv:2512.13794",
-      "authors": "Bargiela, Piotr, Frellesvig, Hjalte, Marzucca, Robin, Morales, Roger, Seefeld, Florian, Wilhelm, Matthias, Yang, Tong-Zhi",
-      "description": "$I_{3,1,1}$ two-loop topology with three internal paths of lengths a=3, b=1, c=1 (both v_L and v_R carry external legs); 4-point integral, planar (b=1). Geometry: 1 ISP; max cut ∫dz/(√Q_2(z)·√P_2(z)); elliptic curve (§3.4 Type 1.3)",
-      "epsOrders": "",
-      "familyName": "I_{3,1,1}",
-      "method": "maximal_cut, Baikov",
-      "tools": [],
-      "ancillaryFiles": false,
-      "doi": "",
-      "texkey": "Bargiela:2025vwl",
-      "masterCount": 0,
-      "dimScheme": "d=4-2*eps",
-      "computationLevel": "topology",
-      "location": "§3.4 Type 1.3",
-      "recordId": "bx_67047df2d3cb",
-      "verified": false,
-      "verifiedAt": ""
-    },
-    {
       "reference": "arXiv:2311.14669 (Phys.Rev.Lett. 132 (101601), 2024)",
       "authors": "Fevola, C., Mizera, S., Telen, S.",
       "description": "Landau singularities of the double-edged box computed via principal Landau determinants.",
@@ -109,9 +43,7 @@
     "Double triangle",
     "Penta-bubble",
     "2L-box-bubble-b",
-    "2L-box-bubble-a",
-    "2-loop box with bubble insertion",
-    "$I_{3,1,1}$"
+    "2L-box-bubble-a"
   ],
   "Source": [
     "arXiv",

@@ -4,7 +4,8 @@
   "FunctionClass": "MPL",
   "EpsilonOrder": "0",
   "References": [
-    "arXiv:2005.03071 (Phys.Rev.D 104 (), 2021)"
+    "arXiv:2005.03071 (Phys.Rev.D 104 (), 2021)",
+    "arXiv:1806.04920 (Phys.Rev.Lett. 121 (), 2018)"
   ],
   "Records": [
     {
@@ -23,6 +24,44 @@
       "computationLevel": "full",
       "location": "Sec. 4, Eq. (eq:triangleIntegrals), Fig. OneLoopIntegralsFigure (c)",
       "recordId": "bx_6c84ee7baf6e",
+      "verified": false,
+      "verifiedAt": ""
+    },
+    {
+      "reference": "arXiv:1806.04920 (Phys.Rev.Lett. 121 (), 2018)",
+      "authors": "Bjerrum-Bohr, N.E. J., Damgaard, Poul H., Festuccia, Guido, Planté, Ludovic, Vanhove, Pierre",
+      "description": "One-loop scalar triangle integral with one massive propagator (mass $m_1=\\sqrt{p_1^2}$) and two massless propagators, finite in $d=4$. Defined in the main text (line 168) as the building block for the classical part of the one-loop two-graviton scattering amplitude $M_2$ in Eq. (e:one). Fully evaluated in closed form in Appendix A using a Feynman parametric representation: integration over $x_1$ yields a logarithmic integrand, and integration over $x_2$ gives a result expressed via dilogarithms $\\operatorname{Li}_2$ and logarithms involving the variables $\\rho_\\pm = -1/2 \\pm (1/2)\\sqrt{1 - 4 p_1^2/q^2}$. The large-mass limit $|q^2|/|p_1^2| \\ll 1$ gives $I = (i/(32 q^2))\\sqrt{-q^2/p_1^2} + \\mathcal{O}(q^2/p_1^2)$, reproducing the leading classical contribution to general relativity through Eq. (e:Triresult).",
+      "epsOrders": "",
+      "familyName": "I_triangleright (one-loop massive triangle)",
+      "method": "direct_integration",
+      "tools": [],
+      "ancillaryFiles": false,
+      "doi": "10.1103/PhysRevLett.121.171601",
+      "texkey": "Bjerrum-Bohr:2018xdl",
+      "masterCount": 1,
+      "dimScheme": "d=4",
+      "computationLevel": "full",
+      "location": "Eq. between (1)-(2) at line 168 (main text) and Appendix A (Eqs. (A.1)-(A.5))",
+      "recordId": "bx_3654178b57bb",
+      "verified": false,
+      "verifiedAt": ""
+    },
+    {
+      "reference": "arXiv:2005.03071 (Phys.Rev.D 104 (), 2021)",
+      "authors": "Bern, Zvi, Luna, Andres, Roiban, Radu, Shen, Chia-Hsien, Zeng, Mao",
+      "description": "One-loop scalar triangle integral with one massive internal line of mass $m_2$ and two massless internal lines (gravitons), evaluated in the classical limit, $I_{\\mathrm{triangledown}} = -i/(32 m_2)/\\sqrt{-q^2} + \\ldots$, as given in Eq. (eq:triangleIntegrals). Obtained from $I_{\\mathrm{triangle}}$ by exchanging the two matter lines ($m_1 \\leftrightarrow m_2$). Together with $I_{\\mathrm{triangle}}$ it gives the new physical (non-iteration) part of the 2PM amplitude with spin.",
+      "epsOrders": "0",
+      "familyName": "Triangle-down (I_triangledown)",
+      "method": "unitarity, direct_integration",
+      "tools": [],
+      "ancillaryFiles": true,
+      "doi": "10.1103/PhysRevD.104.065014",
+      "texkey": "Bern:2020buy",
+      "masterCount": 0,
+      "dimScheme": "d=4-2*eps",
+      "computationLevel": "full",
+      "location": "Sec. 4, Eq. (eq:triangleIntegrals), Fig. OneLoopIntegralsFigure (d)",
+      "recordId": "bx_4c0e55c543c7",
       "verified": false,
       "verifiedAt": ""
     }

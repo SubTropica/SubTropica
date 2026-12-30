@@ -5,7 +5,8 @@
   "EpsilonOrder": "-4,-3,-2,-1,0,1,2,3,4",
   "References": [
     "arXiv:1810.05138",
-    "arXiv:2112.07578"
+    "arXiv:2112.07578",
+    "arXiv:2007.09813 (JHEP 11 (045), 2020)"
   ],
   "Records": [
     {
@@ -17,7 +18,7 @@
         "ancillary files (arXiv submission)"
       ],
       "reference": "arXiv:1810.05138, JHEP 12 (019), 2018",
-      "ancillaryFiles": [],
+      "ancillaryFiles": true,
       "recordId": "bf_eaea92121dee",
       "masterCount": 48,
       "transcendentalWeight": 4,
@@ -31,7 +32,7 @@
       ],
       "description": "Single planar 7-denominator two-loop topology with 2 ISPs contributing to the light-fermion electroweak corrections to Higgs plus jet production ($gg \\to Hg$, $gq \\to qH$, $q\\bar{q} \\to gH$). Three external massless legs ($p_1^2=p_2^2=p_3^2=0$), one off-shell Higgs leg ($p_4^2 \\neq 0$), and two internal massive propagators carrying the electroweak boson mass $m_B$ (W or Z). The 48 master integrals are computed analytically via the canonical differential equations method after IBP reduction with FIRE5 and LiteRed. The alphabet contains a single square root $\\sqrt{z(1+z)}$ which is rationalized by the substitution $z \\to w^2/(1+2w)$, where $z=-p_4^2/(4m_B^2)$. All results are expressed as Goncharov multiple polylogarithms (GPLs) up to weight 4 in variables $x=-s/(4m_B^2)$, $y=-t/(4m_B^2)$, $w$. Boundary conditions are fixed at $s=t=p_4^2=0$ for most MIs. Numerical evaluation uses GiNaC, cross-checked against FIESTA in both Euclidean and Minkowski regions.",
       "epsOrders": "-4,-3,-2,-1,0,1,2,3,4",
-      "method": [],
+      "method": "DE, IBP",
       "dimScheme": "d=4-2*eps",
       "location": "Eq. (2.5) [DefTop] for propagators, Fig. 1 for topology, Appendix A for pre-canonical MIs, Appendix B for canonical basis",
       "familyName": "Planar 7-denominator topology"
@@ -45,7 +46,7 @@
         "anc/form_factors_tensor_structures/form_factor_1.m"
       ],
       "reference": "arXiv:2112.07578, JHEP 04 (139), 2022",
-      "ancillaryFiles": [],
+      "ancillaryFiles": true,
       "recordId": "bf_1f6f0f50d431",
       "masterCount": 48,
       "transcendentalWeight": 4,
@@ -59,10 +60,41 @@
       ],
       "description": "Planar two-loop integral family for the mixed QCD-electroweak corrections to $gg \\to Hg$, with 7 propagators (5 massless, 2 massive with mass $m_V$) and 2 irreducible scalar products. The 48 master integrals satisfy a canonical system of differential equations with a 25-letter alphabet involving 4 square roots. The MIs are expressible in terms of multiple polylogarithms and were computed analytically in arXiv:1805.10235. This paper provides an independent numerical evaluation via generalized power series expansions, with ancillary files for the DE matrices, boundary conditions, and amplitude form factors compatible with DiffExp.",
       "epsOrders": "",
-      "method": [],
+      "method": "DE, IBP, series_expansion",
       "dimScheme": "d=4-2*eps",
       "location": "Table 1 (propagator sets), Eq. (4.2), Figure 1 (left), Section 4",
       "familyName": "P (Planar)"
+    },
+    {
+      "reference": "arXiv:2007.09813 (JHEP 11 (045), 2020)",
+      "authors": "Bonetti, Marco, Panzer, Erik, Smirnov, Vladimir A., Tancredi, Lorenzo",
+      "description": "Planar integral family PL for two-loop mixed QCD-EW corrections to $gg \\to Hg$. Quark box (massless propagators $D_1,D_3,D_4,D_5,D_6$) with two massive vector-boson propagators ($D_2,D_7$) coupling to the Higgs. 9 denominators (7 propagators + 2 ISPs: $D_8=(l-p_1)^2$, $D_9=(l-p_1-p_2)^2$). 45 planar master integrals. Kinematics: $s=(p_1+p_2)^2$, $t=(p_1+p_3)^2$, $u=(p_2+p_3)^2$, $s+t+u=m_h^2$; $p_1^2=p_2^2=p_3^2=0$, $p_4^2=m_h^2$. Paper label: PL. Defined in Table 1 and eq. (2.4).",
+      "epsOrders": "",
+      "familyName": "2-loop 4-point planar with 2 massive vector-boson propagators (gg->Hg QCD-EW)",
+      "method": "DE",
+      "tools": [
+        "QGRAF",
+        "FORM",
+        "Reduze2",
+        "KIRA",
+        "FIRE5",
+        "FiniteFlow",
+        "HyperInt",
+        "GiNaC",
+        "PolyLogTools",
+        "PySecDec",
+        "FIESTA"
+      ],
+      "ancillaryFiles": true,
+      "doi": "10.1007/JHEP11(2020)045",
+      "texkey": "Bonetti:2020hqh",
+      "masterCount": 45,
+      "dimScheme": "d=4-2*eps",
+      "computationLevel": "full",
+      "location": "Table 1, eq.(2.7)",
+      "recordId": "bx_21238f2a7c1b",
+      "verified": false,
+      "verifiedAt": ""
     }
   ],
   "Names": [

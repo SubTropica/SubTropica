@@ -4,13 +4,8 @@
   "FunctionClass": "hypergeometric",
   "EpsilonOrder": "all orders",
   "References": [
-    "arXiv:2007.08360, Phys.Rev.D 102, 2020",
-    "arXiv:1712.02785 (Phys.Rev.Lett. 120 (), 2018)",
-    "arXiv:1805.09326",
-    "arXiv:2106.14902 (Phys.Rev.Lett. 127 (25), 2021)",
     "arXiv:2403.19742 (JHEP 08 (027), 2024)",
-    "arXiv:2602.02783",
-    "arXiv:2512.13794"
+    "arXiv:2602.02783"
   ],
   "Records": [
     {
@@ -81,84 +76,6 @@
       "verifiedAt": ""
     },
     {
-      "reference": "arXiv:2007.08360, Phys.Rev.D 102, 2020",
-      "authors": "Ananthanarayan, B., Banik, Sumit, Friot, Samuel, Ghosh, Shayan",
-      "description": "Off-shell massless six-point double box conformal Feynman integral with generic propagator powers $a,b,c,d,e,f,\\ell$ in $D$ dimensions. Written in dual position space with two integration points. Result: 44-term linear combination of generalized Horn-type multiple hypergeometric series from 9-fold MB representation.",
-      "epsOrders": "all orders",
-      "familyName": "I_3,3 (double box)",
-      "method": "Mellin-Barnes + series_expansion",
-      "tools": [],
-      "ancillaryFiles": false,
-      "doi": "10.1103/PhysRevD.102.091901",
-      "texkey": "Ananthanarayan:2020ncn",
-      "dimScheme": "d=D",
-      "computationLevel": "full",
-      "location": "Eq. (11), Appendix A",
-      "recordId": "bf_aeb20f4290d1",
-      "verified": true,
-      "verifiedAt": "2026-04-10"
-    },
-    {
-      "reference": "arXiv:1712.02785 (Phys.Rev.Lett. 120 (), 2018)",
-      "authors": "Bourjaily, Jacob L., McLeod, Andrew J., Spradlin, Marcus, von Hippel, Matt, Wilhelm, Matthias",
-      "description": "Ten-particle two-loop planar double-box integral in massless phi^4 theory, finite in d=4, expressed as elliptic integral over weight-3 polylogarithms. Dual-conformally invariant. Depends on 7 cross-ratios. First example of elliptic integrals in massless scattering amplitudes.",
-      "epsOrders": "",
-      "familyName": "elliptic double-box",
-      "method": "direct_integration",
-      "tools": [
-        "HyperInt",
-        "GiNaC"
-      ],
-      "ancillaryFiles": false,
-      "doi": "10.1103/PhysRevLett.120.121603",
-      "texkey": "Bourjaily:2017bsb",
-      "masterCount": 0,
-      "dimScheme": "d=4",
-      "computationLevel": "full",
-      "location": "eq. (22)-(30)",
-      "recordId": "bx_638857801e91",
-      "verified": false,
-      "verifiedAt": ""
-    },
-    {
-      "reference": "arXiv:1805.09326",
-      "authors": "",
-      "description": "2-loop traintrack: the elliptic double-box. 2-loop double-box with 7 massless propagators, 10 massless external legs grouped into 6 momenta. Finite and dual-conformally invariant in d=4. Involves weight-3 hyperlogarithms integrated over an elliptic curve. Feynman parametric representation given explicitly in Eqs. (5)-(9).",
-      "epsOrders": "",
-      "familyName": "traintrack_2L_elliptic_double_box",
-      "method": "direct_integration",
-      "tools": [],
-      "ancillaryFiles": false,
-      "doi": "",
-      "texkey": "",
-      "masterCount": 0,
-      "dimScheme": "d=4",
-      "computationLevel": "full",
-      "location": "Eq. (1), Sec. Introduction, Sec. Feynman Parameterization",
-      "recordId": "bx_445ec5768b0c",
-      "verified": false,
-      "verifiedAt": ""
-    },
-    {
-      "reference": "arXiv:2106.14902 (Phys.Rev.Lett. 127 (25), 2021)",
-      "authors": "Kristensson, Alexander, Wilhelm, Matthias, Zhang, Chi",
-      "description": "10-point 2-loop massless planar elliptic double box in d=4 (N=4 SYM). 7 massless propagators with dual-conformal numerator. Weight 4, expressed in elliptic MPLs. Full symbol computed with 36 rational + 24 algebraic + 20 elliptic letters.",
-      "epsOrders": "",
-      "familyName": "10pt-2L-elliptic-double-box",
-      "method": "direct_integration",
-      "tools": [],
-      "ancillaryFiles": true,
-      "doi": "10.1103/PhysRevLett.127.251603",
-      "texkey": "Kristensson:2021ani",
-      "masterCount": 0,
-      "dimScheme": "d=4",
-      "computationLevel": "full",
-      "location": "Eq. (1)-(3), Fig. 1",
-      "recordId": "bx_9b2a51cd4a61",
-      "verified": false,
-      "verifiedAt": ""
-    },
-    {
       "reference": "arXiv:2602.02783",
       "authors": "",
       "description": "Prescriptive-unitarity 'double-pentagon' integral for two-loop six-gluon planar massless QCD amplitudes, defined as the special case C=empty of the general double-pentagon A integrals of Table IV of Bourjaily:2019gqu. In this special case the scalar denominator structure is the planar double-box (seven massless propagators, six external gluons) but with a pentagon-pentagon numerator n_dp=-[[k,b,c,f,e,j]] (Eq. (eq:Idp)) that distinguishes it from the ordinary double-box. Called 'I_{n,jk}^{dp}' in the paper. Computed through weight four by IBP reduction to the Henn:2025xrc planar two-loop six-point UT basis with FIRE7/KIRA3 and FiniteFlow; contributes to the IR-finite part of the hard function via the double-pentagon cut.",
@@ -180,35 +97,12 @@
       "recordId": "bx_691dec50604c",
       "verified": false,
       "verifiedAt": ""
-    },
-    {
-      "reference": "arXiv:2512.13794",
-      "authors": "Bargiela, Piotr, Frellesvig, Hjalte, Marzucca, Robin, Morales, Roger, Seefeld, Florian, Wilhelm, Matthias, Yang, Tong-Zhi",
-      "description": "$I_{3,1,3}$ two-loop topology with three internal paths of lengths a=3, b=1, c=3 (both v_L and v_R carry external legs); 6-point integral, planar (b=1). Geometry: 2 ISPs; at least elliptic; refer to special-case discussions in §4",
-      "epsOrders": "",
-      "familyName": "I_{3,1,3}",
-      "method": "maximal_cut, Baikov",
-      "tools": [],
-      "ancillaryFiles": false,
-      "doi": "",
-      "texkey": "Bargiela:2025vwl",
-      "masterCount": 0,
-      "dimScheme": "d=4-2*eps",
-      "computationLevel": "topology",
-      "location": "§3.4 'Integrals with two ISPs' + §4 special cases",
-      "recordId": "bx_94f3a51f6d0f",
-      "verified": false,
-      "verifiedAt": ""
     }
   ],
   "Names": [
     "Six-point massless double box",
-    "elliptic double-box",
-    "traintrack_2L_elliptic_double_box",
-    "10pt-2L-elliptic-double-box",
     "double-box",
-    "massless 2-loop 6-point double-box (prescriptive, two legs on each outer vertex)",
-    "$I_{3,1,3}$"
+    "massless 2-loop 6-point double-box (prescriptive, two legs on each outer vertex)"
   ],
   "Source": [
     "arXiv"

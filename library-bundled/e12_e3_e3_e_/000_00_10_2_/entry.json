@@ -6,7 +6,8 @@
   "References": [
     "arXiv:0712.1851",
     "arXiv:1401.3546",
-    "arXiv:1408.4546"
+    "arXiv:1408.4546",
+    "arXiv:hep-ph/0106243"
   ],
   "Records": [
     {
@@ -24,7 +25,7 @@
       "tools": [],
       "description": "Divergent one-loop box $I_4^D(0,0,p_3^2,p_4^2;s_{12},s_{23};0,0,0,0)$ with all massless internal lines and two adjacent off-shell external legs. Contains double $1/\\varepsilon^2$ poles. Result from Bern-Dixon-Kosower.",
       "epsOrders": "-1,0",
-      "method": [],
+      "method": "direct_integration",
       "dimScheme": "d=4-2*eps",
       "location": "Sec. 3.2.1, Sec. 4.4.4",
       "familyName": "Box_4"
@@ -58,7 +59,7 @@
         "ancillary files"
       ],
       "reference": "arXiv:1408.4546, JHEP 02 (182), 2015",
-      "ancillaryFiles": [],
+      "ancillaryFiles": true,
       "recordId": "bf_9c01b1fbf8a0",
       "masterCount": 3,
       "transcendentalWeight": 4,
@@ -72,7 +73,7 @@
       ],
       "description": "One-loop integral family $T_1$ for the NLO and NNLO QCD corrections to $q\\bar{q} \\to \\gamma^* \\gamma^*$. The family has 4 propagators $D_1,\\ldots,D_4$ (subset of the two-loop family $T_2$) forming a massless one-loop box with two adjacent off-shell external legs. Two momentum routings used. IBP reduction yields 3 master integrals: bubble ($T_1(1,0,1,0)$), triangle ($T_1(1,0,1,1)$), and box ($T_1(1,1,1,1)$). Bubble is trivial. Triangle result involves the single-valued functions $\\mathcal{P}_2(r)$ and $\\mathcal{Q}_3(r)$, given through order $\\varepsilon$ in the paper and through $\\varepsilon^2$ (weight four) in the ancillary file. The box result, given through order $\\varepsilon$, involves the basis functions $\\mathcal{R}_3^+(r,w)$, $\\mathcal{P}_3(r)$, $\\mathcal{P}_3(1-r)$, together with $\\operatorname{Li}_2$ of $1-u/w$, $1-v/w$ and $\\operatorname{Li}_3$ of $1-u/w$, $1-v/w$, $1-w/u$, $1-w/v$. The results are given in the Euclidean region ($s,t,p_3^2,p_4^2 < 0$) with $\\lambda(1,u,v)<0$, where $r$ and $\\bar r$ are complex conjugates. The paper continues them to the physical region ($s,p_3^2,p_4^2 > 0$, $t < 0$) via $w \\to e^{i\\pi}\\bar{w}$ with $\\bar{w} = -t/s > 0$, together with a continuation of $r$ and $\\bar r$ to real values. Both arXiv:1408.4546v1 and the published version, JHEP 02 (2015) 182, contain the following typos. The printed $\\mathcal{R}_3^+$, Eq. (4.10), lacks the term $+\\tfrac{1}{2}[\\mathrm{Li}_2(r)-\\mathrm{Li}_2(\\bar r)]\\log\\frac{1-r}{1-\\bar r}$. In $\\mathcal{R}_3^-$, Eq. (4.11), which enters the two-loop Eq. (4.20) but not the one-loop box, the term $[\\mathrm{Li}_2(r)-\\mathrm{Li}_2(\\bar r)]\\log(w^2+(1-u-v)w+uv)$ has the wrong sign. The ancillary R3p and R3m are correct. For $\\lambda(1,u,v)<0$ and $\\operatorname{Im} r>0$, the ratio logarithms, in the paper and in the ancillary file, mean $\\log\\frac{r}{\\bar r}=\\log r-\\log\\bar r$, $\\log\\frac{1-r}{1-\\bar r}=\\log(1-r)-\\log(1-\\bar r)$ and $\\log\\frac{-w-r+r\\bar r}{-w-\\bar r+r\\bar r}=\\log(w+r-r\\bar r)-\\log(w+\\bar r-r\\bar r)$. Their principal branch agrees with these only for $|u-v|<1$ and $2w>u+v-1$. With this reading and the corrected definitions, Eq. (4.14) agrees with pySecDec. For $\\lambda(1,u,v)>0$, evaluate the ancillary expressions. If $|\\sqrt u-\\sqrt v|>1$, continue $r\\to r+i0$ and $\\bar r\\to\\bar r-i0$ as in Eq. (4.30), read the ratio logarithms as differences and take the real part. The ancillary triangle Pbox(1,0,1,1,p1,p2,p4) has the wrong overall sign: Eq. (4.13), which should end with $\\mathcal{O}(\\varepsilon^2)$, agrees with pySecDec and with the $1/\\varepsilon$ pole of the file's own two-loop box with a bubble insertion.",
       "epsOrders": "-2,-1,0,1,2",
-      "method": [],
+      "method": "IBP, direct_integration",
       "dimScheme": "d=4-2*eps",
       "location": "Eq. in Sec. 3 for T_1 definition; one-loop master integral results in Sec. 4 (paragraph 'One-loop integrals')",
       "familyName": "T_1",
@@ -86,6 +87,42 @@
           }
         ]
       }
+    },
+    {
+      "reference": "arXiv:hep-ph/0106243",
+      "authors": [
+        {
+          "full_name": "Binoth, T.",
+          "inspire_id": 1016306
+        },
+        {
+          "full_name": "Guillet, J.P.",
+          "inspire_id": 1007287
+        },
+        {
+          "full_name": "Heinrich, G.",
+          "inspire_id": 1006298
+        },
+        {
+          "full_name": "Schubert, C.",
+          "inspire_id": 989669
+        }
+      ],
+      "description": "One-loop massless scalar box with two adjacent off-shell external legs. Explicit result through $\\mathcal{O}(\\varepsilon^0)$ with finite part $F_{2A}$ in dilogarithms.",
+      "epsOrders": "0",
+      "familyName": "massless 1-loop box with two adjacent off-shell legs",
+      "method": "direct_integration",
+      "tools": [],
+      "ancillaryFiles": false,
+      "doi": "",
+      "texkey": "",
+      "masterCount": 0,
+      "dimScheme": "d=4-2*eps",
+      "computationLevel": "full",
+      "location": "Appendix Eq. (ad)",
+      "recordId": "bx_89819a68df48",
+      "verified": false,
+      "verifiedAt": ""
     }
   ],
   "Source": [
@@ -227,8 +264,7 @@
   ],
   "ParentSectors": [
     "e112|e3|e4|e4|e|:0000|00|00|10|0|",
-    "e12|e3|e4|e4|e|:000|00|00|00|1|",
-    "e12|e3|e4|e4|e|:000|00|10|10|1|"
+    "e12|e3|e4|e4|e|:000|00|00|00|1|"
   ],
   "Loops": 1,
   "NumPropagators": 4

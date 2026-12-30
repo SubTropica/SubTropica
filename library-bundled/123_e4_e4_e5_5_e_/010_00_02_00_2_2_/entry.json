@@ -4,7 +4,8 @@
   "FunctionClass": "unknown",
   "EpsilonOrder": "",
   "References": [
-    "arXiv:2008.06494 (Comput.Phys.Commun. 266 (), 2021)"
+    "arXiv:2008.06494 (Comput.Phys.Commun. 266 (), 2021)",
+    "arXiv:1705.05610 (Comput.Phys.Commun. 230 (99), 2018)"
   ],
   "Records": [
     {
@@ -27,6 +28,29 @@
       "computationLevel": "IBP_only",
       "location": "Section 4.1, Eq. (4.1)-(4.2), Fig. 2",
       "recordId": "bx_46a2f870917b",
+      "verified": false,
+      "verifiedAt": ""
+    },
+    {
+      "reference": "arXiv:1705.05610 (Comput.Phys.Commun. 230 (99), 2018)",
+      "authors": "Maierhöfer, Philipp, Usovitsch, Johann, Uwer, Peter",
+      "description": "Two-loop non-planar double box with three massive internal propagators (top mass $m_1$ in $P_5$, $P_6$ and W mass $m_2$ in $P_7$) and one massive external leg ($q_1$, top quark) appearing in NNLO QCD corrections to t-channel single top-quark production; described in the paper as the most complicated topology in single top-quark production at NNLO. Reduced with Kira keeping the full mass dependence (Tab. tab:topo4andtopo5-with-full-mass-dep). No analytic master-integral results computed in this paper.",
+      "epsOrders": "",
+      "familyName": "topo5",
+      "method": "IBP",
+      "tools": [
+        "Kira",
+        "FIRE",
+        "Reduze"
+      ],
+      "ancillaryFiles": false,
+      "doi": "10.1016/j.cpc.2018.04.012",
+      "texkey": "Maierhofer:2017gsa",
+      "masterCount": 0,
+      "dimScheme": "d=4-2*eps",
+      "computationLevel": "IBP_only",
+      "location": "Section 4 (Benchmarks), Fig. 'diagram topo5'; propagators after Eq. (eq:Beispiel1); Tab. tab:topo4andtopo5-with-full-mass-dep",
+      "recordId": "bx_16fa900d948a",
       "verified": false,
       "verifiedAt": ""
     }
@@ -55,9 +79,7 @@
     "numMasslessExtLegs": 3,
     "extLegSignature": "000M"
   },
-  "Subsectors": [
-    "123|e24|e|e4|e|:011|010|0|00|0|"
-  ],
+  "Subsectors": [],
   "ParentSectors": [],
   "commonNames": [
     "single-top topo5"

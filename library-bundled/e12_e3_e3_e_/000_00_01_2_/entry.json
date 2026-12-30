@@ -4,45 +4,28 @@
   "FunctionClass": "MPL",
   "EpsilonOrder": "0",
   "References": [
-    "arXiv:0712.1851 (JHEP 02 (002), 2008)",
-    "arXiv:1703.09692 (Comput.Phys.Commun. 222 (313), 2018)"
+    "arXiv:1703.09692 (Comput.Phys.Commun. 222 (313), 2018)",
+    "arXiv:1502.06595 (Comput.Phys.Commun. 196 (470), 2015)"
   ],
   "Records": [
     {
-      "reference": "arXiv:0712.1851 (JHEP 02 (002), 2008)",
-      "authors": "Ellis, R.Keith, Zanderighi, Giulia",
-      "description": "Divergent one-loop box I_4^D(0,0,m^2,p_4^2;s12,s23;0,0,0,m^2) with one massive internal line and p_1^2=p_2^2=0, p_3^2=m^2. Contains 3/(2*eps^2) pole. Result from Beenakker et al. (2003).",
+      "reference": "arXiv:1502.06595 (Comput.Phys.Commun. 196 (470), 2015)",
+      "authors": "Borowka, S., Heinrich, G., Jones, S.P., Kerner, M., Schlenk, J., Zirke, T.",
+      "description": "One-loop four-point box with one off-shell leg ($p_1$) and one massive propagator. Demo 1_box_1L of SecDec-3.0; numerical evaluation at two kinematic points specified in kinem.input. Massless propagators and light-like legs are dashed in Fig. 7. Total runtime 41 s.",
       "epsOrders": "0",
-      "familyName": "Box_7",
-      "method": "direct_integration",
-      "tools": [],
+      "familyName": "1_box_1L",
+      "method": "sector_decomposition",
+      "tools": [
+        "SecDec"
+      ],
       "ancillaryFiles": false,
-      "doi": "10.1088/1126-6708/2008/02/002",
-      "texkey": "Ellis:2007qk",
-      "masterCount": 1,
+      "doi": "10.1016/j.cpc.2015.05.022",
+      "texkey": "Borowka:2015mxa",
+      "masterCount": 0,
       "dimScheme": "d=4-2*eps",
-      "computationLevel": "full",
-      "location": "Sec. 3.2.2, Sec. 4.4.7",
-      "recordId": "bx_d9a76349d070",
-      "verified": false,
-      "verifiedAt": ""
-    },
-    {
-      "reference": "arXiv:0712.1851 (JHEP 02 (002), 2008)",
-      "authors": "Ellis, R.Keith, Zanderighi, Giulia",
-      "description": "Divergent one-loop box I_4^D(0,p_2^2,p_3^2,m^2;s12,s23;0,0,0,m^2) with one massive internal line, p_1^2=0 and p_4^2=m^2. Contains 1/(2*eps^2) pole. New result presented in this paper.",
-      "epsOrders": "0",
-      "familyName": "Box_9",
-      "method": "direct_integration",
-      "tools": [],
-      "ancillaryFiles": false,
-      "doi": "10.1088/1126-6708/2008/02/002",
-      "texkey": "Ellis:2007qk",
-      "masterCount": 1,
-      "dimScheme": "d=4-2*eps",
-      "computationLevel": "full",
-      "location": "Sec. 3.2.2, Sec. 4.4.9",
-      "recordId": "bx_80b2a8feb186",
+      "computationLevel": "numerical",
+      "location": "Section 5.1, Fig. 7",
+      "recordId": "bx_a858e5bfdeae",
       "verified": false,
       "verifiedAt": ""
     },
@@ -69,8 +52,6 @@
     }
   ],
   "Names": [
-    "Box_7",
-    "Box_9",
     "box1L"
   ],
   "Source": [

@@ -2,10 +2,12 @@
   "CNickelIndex": "111||:123||",
   "MassScales": 3,
   "FunctionClass": "unknown",
-  "EpsilonOrder": "",
+  "EpsilonOrder": "all",
   "References": [
     "arXiv:2504.02573",
-    "arXiv:2409.01313 (PoS LL2024 (025), 2024)"
+    "arXiv:2409.01313 (PoS LL2024 (025), 2024)",
+    "arXiv:2512.13794",
+    "Nucl. Phys. B397 (1993) 123–142"
   ],
   "Records": [
     {
@@ -60,14 +62,47 @@
       "recordId": "bx_562a9a069921",
       "verified": false,
       "verifiedAt": ""
+    },
+    {
+      "reference": "arXiv:2512.13794",
+      "authors": "Bargiela, Piotr, Frellesvig, Hjalte, Marzucca, Robin, Morales, Roger, Seefeld, Florian, Wilhelm, Matthias, Yang, Tong-Zhi",
+      "description": "$I^{**}_{1,1,1}$ two-loop topology with three internal paths of lengths a=1, b=1, c=1 (neither $v_L$ nor $v_R$ carries an external leg); 0-point integral, planar. Geometry: 0 ISPs; algebraic leading singularity; dlog form (§3.4 zero-ISPs). All internal and external masses are nonzero and different. The geometry is that of the maximal cut.",
+      "epsOrders": "",
+      "familyName": "I^{**}_{1,1,1}",
+      "method": "maximal_cut, Baikov",
+      "tools": [],
+      "ancillaryFiles": false,
+      "doi": "",
+      "texkey": "Bargiela:2025vwl",
+      "masterCount": 0,
+      "dimScheme": "d=4-2*eps",
+      "computationLevel": "topology",
+      "location": "§3.4 'Integrals with zero ISPs'",
+      "recordId": "bx_eb7c7a5c4329",
+      "verified": false,
+      "verifiedAt": ""
+    },
+    {
+      "epsOrders": "all",
+      "reference": "Nucl. Phys. B397 (1993) 123–142",
+      "authors": "Andrei I. Davydychev, J.B. Tausk",
+      "description": "",
+      "recordId": "1504704423.mjqN",
+      "verified": false,
+      "verifiedAt": "",
+      "ancillaryFiles": false,
+      "texkey": "Davydychev:1992mt",
+      "doi": "10.1016/0550-3213(93)90338-P"
     }
   ],
   "Names": [
     "two-loop vacuum triangle",
-    "Two-loop vacuum tadpole with raised propagator powers (unequal masses)"
+    "Two-loop vacuum tadpole with raised propagator powers (unequal masses)",
+    "$I^{**}_{1,1,1}$"
   ],
   "Source": [
-    "arXiv"
+    "arXiv",
+    "Loopedia"
   ],
   "Loops": 2,
   "NumPropagators": 3,

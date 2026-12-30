@@ -2,7 +2,7 @@
   "CNickelIndex": "e111|e|:1234|1|",
   "MassScales": 4,
   "FunctionClass": "elliptic",
-  "EpsilonOrder": "",
+  "EpsilonOrder": "all",
   "References": [
     "arXiv:1712.07095 (Phys.Rev.D 97 (), 2018)",
     "arXiv:2401.09908 (Lett.Math.Phys. 114 (89), 2024)",
@@ -47,7 +47,10 @@
     "arXiv:2208.14693",
     "arXiv:2512.07727",
     "arXiv:2309.04592 (PoS RADCOR2023 (033), 2024)",
-    "arXiv:1907.01251"
+    "arXiv:1907.01251",
+    "arXiv:1204.0694 (Eur.Phys.J.C 72 (2085), 2012)",
+    "arXiv:2512.13794",
+    "Closed expressions for specific massive multiloop selfenergy integrals, Z. Phys. C63 (1994) 227–234"
   ],
   "Records": [
     {
@@ -670,8 +673,8 @@
     {
       "reference": "arXiv:1112.4360 (Commun.Num.Theor.Phys. 6 (203), 2012)",
       "authors": "Müller-Stach, Stefan, Weinzierl, Stefan, Zayadeh, Raphael",
-      "description": "Two-loop sunrise self-energy with three arbitrary masses in $D=2$. Second-order Picard-Fuchs DE derived via variation of mixed Hodge structure. The fibre is the complement of an elliptic curve defined by the second Symanzik polynomial. Four master integrals.",
-      "epsOrders": "",
+      "description": "A Picard–Fuchs differential equation is derived for the two-loop sunrise integral with three arbitrary masses in D = 2 dimensions. The equation was later solved in arXiv:1302.7004 and arXiv:1405.5640. The method by which the differential equation was obtained was generalized in arXiv:1212.4389. Two-loop sunrise self-energy with three arbitrary masses in $D=2$. Second-order Picard-Fuchs DE derived via variation of mixed Hodge structure. The fibre is the complement of an elliptic curve defined by the second Symanzik polynomial. Four master integrals.",
+      "epsOrders": "0",
       "familyName": "sunrise_3mass",
       "method": "DE, IBP",
       "tools": [],
@@ -682,14 +685,14 @@
       "dimScheme": "d=2",
       "computationLevel": "DE_only",
       "location": "Eq.(1)-(3), Eq.(41)",
-      "recordId": "bx_caee38285e83",
+      "recordId": "1501611166.Vp9t",
       "verified": true,
       "verifiedAt": "auto-loopedia"
     },
     {
       "reference": "arXiv:1504.03255 (J.Math.Phys. 56 (), 2015)",
       "authors": "Adams, Luise, Bogner, Christian, Weinzierl, Stefan",
-      "description": "Two-loop sunrise with three unequal masses in $d=4-2\\varepsilon$. Finite part expressed via dimensional-shift from $d=2-2\\varepsilon$ in terms of elliptic Clausen/Glaisher functions. Mixed weights 3 and 4.",
+      "description": "The two-loop sunrise integral with three arbitrary masses is computed near 4 dimensions in the Euclidean region. The result is given in terms of an elliptic generalization of polylogarithms. Two-loop sunrise with three unequal masses in $d=4-2\\varepsilon$. Finite part expressed via dimensional-shift from $d=2-2\\varepsilon$ in terms of elliptic Clausen/Glaisher functions. Mixed weights 3 and 4.",
       "epsOrders": "0",
       "familyName": "sunrise",
       "method": "DE, direct_integration",
@@ -703,15 +706,15 @@
       "dimScheme": "d=4-2*eps",
       "computationLevel": "full",
       "location": "Eq.(1), Section 2",
-      "recordId": "bx_f7b73347f131",
+      "recordId": "1501610276.YLKm",
       "verified": true,
       "verifiedAt": "auto-loopedia"
     },
     {
       "reference": "arXiv:1601.08181 (Adv.Theor.Math.Phys. 21 (1373), 2017)",
       "authors": "Bloch, Spencer, Kerr, Matt, Vanhove, Pierre",
-      "description": "Two-loop sunset with three arbitrary internal masses in exactly $d=2$ spacetime dimensions. The integral is finite in $d=2$ (no epsilon expansion) and is expressed as a sum of elliptic dilogarithms via the regulator of a motivic cohomology class on the sunset open elliptic curve family. Part II proves a strong form of local mirror symmetry connecting this to the local Gromov-Witten prepotential of the del Pezzo surface of degree 6.",
-      "epsOrders": "",
+      "description": "The two-loop sunrise integral with three arbitrary masses is computed in D = 2 dimensions using elliptic dilogarithms. A Calabi-Yau 3-fold associated to the underlying elliptic curve is discussed. Two-loop sunset with three arbitrary internal masses in exactly $d=2$ spacetime dimensions. The integral is finite in $d=2$ (no epsilon expansion) and is expressed as a sum of elliptic dilogarithms via the regulator of a motivic cohomology class on the sunset open elliptic curve family. Part II proves a strong form of local mirror symmetry connecting this to the local Gromov-Witten prepotential of the del Pezzo surface of degree 6.",
+      "epsOrders": "0",
       "familyName": "sunset / sunrise",
       "method": "elliptic dilogarithm, mirror symmetry",
       "tools": [
@@ -724,7 +727,7 @@
       "dimScheme": "d=2",
       "computationLevel": "full",
       "location": "Sections 2-5",
-      "recordId": "bx_5f103a9803ac",
+      "recordId": "1501613786.yMaN",
       "verified": true,
       "verifiedAt": "auto-loopedia"
     },
@@ -750,8 +753,8 @@
     {
       "reference": "arXiv:hep-ph/0501132 (Comput.Phys.Commun. 174 (133), 2006)",
       "authors": "Martin, Stephen P., Robertson, David G.",
-      "description": "Two-loop sunrise self-energy integral with three massive propagators in $d=4-2\\varepsilon$. Denoted $S(x,y,z)$ in the TSIL basis. Symmetric under permutations of $x,y,z$.",
-      "epsOrders": "0",
+      "description": "TSIL (Two-loop Self-energy Integral Library) can be obtained from https://www.niu.edu/spmartin/TSIL/ or http://faculty.otterbein.edu/DRobertson/TSIL/. Two-loop sunrise self-energy integral with three massive propagators in $d=4-2\\varepsilon$. Denoted $S(x,y,z)$ in the TSIL basis. Symmetric under permutations of $x,y,z$.",
+      "epsOrders": "-2,-1,0",
       "familyName": "S / two-loop sunrise",
       "method": "DE, direct_integration",
       "tools": [],
@@ -762,7 +765,7 @@
       "dimScheme": "d=4-2*eps",
       "computationLevel": "full",
       "location": "eq.(2.13)",
-      "recordId": "bx_998ffee29aec",
+      "recordId": "1561740094.yWm7",
       "verified": true,
       "verifiedAt": "auto-loopedia"
     },
@@ -801,8 +804,8 @@
     {
       "reference": "arXiv:hep-ph/9712209 (Phys.Lett.B 426 (95), 1998)",
       "authors": "Berends, Frits A., Davydychev, Andrei I., Ussyukina, N.I.",
-      "description": "The sunset (sunrise) two-loop self-energy diagram with three arbitrary internal masses $m_1, m_2, m_3$. Analytic results for the threshold value $s=(m_1+m_2+m_3)^2$ and pseudothreshold values $s=(m_1+m_2-m_3)^2$ (plus permutations) are obtained through $\\mathcal{O}(\\varepsilon^0)$ in terms of dilogarithms $\\operatorname{Li}_2$ of ratios of masses. The unsubtracted results including $1/\\varepsilon^2$ and $1/\\varepsilon$ UV poles are presented.",
-      "epsOrders": "0",
+      "description": "The following special values of q2 are covered: the threshold, q2 = (m1+m2+m3)2, and the pseudothresholds, q2 = (-m1+m2+m3)2, q2 = (m1-m2+m3)2, q2 = (m1+m2-m3)2. Analytic results for the threshold and pseudothreshold values of the sunset diagram with arbitrary masses m1, m2, and m3 are obtained in terms of dilogarithms of ratios of the masses. The sunset (sunrise) two-loop self-energy diagram with three arbitrary internal masses $m_1, m_2, m_3$. Analytic results for the threshold value $s=(m_1+m_2+m_3)^2$ and pseudothreshold values $s=(m_1+m_2-m_3)^2$ (plus permutations) are obtained through $\\mathcal{O}(\\varepsilon^0)$ in terms of dilogarithms $\\operatorname{Li}_2$ of ratios of masses. The unsubtracted results including $1/\\varepsilon^2$ and $1/\\varepsilon$ UV poles are presented.",
+      "epsOrders": "-2,-1,0",
       "familyName": "sunrise",
       "method": "direct_integration, dispersion",
       "tools": [],
@@ -813,7 +816,7 @@
       "dimScheme": "d=4-2*eps",
       "computationLevel": "full",
       "location": "Eq. (1) definition; eqs. (14)-(18) pseudothreshold; eqs. (22)-(28) threshold; eqs. (29)-(34) special cases",
-      "recordId": "bx_849d2622678a",
+      "recordId": "1503687062.QMtY",
       "verified": true,
       "verifiedAt": "auto-loopedia"
     },
@@ -1093,6 +1096,56 @@
       "recordId": "bx_725870e61d67",
       "verified": true,
       "verifiedAt": "auto-loopedia"
+    },
+    {
+      "reference": "arXiv:1204.0694 (Eur.Phys.J.C 72 (2085), 2012)",
+      "authors": "Groote, S., Korner, J.G., Pivovarov, A.A.",
+      "description": "Two-loop sunrise self-energy with three internal masses m1, m2, m3 in D=2 Euclidean space-time, evaluated via configuration-space representation S(1,1,1) = (1/(2pi)^2) int_0^infty J_0(p x) K_0(m1 x) K_0(m2 x) K_0(m3 x) x dx (Eq. S111). The paper numerically tests the second-order differential equation of Laporta-Remiddi for the equal-mass case (Eq. remiddi2, simplified in D=2 to Eq. remiddi22) at precision ~10^{-8}, and the Mueller-Stach-Weinzierl-Zayadeh DE for arbitrary masses (Section 5, with explicit polynomial coefficients p_0(t), p_1(t), p_2(t), p_3(t) and symmetric-monomial M_{lambda1 lambda2 lambda3} structure) at precision ~10^{-4}. Two typos in the c(t,m1,m2,m3) coefficients of the preprint MullerStach:2011ru were identified and corrected.",
+      "epsOrders": "",
+      "familyName": "3-mass 2-loop sunrise",
+      "method": "direct_integration, DE",
+      "tools": [],
+      "ancillaryFiles": false,
+      "doi": "10.1140/epjc/s10052-012-2085-z",
+      "texkey": "Groote:2012pa",
+      "masterCount": 0,
+      "dimScheme": "d=2",
+      "computationLevel": "full",
+      "location": "Sections 4-5, Eq. (S111) for S(1,1,1); equal-mass DE Eqs. (remiddi2)-(remiddi22); arbitrary-mass DE coefficients p_0..p_3 in Section 5",
+      "recordId": "bx_3d32911f1056",
+      "verified": false,
+      "verifiedAt": ""
+    },
+    {
+      "reference": "arXiv:2512.13794",
+      "authors": "Bargiela, Piotr, Frellesvig, Hjalte, Marzucca, Robin, Morales, Roger, Seefeld, Florian, Wilhelm, Matthias, Yang, Tong-Zhi",
+      "description": "$I_{1,1,1}$ two-loop topology with three internal paths of lengths a=1, b=1, c=1 (both $v_L$ and $v_R$ carry an external leg); 2-point integral, planar. Geometry: 1 ISP; max cut ∫dz/(√Q_2(z)·√P_2(z)); elliptic curve (§3.4 Type 1.3). All internal and external masses are nonzero and different. The geometry is that of the maximal cut.",
+      "epsOrders": "",
+      "familyName": "I_{1,1,1}",
+      "method": "maximal_cut, Baikov",
+      "tools": [],
+      "ancillaryFiles": false,
+      "doi": "",
+      "texkey": "Bargiela:2025vwl",
+      "masterCount": 0,
+      "dimScheme": "d=4-2*eps",
+      "computationLevel": "topology",
+      "location": "§3.4 Type 1.3",
+      "recordId": "bx_833f56fd4292",
+      "verified": false,
+      "verifiedAt": ""
+    },
+    {
+      "epsOrders": "all",
+      "reference": "Closed expressions for specific massive multiloop selfenergy integrals, Z. Phys. C63 (1994) 227–234",
+      "authors": "F.A. Berends, M. Böhm, M. Buza, R. Scharf",
+      "description": "The two-loop sunrise integral with three arbitrary masses is computed as a function of space-time dimension D. The result is a linear combination of Lauricella functions of type C.",
+      "recordId": "1501195102.h4Cm",
+      "verified": false,
+      "verifiedAt": "",
+      "ancillaryFiles": false,
+      "texkey": "Berends:1993ee",
+      "doi": "10.1007/BF01411014"
     }
   ],
   "Names": [
@@ -1120,7 +1173,8 @@
     "2-loop sunset self-energy (3-mass)",
     "2-loop sunset with generic masses in D=2",
     "three-mass sunrise in D=2-2eps (elliptic)",
-    "2-loop banana / sunrise (generic masses)"
+    "2-loop banana / sunrise (generic masses)",
+    "$I_{1,1,1}$"
   ],
   "Source": [
     "arXiv",

@@ -1,41 +1,33 @@
 {
     "CNickelIndex": "123|e4|e4|e5|5|e|:000|00|00|10|0|1|",
     "MassScales": 3,
-    "FunctionClass": "unknown",
+    "FunctionClass": "MPL",
     "EpsilonOrder": "",
     "References": [
-        "arXiv:2512.05923"
+        "arXiv:1404.4853"
     ],
     "Records": [
         {
-            "reference": "arXiv:2512.05923",
-            "authors": "Liu, Junhan W., Mitov, Alexander",
-            "description": "Two-loop non-planar topology for off-shell di-boson production with two massless and two massive external legs. Used as a benchmark for the triangular IBP algorithm. Propagator definitions deferred to arXiv:1805.09182.",
-            "epsOrders": "",
-            "familyName": "massless 2-loop 4-point non-planar off-shell di-boson",
-            "method": "IBP",
-            "tools": [
-                "Kira",
-                "NeatIBP",
-                "Fermat"
-            ],
-            "ancillaryFiles": false,
-            "doi": "",
-            "texkey": "Liu:2025udl",
-            "masterCount": 0,
-            "dimScheme": "d=D",
-            "computationLevel": "IBP_only",
-            "location": "Fig. 3 (left), Section 5",
-            "recordId": "bx_144746029624",
-            "verified": false,
-            "verifiedAt": ""
+            "epsOrders": "0,1,2,3,4",
+            "reference": "arXiv:1404.4853",
+            "authors": "Thomas Gehrmann, Andreas von Manteuffel, Lorenzo Tancredi, Erich Weihs",
+            "description": "The authors compute the full set of massless two-loop four-point functions with two off-shell legs with the same invariant mass relevant for diboson production at hadron colliders ($q\\bar{q} \\to VV$ and $gg \\to VV$). The $\\varepsilon$ expansion is given in terms of multiple polylogarithms of uniform weight through to weight four. Results for physical scattering kinematics are optimized for numerical evaluations using $\\operatorname{Li}_{2,2}$, $\\operatorname{Li}_n$ and $\\log$ functions. In addition, expansions are provided at the production threshold and in the small mass limit.",
+            "masterCount": 3,
+            "recordId": "1503427764.fWOr",
+            "verified": true,
+            "verifiedAt": "auto-loopedia"
         }
     ],
     "Names": [
-        "massless 2-loop 4-point non-planar off-shell di-boson"
+        "2-mass non-planar box-pentagon (a)",
+        "2-mass non-planar double box",
+        "two-mass non-planar double box",
+        "Non-planar double box",
+        "Crossed double box"
     ],
     "Source": [
-        "arXiv"
+        "arXiv",
+        "Loopedia"
     ],
     "Loops": 2,
     "NumPropagators": 7,
@@ -59,8 +51,7 @@
         "L2"
     ],
     "Subsectors": [
-        "123|e4|e4|e4||:000|00|00|10||",
-        "123|e4|e4|e4|e|:000|00|00|10|1|"
+        "123|e4|e4|e4||:000|00|00|10||"
     ],
     "ParentSectors": []
 }

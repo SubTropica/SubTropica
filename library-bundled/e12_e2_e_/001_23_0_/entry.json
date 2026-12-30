@@ -1,0 +1,67 @@
+{
+  "CNickelIndex": "e12|e2|e|:001|23|0|",
+  "MassScales": 3,
+  "FunctionClass": "MPL",
+  "EpsilonOrder": "0",
+  "References": [
+    "arXiv:2306.11718"
+  ],
+  "Records": [
+    {
+      "reference": "arXiv:2306.11718",
+      "authors": [
+        {
+          "full_name": "Bera, Souvik",
+          "inspire_id": 1969293
+        }
+      ],
+      "description": "One-loop three-point function $I_3^D(\\nu_1, \\nu_2, \\nu_3; Q_1^2, 0, 0, M_1^2, M_2^2, 0)$ with two massive internal lines (masses $M_1, M_2$), one massless internal line, one off-shell external leg of virtuality $Q_1^2$ and two on-shell massless external legs. Evaluated with unit propagator powers ($\\nu_i = 1$) in $D = 4 - 2\\varepsilon$. Expressed as sum of a Kampe de Feriet $S_1$ function and a Horn $H_2$ function (region IIIb representation), epsilon-expanded using MultiHypExp to obtain series coefficients as multiple polylogarithms / classical $\\operatorname{Li}_{1,1}$. Used to validate agreement between the IIIb and IIb analytic continuations of Anastasiou-Ellis-Gehrmann-Melrose.",
+      "epsOrders": "0",
+      "familyName": "one-loop triangle with two massive propagators and one off-shell leg (I_3^D)",
+      "method": "NDIM, hypergeometric representation, series expansion via differential equations, canonical form",
+      "tools": [
+        "MultiHypExp",
+        "Mathematica"
+      ],
+      "ancillaryFiles": true,
+      "doi": "",
+      "texkey": "",
+      "masterCount": 0,
+      "dimScheme": "d=4-2*eps",
+      "computationLevel": "full",
+      "location": "Section 5 (Application to the Feynman integrals), Eqs. (5.1)-(5.8)",
+      "recordId": "bx_b5a44dd111a9",
+      "verified": true,
+      "verifiedAt": "auto-loopedia"
+    }
+  ],
+  "Names": [
+    "one-loop triangle with two massive propagators and one off-shell leg (I_3^D)"
+  ],
+  "Source": [
+    "arXiv"
+  ],
+  "Loops": 1,
+  "NumPropagators": 3,
+  "Results": [],
+  "edges": "{{{1, 2}, 0}, {{1, 3}, m[1]}, {{2, 3}, m[2]}}",
+  "nodes": "{{1, 0}, {2, M}, {3, 0}}",
+  "CanonicalName": "Triangle, 2 massive propagators (2 distinct masses)",
+  "MassConfig": {
+    "numEdges": 3,
+    "numMassiveEdges": 2,
+    "numMasslessEdges": 1,
+    "distinctInternalMasses": 2,
+    "internalMassLabels": [
+      "m[1]",
+      "m[2]"
+    ],
+    "edgeMassPattern": "012",
+    "numExtLegs": 3,
+    "numOnshellMassiveExtLegs": 1,
+    "numMasslessExtLegs": 2,
+    "extLegSignature": "0M0"
+  },
+  "Subsectors": [],
+  "ParentSectors": []
+}

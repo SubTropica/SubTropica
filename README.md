@@ -50,13 +50,13 @@ The library currently contains:
 
 |                         |       |
 | :---------------------- | ----: |
-| **Topologies**          | 504 |
-| **Mass configurations** | 1,107 |
-| **Literature records**  | 1,953 |
+| **Topologies**          | 508 |
+| **Mass configurations** | 1,122 |
+| **Literature records**  | 1,830 |
 | **Papers scanned**      | 1,298 |
 | **Computed results**    | 417 |
-| **Singularity analyses** | 415 |
-| **Proposed alphabets**  | 404 |
+| **Singularity analyses** | 403 |
+| **Proposed alphabets**  | 392 |
 
 The full library ships with the package under `library-bundled/` and is compiled into `ui/library.json` for the web interface.
 

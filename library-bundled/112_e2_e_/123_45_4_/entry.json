@@ -7,28 +7,10 @@
     "arXiv:hep-ph/9409388",
     "arXiv:2208.14693",
     "arXiv:2601.17381 (doi: 10.57377/0002002705)",
-    "arXiv:hep-ph/0501132 (Comput.Phys.Commun. 174 (133), 2006)"
+    "arXiv:hep-ph/0501132 (Comput.Phys.Commun. 174 (133), 2006)",
+    "arXiv:2512.13794"
   ],
   "Records": [
-    {
-      "reference": "arXiv:hep-ph/9409388 (Nucl.Phys.B 434 (383), 1995)",
-      "authors": "Bauberger, S., Berends, Frits A., Bohm, M., Buza, M.",
-      "description": "Two-loop self-energy diagram with four massive propagators containing a one-loop bubble subdiagram (propagators 3,4) inserted on an internal line. Small $p^2$ result as quartic generalized hypergeometric series in $D$ dimensions, large $p^2$ via Mellin-Barnes. Imaginary part via complete elliptic integrals in $D=4$. One-dimensional dispersion integral representation derived.",
-      "epsOrders": "0",
-      "familyName": "T_1234 / T_11234",
-      "method": "Mellin-Barnes, dispersion, direct_integration",
-      "tools": [],
-      "ancillaryFiles": false,
-      "doi": "10.1016/0550-3213(94)00475-T",
-      "texkey": "Bauberger:1994by",
-      "masterCount": 0,
-      "dimScheme": "d=4-2*eps",
-      "computationLevel": "full",
-      "location": "Eqs. (1)-(2), (14)-(28), (34)-(38), (45)-(47), Appendix, Figure 1",
-      "recordId": "bx_c75fb673a546",
-      "verified": true,
-      "verifiedAt": "auto-loopedia"
-    },
     {
       "reference": "arXiv:2208.14693",
       "authors": [
@@ -75,23 +57,56 @@
       "verifiedAt": "auto-loopedia"
     },
     {
+      "epsOrders": "-2,-1,0",
+      "reference": "arXiv:hep-ph/9409388 (Nucl.Phys.B 434 (383), 1995)",
+      "authors": "S. Bauberger, F.A. Berends, M. Böhm, M. Buza",
+      "recordId": "1504704765.fVBz",
+      "verified": true,
+      "verifiedAt": "auto-loopedia",
+      "familyName": "T_1234 / T_11234",
+      "method": "Mellin-Barnes, dispersion, direct_integration",
+      "doi": "10.1016/0550-3213(94)00475-T",
+      "texkey": "Bauberger:1994by",
+      "dimScheme": "d=4-2*eps",
+      "computationLevel": "full",
+      "location": "Eqs. (1)-(2), (14)-(28), (34)-(38), (45)-(47), Appendix, Figure 1",
+      "description": "Two-loop self-energy diagram with four massive propagators containing a one-loop bubble subdiagram (propagators 3,4) inserted on an internal line. Small $p^2$ result as quartic generalized hypergeometric series in $D$ dimensions, large $p^2$ via Mellin-Barnes. Imaginary part via complete elliptic integrals in $D=4$. One-dimensional dispersion integral representation derived."
+    },
+    {
+      "epsOrders": "-2,-1,0",
       "reference": "arXiv:hep-ph/0501132 (Comput.Phys.Commun. 174 (133), 2006)",
-      "authors": "Martin, Stephen P., Robertson, David G.",
-      "description": "Two-loop self-energy integral with four propagators forming a bubble-triangle topology in $d=4-2\\varepsilon$. Denoted $U(x,y,z,u)$ in the TSIL basis. The triangle connects three vertices with a doubled edge between two of them, creating the second loop. Symmetric under $z \\leftrightarrow u$.",
-      "epsOrders": "0",
+      "authors": "Stephen P. Martin and David G. Robertson",
+      "description": "TSIL (Two-loop Self-energy Integral Library) can be obtained from https://www.niu.edu/spmartin/TSIL/ or http://faculty.otterbein.edu/DRobertson/TSIL/. Two-loop self-energy integral with four propagators forming a bubble-triangle topology in $d=4-2\\varepsilon$. Denoted $U(x,y,z,u)$ in the TSIL basis. The triangle connects three vertices with a doubled edge between two of them, creating the second loop. Symmetric under $z \\leftrightarrow u$.",
+      "recordId": "1561739927.4LOU",
+      "verified": true,
+      "verifiedAt": "auto-loopedia",
       "familyName": "two-loop bubble-triangle",
       "method": "DE, direct_integration",
-      "tools": [],
-      "ancillaryFiles": false,
       "doi": "10.1016/j.cpc.2005.08.005",
       "texkey": "Martin:2005qm",
       "masterCount": 1,
       "dimScheme": "d=4-2*eps",
       "computationLevel": "full",
-      "location": "eq.(2.16)",
-      "recordId": "bx_741af99d0e47",
-      "verified": true,
-      "verifiedAt": "auto-loopedia"
+      "location": "eq.(2.16)"
+    },
+    {
+      "reference": "arXiv:2512.13794",
+      "authors": "Bargiela, Piotr, Frellesvig, Hjalte, Marzucca, Robin, Morales, Roger, Seefeld, Florian, Wilhelm, Matthias, Yang, Tong-Zhi",
+      "description": "$I^{*}_{2,1,1}$ two-loop topology with three internal paths of lengths a=2, b=1, c=1 (one of $v_L$, $v_R$ carries an external leg); 2-point integral, planar. Geometry: 0 ISPs; algebraic leading singularity; dlog form (§3.4 zero-ISPs). All internal and external masses are nonzero and different. The geometry is that of the maximal cut.",
+      "epsOrders": "",
+      "familyName": "I^{*}_{2,1,1}",
+      "method": "maximal_cut, Baikov",
+      "tools": [],
+      "ancillaryFiles": false,
+      "doi": "",
+      "texkey": "Bargiela:2025vwl",
+      "masterCount": 0,
+      "dimScheme": "d=4-2*eps",
+      "computationLevel": "topology",
+      "location": "§3.4 'Integrals with zero ISPs'",
+      "recordId": "bx_35d6b34dec97",
+      "verified": false,
+      "verifiedAt": ""
     }
   ],
   "Names": [
@@ -100,7 +115,12 @@
     "$T_{1234}$",
     "2-loop propagator",
     "2-loop 2-point 4-propagator benchmark family with auxiliary-vector numerators",
-    "2-loop self-energy triangle with bubble (4-mass)"
+    "2-loop self-energy triangle with bubble (4-mass)",
+    "Dunce cap",
+    "General ice cream cone",
+    "Ice cream cone",
+    "Unequal-mass ice cream cone",
+    "$I^{*}_{2,1,1}$"
   ],
   "Source": [
     "arXiv",

@@ -1,11 +1,15 @@
 {
 	"CNickelIndex": "e112|e2|e|:1234|56|7|",
 	"MassScales": 8,
-	"FunctionClass": "",
+	"FunctionClass": "unknown",
 	"EpsilonOrder": "",
 	"References": [
 		"arXiv:2311.14669 (Phys.Rev.Lett. 132 (101601), 2024)",
-		"arXiv:2311.16219 (Comput.Phys.Commun. 303 (109278), 2024)"
+		"arXiv:2311.16219 (Comput.Phys.Commun. 303 (109278), 2024)",
+		"arXiv:2401.09908, Lett.Math.Phys. 114 (89), 2024",
+		"arXiv:2209.10962 (Lett.Math.Phys. 113 (37), 2023)",
+		"arXiv:2302.14840",
+		"arXiv:2512.13794"
 	],
 	"Records": [
 		{
@@ -17,26 +21,109 @@
 			"verified": false
 		},
 		{
-			"reference": "arXiv:2311.14669 (Phys.Rev.Lett. 132 (101601), 2024)",
-			"authors": "Fevola, C., Mizera, S., Telen, S.",
-			"description": "Landau singularities of the parachute with generic internal, equal external masses, computed via principal Landau determinants.",
-			"familyName": "PLD: par",
-			"structural": {
-				"corrections": [
-					{
-						"date": "2026-06-10",
-						"action": "recanonicalized",
-						"from": "e112|e2|e|:1234|15|6|",
-						"note": "v1.2.3 release curation: re-keyed from non-canonical home"
-					}
-				]
-			},
-			"recordId": "bf_a852c5c4191d",
-			"verified": false
+			"ancillaryPaths": [
+				"Worksheets/IceCream-Epsilon.ipynb"
+			],
+			"dimScheme": "d=2-2*eps",
+			"recordId": "bf_6497773c1b3b",
+			"familyName": "2L ice-cream cone",
+			"verified": false,
+			"verifiedAt": "",
+			"authors": "de la Cruz, Leonardo, Vanhove, Pierre",
+			"texkey": "delaCruz:2024xit",
+			"computationLevel": "DE_only",
+			"masterCount": 0,
+			"location": "Section 5.4, Eqs. (5.58)-(5.100)",
+			"method": [],
+			"reference": "arXiv:2401.09908, Lett.Math.Phys. 114 (89), 2024",
+			"ancillaryFiles": [],
+			"description": "Two-loop ice-cream cone (3-point) in $d=2-2\\varepsilon$. CY geometry for generic masses. Order 3-4 epsilon-deformed DE.",
+			"epsOrders": "all orders",
+			"tools": [
+				"FiniteFlow"
+			],
+			"doi": "10.1007/s11005-024-01832-w"
+		},
+		{
+			"reference": "arXiv:2209.10962 (Lett.Math.Phys. 113 (37), 2023)",
+			"authors": "Lairez, Pierre, Vanhove, Pierre",
+			"description": "Two-loop ice-cream cone (Dunce's cap) in $D=2$ with 4 generic masses. Picard-Fuchs operator is order 2 with only Liouvillian solutions, indicating a rational surface period.",
+			"epsOrders": "",
+			"familyName": "one-scoop ice-cream cone",
+			"method": "DE",
+			"tools": [],
+			"ancillaryFiles": true,
+			"doi": "10.1007/s11005-023-01661-3",
+			"texkey": "Lairez:2022zkj",
+			"masterCount": 0,
+			"dimScheme": "d=2",
+			"computationLevel": "DE_only",
+			"location": "Section 4.2",
+			"recordId": "bx_1c8a6db83949",
+			"verified": false,
+			"verifiedAt": ""
+		},
+		{
+			"reference": "arXiv:2302.14840",
+			"authors": [
+				{
+					"full_name": "Doran, Charles F.",
+					"inspire_id": 1011530
+				},
+				{
+					"full_name": "Harder, Andrew",
+					"inspire_id": 2276840
+				},
+				{
+					"full_name": "Vanhove, Pierre",
+					"inspire_id": 984979
+				},
+				{
+					"full_name": "Pichon-Pharabod, Eric",
+					"inspire_id": 2637284
+				}
+			],
+			"description": "The ice cream cone / one-scoop graph $(2,1,1)$: 3 vertices, 4 edges, $L=2$, 3 external legs. Two trivalent vertices joined by a single edge, a chain of length 2, and a single edge. Graph polynomials $U_{(2,1,1)}, V_{(2,1,1);D}$ given in e:UVF112. In $D=2$ the cohomology $H^2(X_{(2,1,1);2};\\mathbb{Q})$ is pure Tate of rank 4; the variation of mixed Hodge structure on the pencil is built from two order-1 local systems coming from double covers of $\\mathbb{P}^1 = $ pairs of copies of the massive one-loop bubble $L_{(1,1);2}$. The order-2 Liouvillian Picard-Fuchs operator $L_{(2,1,1);2}$ equals the direct sum of these two bubble operators up to an explicit scaling factor $\\sqrt{((m_1+m_2)^2 - t p_2^2)((m_1-m_2)^2 - t p_2^2)}$.",
+			"epsOrders": "",
+			"familyName": "two-loop ice cream cone (2,1,1)",
+			"method": "graph hypersurface, quadric fibration, variation of Hodge structure, Picard-Fuchs, Griffiths-Dwork",
+			"tools": [
+				"SageMath"
+			],
+			"ancillaryFiles": true,
+			"doi": "",
+			"texkey": "",
+			"masterCount": 2,
+			"dimScheme": "d=2",
+			"computationLevel": "full",
+			"location": "Section sec:icecream; Figure fig:icecream; eq. e:UVF112",
+			"recordId": "bx_da9a8f8e0fca",
+			"verified": false,
+			"verifiedAt": ""
+		},
+		{
+			"reference": "arXiv:2512.13794",
+			"authors": "Bargiela, Piotr, Frellesvig, Hjalte, Marzucca, Robin, Morales, Roger, Seefeld, Florian, Wilhelm, Matthias, Yang, Tong-Zhi",
+			"description": "$I_{2,1,1}$ two-loop topology with three internal paths of lengths a=2, b=1, c=1 (both $v_L$ and $v_R$ carry an external leg); 3-point integral, planar. Geometry: 1 ISP; max cut ∫dz/√P_2(z); algebraic, dlog (§3.4 Type 1.1). All internal and external masses are nonzero and different. The geometry is that of the maximal cut.",
+			"epsOrders": "",
+			"familyName": "I_{2,1,1}",
+			"method": "maximal_cut, Baikov",
+			"tools": [],
+			"ancillaryFiles": false,
+			"doi": "",
+			"texkey": "Bargiela:2025vwl",
+			"masterCount": 0,
+			"dimScheme": "d=4-2*eps",
+			"computationLevel": "topology",
+			"location": "§3.4 Type 1.1",
+			"recordId": "bx_4558f6985744",
+			"verified": false,
+			"verifiedAt": ""
 		}
 	],
 	"Names": [
-		"Sunrise triangle, 4-mass propagators, 3 distinct external masses"
+		"Sunrise triangle, 4-mass propagators, 3 distinct external masses",
+		"$I_{2,1,1}$"
 	],
 	"Source": "PLD",
 	"Loops": 2,

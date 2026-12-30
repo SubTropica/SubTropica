@@ -1,0 +1,64 @@
+{
+  "CNickelIndex": "123|24|e|e4|e|:101|02|0|31|0|",
+  "MassScales": 3,
+  "FunctionClass": "MPL",
+  "EpsilonOrder": "4",
+  "References": [
+    "arXiv:1904.00382 (JHEP 05 (185), 2019)"
+  ],
+  "Records": [
+    {
+      "reference": "arXiv:1904.00382 (JHEP 05 (185), 2019)",
+      "authors": "Chaubey, Ekta, Weinzierl, Stefan",
+      "description": "Two-loop vertex topology D for mixed QCD-EW corrections to $H \\to b\\bar{b}$ via Htt coupling. W boson on external leg.",
+      "epsOrders": "4",
+      "familyName": "D / top-W external leg vertex",
+      "method": "IBP, DE",
+      "tools": [
+        "Reduze",
+        "Kira",
+        "FIRE",
+        "LiteRed"
+      ],
+      "ancillaryFiles": true,
+      "doi": "10.1007/JHEP05(2019)185",
+      "texkey": "Chaubey:2019lum",
+      "masterCount": 14,
+      "dimScheme": "d=4-2*eps",
+      "computationLevel": "full",
+      "location": "Fig. 2, Topology D",
+      "recordId": "bx_e4c46aa55328",
+      "verified": false,
+      "verifiedAt": ""
+    }
+  ],
+  "Names": [
+    "D / top-W external leg vertex"
+  ],
+  "Source": [
+    "arXiv"
+  ],
+  "Loops": 2,
+  "NumPropagators": 6,
+  "Results": [],
+  "edges": "{{{1, 2}, m[1]}, {{1, 3}, 0}, {{1, 4}, m[1]}, {{2, 3}, 0}, {{2, 5}, m[2]}, {{4, 5}, m[1]}}",
+  "nodes": "{{3, 0}, {4, M}, {5, 0}}",
+  "CanonicalName": "Triangle-box, 4 massive propagators (2 distinct masses)",
+  "MassConfig": {
+    "numEdges": 6,
+    "numMassiveEdges": 4,
+    "numMasslessEdges": 2,
+    "distinctInternalMasses": 2,
+    "internalMassLabels": [
+      "m[1]",
+      "m[2]"
+    ],
+    "edgeMassPattern": "101021",
+    "numExtLegs": 3,
+    "numOnshellMassiveExtLegs": 1,
+    "numMasslessExtLegs": 2,
+    "extLegSignature": "0M0"
+  },
+  "Subsectors": [],
+  "ParentSectors": []
+}

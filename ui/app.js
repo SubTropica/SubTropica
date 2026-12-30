@@ -7,7 +7,7 @@
  *   - Full mode (Mathematica kernel): online + configuration + integration
  */
 
-import { Nickel, canonicalize, LEG, isConnected } from './nickel.js';
+import { Nickel, canonicalize, LEG, isConnected, splitMassString } from './nickel.js';
 import { renderNotebook } from './notebook/render.mjs';
 import { wlToNb } from './notebook/wl-to-nb.mjs';
 import { cleanTeX, cleanSymbolTeX, buildPmTeX } from './tex-clean.mjs';
@@ -5180,15 +5180,11 @@ function getCanvasMassArray(nickelList, nodeMap, edges, masses) {
 }
 
 /**
- * Parse a library config key (e.g. "n00|n|") into an array of label characters,
- * one per edge in Nickel traversal order (skipping '|' separators).
+ * Parse a library config key (e.g. "n00|n|", "123|45|67|89|1011|12|") into an
+ * array of labels, one per edge in Nickel traversal order.
  */
-function parseConfigColoring(configKey) {
-  const labels = [];
-  for (const ch of configKey) {
-    if (ch !== '|') labels.push(ch);
-  }
-  return labels;
+function parseConfigColoring(configKey, bare) {
+  return splitMassString(configKey, bare);
 }
 
 /**
@@ -5206,7 +5202,7 @@ function parseConfigColoring(configKey) {
  * Returns an array of label characters in JS canonical order.
  */
 function libraryConfigLabelsInJSOrder(libBare, configKey) {
-  const rawLabels = parseConfigColoring(configKey);
+  const rawLabels = parseConfigColoring(configKey, libBare);
   // Parse the library bare and walk it in the same position order as rawLabels
   const n = Nickel.fromString(libBare);
   const libNickelList = n.nickel;
@@ -5242,7 +5238,7 @@ function libraryConfigLabelsInJSOrder(libBare, configKey) {
     if (!pool[key]) pool[key] = [];
     pool[key].push(labelPerEdge[k]);
   }
-  for (const k in pool) pool[k].sort();  // default string sort
+  for (const k in pool) pool[k].sort((a, b) => (a - b) || (a < b ? -1 : a > b ? 1 : 0));
 
   const consumed = {};
   const out = [];
@@ -5344,7 +5340,7 @@ function generateThumbnail(topoNickel, configKey, options) {
   }
 
   // Assign mass colors from config coloring
-  const configLabels = configKey ? parseConfigColoring(configKey) : [];
+  const configLabels = configKey ? parseConfigColoring(configKey, nickelStr) : [];
   // Map config labels → visual mass indices.
   // Labels are aligned 1:1 with the FULL bare Nickel traversal, including
   // LEG positions ('e' in the bare ↔ leg mass digit in the color).
@@ -5624,7 +5620,7 @@ function generateThumbnail(topoNickel, configKey, options) {
     const mScales = new Set([...internalDigits, ...sharedDigits]);
     const bigMScales = externalOnlyDigits;
 
-    const SUB = ['\u2080','\u2081','\u2082','\u2083','\u2084','\u2085','\u2086','\u2087','\u2088','\u2089'];
+    const sub = n => String(n).replace(/\d/g, d => String.fromCharCode(0x2080 + +d));
     drawEdges.forEach(e => {
       if (e.mass > 0) {
         if (e.isLeg && externalOnlyDigits.has(e.mass)) {
@@ -5633,10 +5629,10 @@ function generateThumbnail(topoNickel, configKey, options) {
           // does, so M and p stay paired when the legs are relabeled (e.g. n-gon
           // entries drawn in cyclic order). Convention: M[i], i the display leg index.
           const _dispLeg = legOrder ? (legOrder[e.legIndex - 1] || e.legIndex) : e.legIndex;
-          e.massLabel = bigMScales.size === 1 ? 'M' : 'M' + (SUB[_dispLeg] || SUB[0]);
+          e.massLabel = bigMScales.size === 1 ? 'M' : 'M' + sub(_dispLeg);
         } else {
           // Internal or shared mass → "m" or "mₐ" (subscript = mass class digit)
-          e.massLabel = mScales.size === 1 ? 'm' : 'm' + (SUB[e.mass] || SUB[0]);
+          e.massLabel = mScales.size === 1 ? 'm' : 'm' + sub(e.mass);
         }
       }
     });
@@ -5654,6 +5650,26 @@ function generateThumbnail(topoNickel, configKey, options) {
   // Leg stub counter per internal node
   const legCounter = {};
   const labelData = []; // Collect labels to draw after edges
+
+  // Direction of a self-loop: the middle of the widest free angle at its vertex.
+  const usedAngles = {};
+  const selfLoopAngle = (nd) => {
+    if (!usedAngles[nd]) {
+      const to = q => Math.atan2(q.y - pos[nd].y, q.x - pos[nd].x);
+      usedAngles[nd] = drawEdges.filter(e => e.to >= 0 && e.from !== e.to && (e.from === nd || e.to === nd))
+        .map(e => pos[e.from === nd ? e.to : e.from]).filter(Boolean).map(to)
+        .concat((legsByNode[nd] || []).map(k => legStubs[k]).filter(Boolean).map(to));
+    }
+    const a = usedAngles[nd].sort((x, y) => x - y);
+    let best = 0, width = -1;
+    a.forEach((x, k) => {
+      const w = k + 1 < a.length ? a[k + 1] - x : a[0] + 2 * Math.PI - x;
+      if (w > width + 1e-9) { width = w; best = x + w / 2; }
+    });
+    a.push(Math.atan2(Math.sin(best), Math.cos(best)));
+    return best;
+  };
+  drawEdges.forEach(e => { if (e.from === e.to) e._loopAngle = selfLoopAngle(e.from); });
 
   drawEdges.forEach(e => {
     const mc = massColor(e.mass, getEdgeMassKind(e));
@@ -5681,9 +5697,8 @@ function generateThumbnail(topoNickel, configKey, options) {
         // Leg tip label: p₁, p₂, ... (use legOrder to map canonical → original leg index)
         const dx = stub.x - pos[e.from].x, dy = stub.y - pos[e.from].y;
         const dl = Math.sqrt(dx * dx + dy * dy) || 1;
-        const SUB_DIGITS = '\u2080\u2081\u2082\u2083\u2084\u2085\u2086\u2087\u2088\u2089';
         const origLeg = legOrder ? (legOrder[e.legIndex - 1] || e.legIndex) : e.legIndex;
-        const legLabel = 'p' + (SUB_DIGITS[origLeg] || origLeg);
+        const legLabel = 'p' + String(origLeg).replace(/\d/g, d => String.fromCharCode(0x2080 + +d));
         labelData.push({
           x: stub.x + (dx / dl) * 7,
           y: stub.y + (dy / dl) * 7,
@@ -5698,7 +5713,10 @@ function generateThumbnail(topoNickel, configKey, options) {
           const my = (pos[e.from].y + stub.y) / 2;
           const nx = -dy / dl, ny = dx / dl;
           // Offset perpendicular, away from centroid
-          const dotProd = nx * (mx - cx) + ny * (my - cy);
+          const loop = drawEdges.find(x => x.from === e.from && x.to === e.from);
+          // ... and away from a self-loop at the same vertex.
+          const dotProd = loop ? -(nx * Math.cos(loop._loopAngle) + ny * Math.sin(loop._loopAngle))
+            : nx * (mx - cx) + ny * (my - cy);
           const sign = dotProd >= 0 ? 1 : -1;
           labelData.push({
             x: mx + nx * sign * 6,
@@ -5713,8 +5731,7 @@ function generateThumbnail(topoNickel, configKey, options) {
     } else if (e.from === e.to) {
       // Self-loop
       const p = pos[e.from];
-      const dx = p.x - cx, dy = p.y - cy;
-      const ang = Math.atan2(dy, dx);
+      const ang = e._loopAngle;
       const loopR = 8;
       const loopCx = p.x + Math.cos(ang) * loopR;
       const loopCy = p.y + Math.sin(ang) * loopR;
@@ -6049,7 +6066,7 @@ function doLiveMatch() {
             try { labels = configs[ck]._jsLabels = libraryConfigLabelsInJSOrder(key, ck); }
             catch (_) { labels = configs[ck]._jsLabels = null; }
           }
-          labels = labels || parseConfigColoring(ck);
+          labels = labels || parseConfigColoring(ck, key);
           // Try all graph automorphisms — pick the best match.
           // This ensures symmetry-equivalent mass configs are found.
           let best = 'none';
@@ -11031,7 +11048,7 @@ function loadFromNickel(nickelStr, configKey) {
     // Parse config mass coloring. Labels are aligned 1:1 with the FULL bare
     // Nickel traversal — one label per char in the bare string, including
     // LEG positions ('e' in the bare ↔ leg mass digit in the color).
-    const configLabels = configKey ? parseConfigColoring(configKey) : [];
+    const configLabels = configKey ? parseConfigColoring(configKey, parseStr) : [];
     const edgeMasses = [];
     let labelIdx = 0;
     const labelToMass = {};

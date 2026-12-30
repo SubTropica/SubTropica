@@ -1,0 +1,64 @@
+{
+  "CNickelIndex": "e112|e3|e3|e|:0000|00|10|1|",
+  "MassScales": 3,
+  "FunctionClass": "MPL",
+  "EpsilonOrder": "-3,-2,-1,0,1,2,3,4",
+  "References": [
+    "arXiv:1306.6344",
+    "arXiv:1404.4853"
+  ],
+  "Records": [
+    {
+      "epsOrders": "-3,-2,-1,0,1",
+      "reference": "arXiv:1306.6344",
+      "authors": "Thomas Gehrmann, Lorenzo Tancredi and Erich Weihs",
+      "description": "The authors give the two-loop four-point master integrals with two massive external legs, with the same mass (in the annex). All the results are given in term of the generalized harmonic polylogarithms and all integrals have a common prefactor given in equation A.1.",
+      "recordId": "1499420175.FUht",
+      "verified": false,
+      "verifiedAt": "",
+      "ancillaryFiles": false,
+      "texkey": "Gehrmann:2013cxs",
+      "doi": "10.1007/JHEP08(2013)070"
+    },
+    {
+      "epsOrders": "0,1,2,3,4",
+      "reference": "arXiv:1404.4853",
+      "authors": "Thomas Gehrmann, Andreas von Manteuffel, Lorenzo Tancredi, Erich Weihs",
+      "description": "The authors compute the full set of massless two-loop four-point functions with two off-shell legs with the same invariant mass relevant for diboson production at hadron colliders (qq̄→VV and gg→VV). The ε expansion is given in terms of multiple polylogarithms of uniform weight through to weight four. Results for physical scattering kinematics are optimized for numerical evaluations using Li2,2, Lin and log functions. In addition, expansions are provided at the production threshold and in the small mass limit.",
+      "recordId": "1503427764.9zxs",
+      "verified": false,
+      "verifiedAt": "",
+      "ancillaryFiles": false,
+      "masterCount": 2,
+      "texkey": "Gehrmann:2014bfa",
+      "doi": "10.1007/JHEP06(2014)032"
+    }
+  ],
+  "Names": [
+    "2-mass bubble-box (c)"
+  ],
+  "Source": [
+    "arXiv",
+    "Loopedia"
+  ],
+  "Loops": 2,
+  "NumPropagators": 5,
+  "Results": [],
+  "edges": "{{{1, 2}, 0}, {{1, 2}, 0}, {{1, 3}, 0}, {{2, 4}, 0}, {{3, 4}, 0}}",
+  "nodes": "{{1, 0}, {2, 0}, {3, M}, {4, M}}",
+  "CanonicalName": "2-mass bubble-box (c)",
+  "MassConfig": {
+    "numEdges": 5,
+    "numMassiveEdges": 0,
+    "numMasslessEdges": 5,
+    "distinctInternalMasses": 0,
+    "internalMassLabels": [],
+    "edgeMassPattern": "00000",
+    "numExtLegs": 4,
+    "numOnshellMassiveExtLegs": 2,
+    "numMasslessExtLegs": 2,
+    "extLegSignature": "00MM"
+  },
+  "Subsectors": [],
+  "ParentSectors": []
+}

@@ -5,7 +5,8 @@
   "EpsilonOrder": "0",
   "References": [
     "arXiv:0712.1851",
-    "arXiv:1401.3546"
+    "arXiv:1401.3546",
+    "arXiv:hep-ph/0106243"
   ],
   "Records": [
     {
@@ -23,7 +24,7 @@
       "tools": [],
       "description": "Divergent one-loop triangle $I_3^D(0,p_2^2,p_3^2;0,0,0)$ with all massless internal lines and one on-shell external leg. Contains single $1/\\varepsilon$ collinear pole.",
       "epsOrders": "-2,-1,0",
-      "method": [],
+      "method": "direct_integration",
       "dimScheme": "d=4-2*eps",
       "location": "Sec. 3.1, Sec. 4.3.2",
       "familyName": "Triangle_2"
@@ -43,9 +44,45 @@
       "doi": "10.1007/JHEP10(2014)125",
       "tools": [],
       "description": "One-loop triangle with massless propagators and two external masses $p_1^2, p_2^2$.",
-      "method": [],
+      "method": "direct_integration",
       "dimScheme": "d=4-2*eps",
       "familyName": "T(2m) / T^{2m}"
+    },
+    {
+      "reference": "arXiv:hep-ph/0106243",
+      "authors": [
+        {
+          "full_name": "Binoth, T.",
+          "inspire_id": 1016306
+        },
+        {
+          "full_name": "Guillet, J.P.",
+          "inspire_id": 1007287
+        },
+        {
+          "full_name": "Heinrich, G.",
+          "inspire_id": 1006298
+        },
+        {
+          "full_name": "Schubert, C.",
+          "inspire_id": 989669
+        }
+      ],
+      "description": "Closed form all-orders-in-$\\varepsilon$: $(r_\\Gamma/\\varepsilon^2)[(-s_{23})^{-\\varepsilon}-(-s_{123})^{-\\varepsilon}]/(s_{23}-s_{123})$.",
+      "epsOrders": "all_orders",
+      "familyName": "massless 1-loop triangle with two off-shell legs",
+      "method": "direct_integration",
+      "tools": [],
+      "ancillaryFiles": false,
+      "doi": "",
+      "texkey": "",
+      "masterCount": 0,
+      "dimScheme": "d=4-2*eps",
+      "computationLevel": "full",
+      "location": "Appendix",
+      "recordId": "bx_8deeb0ea9919",
+      "verified": false,
+      "verifiedAt": ""
     }
   ],
   "Source": [

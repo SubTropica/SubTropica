@@ -16,8 +16,7 @@
     "arXiv:2209.06816",
     "arXiv:2512.05923",
     "arXiv:2010.06895 (PoS MA2019 (004), 2022)",
-    "arXiv:2407.01395",
-    "arXiv:2512.13794"
+    "arXiv:2407.01395"
   ],
   "Records": [
     {
@@ -131,9 +130,9 @@
       "masterCount": 108,
       "location": "Fig. 1 (first row, right), Eq. (5.2)-(5.3), Section 5.2-5.3; propagators defined in arXiv:1812.11160 Eq. (2)",
       "transcendentalWeight": 4,
-      "method": [],
+      "method": "IBP, DE",
       "reference": "arXiv:1901.05932 (JHEP 03 (115), 2019)",
-      "ancillaryFiles": [],
+      "ancillaryFiles": true,
       "description": "Nonplanar double-pentagon (family (c)) in the two-loop five-graviton $\\mathcal{N}=8$ supergravity amplitude. 8 propagators + 3 ISPs, 108 master integrals. The amplitude is computed at symbol level by IBP reducing the Carrasco-Johansson double-copy integrand to UT master integrals and summing over $S_5$ permutations. The result has uniform weight 4, confirming absence of double poles at infinity. The IR-safe hard function $H_5^{(2)}$ depends on 30 of 31 pentagon letters ($W_{31}$ drops out) and is expressed via a single seed function summed over $S_5$: $H_5^{(2)} = \\sum_{S_5} r_{seed} \\cdot h_5^{(2)}$. Sub-topologies (d)-(f) are obtained by pinching one propagator from (a)-(c) and are treated as sub-sectors; their master integrals were previously computed in arXiv:hep-ph/0008287 and arXiv:hep-ph/0108252.",
       "epsOrders": "-4,-3,-2,-1,0",
       "tools": [
@@ -171,7 +170,7 @@
       "doi": "10.1007/JHEP10(2020)188"
     },
     {
-      "dimScheme": "D",
+      "dimScheme": "d=D",
       "recordId": "bf_8bf582c89ed0",
       "familyName": "nonplanar double pentagon",
       "verified": true,
@@ -210,13 +209,13 @@
           "inspire_id": 1062340
         }
       ],
-      "computationLevel": "IBP reduction",
+      "computationLevel": "IBP_only",
       "texkey": "Bendle:2019csk",
       "masterCount": 108,
-      "location": "Section 5, Eq. below Figure 3",
-      "method": [],
+      "location": "Section 6, Figure 7, Eq. (6.1)",
+      "method": "IBP",
       "reference": "arXiv:1908.04301 (JHEP 02 (079), 2020)",
-      "ancillaryFiles": [],
+      "ancillaryFiles": true,
       "description": "Two-loop five-point nonplanar double pentagon integral family. 8 propagators defining the topology plus 3 irreducible scalar products. IBP reduction of 26 target integrals (up to numerator degree 4, no double propagators) to 108 master integrals (Laporta basis), with conversion to dlog basis of Chicherin et al. 113 master integrals before symmetry relations.",
       "epsOrders": "",
       "tools": [
@@ -314,9 +313,9 @@
           "inspire_id": 1040510
         }
       ],
-      "description": "Planar two-loop five-point double-pentagon family (topology 3 in the paper; 108 UT masters). Largest top sector; used in the bootstrap of the two-loop four-point lightlike form factor in planar $N=4$ SYM.",
+      "description": "Non-planar two-loop five-point double-pentagon family (topology 3 in the paper; 108 UT masters). Largest top sector; used in the bootstrap of the two-loop four-point lightlike form factor in planar $N=4$ SYM.",
       "epsOrders": "0",
-      "familyName": "massless planar two-loop five-point double-pentagon",
+      "familyName": "massless non-planar two-loop five-point double-pentagon",
       "method": "unitarity, IBP, DE",
       "tools": [],
       "ancillaryFiles": true,
@@ -396,9 +395,9 @@
           "inspire_id": 1818783
         }
       ],
-      "description": "Two-loop massless planar double pentagon with top-level sector of 8 propagators. Development Kira is 222x faster than Kira 2.3, further improved with Ratracer. IBP only.",
+      "description": "Two-loop massless non-planar double pentagon with top-level sector of 8 propagators. Development Kira is 222x faster than Kira 2.3, further improved with Ratracer. IBP only.",
       "epsOrders": "",
-      "familyName": "massless 2-loop 5-point planar double pentagon",
+      "familyName": "massless 2-loop 5-point non-planar double pentagon",
       "method": "IBP",
       "tools": [
         "Kira",
@@ -415,53 +414,6 @@
       "recordId": "bx_bdfdbdc16a1a",
       "verified": true,
       "verifiedAt": "auto-loopedia"
-    },
-    {
-      "reference": "arXiv:1908.04301",
-      "authors": "",
-      "description": "Two-loop five-point nonplanar double pentagon integral family. 8 propagators defining the topology plus 3 irreducible scalar products. IBP reduction of 26 target integrals (up to numerator degree 4, no double propagators) to 108 master integrals (Laporta basis), with conversion to dlog basis of Chicherin et al. 113 master integrals before symmetry relations.",
-      "epsOrders": "",
-      "familyName": "nonplanar double pentagon",
-      "method": "IBP",
-      "tools": [
-        "Singular",
-        "GPI-Space",
-        "Azurite",
-        "SpaSM",
-        "FIRE6"
-      ],
-      "ancillaryFiles": true,
-      "doi": "",
-      "texkey": "",
-      "masterCount": 108,
-      "dimScheme": "d=D",
-      "computationLevel": "IBP_only",
-      "location": "Section 6, Eq. below Figure 7",
-      "recordId": "bx_e6a8635ebbe2",
-      "verified": false,
-      "verifiedAt": ""
-    },
-    {
-      "reference": "arXiv:1901.05932",
-      "authors": "",
-      "description": "Nonplanar double-pentagon (family (c)) in the two-loop five-graviton N=8 supergravity amplitude. 8 propagators + 3 ISPs, 108 master integrals. The amplitude is computed at symbol level by IBP reducing the Carrasco-Johansson double-copy integrand to UT master integrals and summing over S5 permutations. The result has uniform weight 4, confirming absence of double poles at infinity. The IR-safe hard function H_5^(2) depends on 30 of 31 pentagon letters (W31 drops out) and is expressed via a single seed function summed over S5: H_5^(2) = sum_{S5} r_seed * h_5^(2). Sub-topologies (d)-(f) are obtained by pinching one propagator from (a)-(c) and are treated as sub-sectors; their master integrals were previously computed in arXiv:hep-ph/0008287 and arXiv:hep-ph/0108252.",
-      "epsOrders": "0",
-      "familyName": "double-pentagon (c)",
-      "method": "IBP, DE",
-      "tools": [
-        "FIRE",
-        "Reduze"
-      ],
-      "ancillaryFiles": true,
-      "doi": "",
-      "texkey": "",
-      "masterCount": 108,
-      "dimScheme": "d=4-2*eps",
-      "computationLevel": "full",
-      "location": "Fig. 1 (first row, right), Eq. (5.2)-(5.3), Section 5.2-5.3; propagators defined in arXiv:1812.11160 Eq. (2)",
-      "recordId": "bx_5784a0dbb689",
-      "verified": false,
-      "verifiedAt": ""
     },
     {
       "reference": "arXiv:2104.06866 (Comput.Phys.Commun. 294 (), 2024)",
@@ -485,25 +437,6 @@
       "recordId": "bx_1381890bae05",
       "verified": false,
       "verifiedAt": ""
-    },
-    {
-      "reference": "arXiv:2512.13794",
-      "authors": "Bargiela, Piotr, Frellesvig, Hjalte, Marzucca, Robin, Morales, Roger, Seefeld, Florian, Wilhelm, Matthias, Yang, Tong-Zhi",
-      "description": "$I^{**}_{3,2,3}$ two-loop topology with three internal paths of lengths a=3, b=2, c=3 (neither v_L nor v_R carries external legs); 5-point integral, non-planar (b=>=2). Geometry: 2 ISPs; at least elliptic; refer to special-case discussions in §4",
-      "epsOrders": "",
-      "familyName": "I^{**}_{3,2,3}",
-      "method": "maximal_cut, Baikov",
-      "tools": [],
-      "ancillaryFiles": false,
-      "doi": "",
-      "texkey": "Bargiela:2025vwl",
-      "masterCount": 0,
-      "dimScheme": "d=4-2*eps",
-      "computationLevel": "topology",
-      "location": "§3.4 'Integrals with two ISPs' + §4 special cases",
-      "recordId": "bx_9fe0b619a3b9",
-      "verified": false,
-      "verifiedAt": ""
     }
   ],
   "Names": [
@@ -514,8 +447,7 @@
     "double pentagon (five-light-parton)",
     "massless 2-loop 5-point non-planar three-jet topology",
     "two-loop five-point massless double-pentagon",
-    "two-loop five-point non-planar double pentagon",
-    "$I^{**}_{3,2,3}$"
+    "two-loop five-point non-planar double pentagon"
   ],
   "Source": [
     "arXiv",

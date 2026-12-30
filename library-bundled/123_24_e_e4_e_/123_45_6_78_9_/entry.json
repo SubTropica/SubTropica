@@ -1,11 +1,13 @@
 {
 	"CNickelIndex": "123|24|e|e4|e|:123|45|6|78|9|",
 	"MassScales": 10,
-	"FunctionClass": "",
+	"FunctionClass": "hypergeometric",
 	"EpsilonOrder": "",
 	"References": [
 		"arXiv:2311.14669 (Phys.Rev.Lett. 132 (101601), 2024)",
-		"arXiv:2311.16219 (Comput.Phys.Commun. 303 (109278), 2024)"
+		"arXiv:2311.16219 (Comput.Phys.Commun. 303 (109278), 2024)",
+		"arXiv:2405.18755",
+		"arXiv:2512.13794"
 	],
 	"Records": [
 		{
@@ -17,26 +19,47 @@
 			"verified": false
 		},
 		{
-			"reference": "arXiv:2311.14669 (Phys.Rev.Lett. 132 (101601), 2024)",
-			"authors": "Fevola, C., Mizera, S., Telen, S.",
-			"description": "Landau singularities of the planar triangle-bubble with generic internal, equal external masses, computed via principal Landau determinants.",
-			"familyName": "PLD: pltrb",
-			"structural": {
-				"corrections": [
-					{
-						"date": "2026-06-10",
-						"action": "recanonicalized",
-						"from": "123|24|e|e4|e|:123|45|6|78|7|",
-						"note": "v1.2.3 release curation: re-keyed from non-canonical home"
-					}
-				]
-			},
-			"recordId": "bf_0e0f02d1bbf9",
-			"verified": false
+			"reference": "arXiv:2405.18755",
+			"authors": "",
+			"description": "Two-loop direct (non-crossed) delta-kite three-point function with six internal propagators and two massive external legs (M1,M2). After partial quadratization the integral is reduced to generalized Fox/Lauricella representations.",
+			"epsOrders": "",
+			"familyName": "two-loop direct delta-kite 3-point (6 propagators)",
+			"method": "direct_integration, Mellin-Barnes",
+			"tools": [],
+			"ancillaryFiles": false,
+			"doi": "",
+			"texkey": "",
+			"masterCount": 0,
+			"dimScheme": "d=D",
+			"computationLevel": "full",
+			"location": "Section 5.2; Fig. 3",
+			"recordId": "bx_b23e8e7228b5",
+			"verified": false,
+			"verifiedAt": ""
+		},
+		{
+			"reference": "arXiv:2512.13794",
+			"authors": "Bargiela, Piotr, Frellesvig, Hjalte, Marzucca, Robin, Morales, Roger, Seefeld, Florian, Wilhelm, Matthias, Yang, Tong-Zhi",
+			"description": "$I^{**}_{3,1,2}$ two-loop topology with three internal paths of lengths a=3, b=1, c=2 (neither $v_L$ nor $v_R$ carries an external leg); 3-point integral, planar. Geometry: 0 ISPs; algebraic leading singularity; dlog form (§3.4 zero-ISPs). All internal and external masses are nonzero and different. The geometry is that of the maximal cut.",
+			"epsOrders": "",
+			"familyName": "I^{**}_{3,1,2}",
+			"method": "maximal_cut, Baikov",
+			"tools": [],
+			"ancillaryFiles": false,
+			"doi": "",
+			"texkey": "Bargiela:2025vwl",
+			"masterCount": 0,
+			"dimScheme": "d=4-2*eps",
+			"computationLevel": "topology",
+			"location": "§3.4 'Integrals with zero ISPs'",
+			"recordId": "bx_2c75405f669a",
+			"verified": false,
+			"verifiedAt": ""
 		}
 	],
 	"Names": [
-		"Triangle-box, 6-mass propagators, 3 distinct external masses"
+		"Triangle-box, 6-mass propagators, 3 distinct external masses",
+		"$I^{**}_{3,1,2}$"
 	],
 	"Source": "PLD",
 	"Loops": 2,

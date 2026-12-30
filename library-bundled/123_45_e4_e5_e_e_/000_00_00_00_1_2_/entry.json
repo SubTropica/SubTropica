@@ -4,16 +4,69 @@
   "FunctionClass": "MPL",
   "EpsilonOrder": "0,1,2,3,4",
   "References": [
-    "arXiv:1402.7078"
+    "arXiv:1402.7078",
+    "arXiv:1802.02419",
+    "arXiv:1408.6409"
   ],
   "Records": [
+    {
+      "reference": "arXiv:1802.02419",
+      "authors": [
+        {
+          "full_name": "Meyer, Christoph",
+          "inspire_id": 1591111
+        }
+      ],
+      "description": "Two-loop 4-point topology with massless internal lines and two on-shell massive external legs p3^2=m3^2, p4^2=m4^2 (V V'); called VV2 in the paper. 29 master integrals; 14-letter alphabet in (x,y,z). Contributes to NNLO QCD corrections to massive vector-boson pair production. Canonical basis computed with CANONICA in about 15 minutes.",
+      "epsOrders": "",
+      "familyName": "2-loop 4-point planar double box with two massive external legs (VV topology 2)",
+      "method": "IBP, DE",
+      "tools": [
+        "Reduze",
+        "Canonica"
+      ],
+      "ancillaryFiles": false,
+      "doi": "",
+      "texkey": "Meyer:2018feh",
+      "masterCount": 29,
+      "dimScheme": "d=4-2*eps",
+      "computationLevel": "basis",
+      "location": "Section 5.6, Topology 2, Eq. (5.67)",
+      "recordId": "bx_3dc2dcbe462a",
+      "verified": false,
+      "verifiedAt": ""
+    },
+    {
+      "reference": "arXiv:1408.6409",
+      "authors": "",
+      "description": "Planar double-box integral family (P13) for two-loop qq' -> V1* V2* with massless internal lines and two off-shell external legs. Momentum mapping p1_fam=-q3, p2_fam=q1, p3_fam=-q4, p4_fam=q2; Mandelstam: s_fam=T, t_fam=S, u_fam=U. Master integrals computed via canonical differential equations in arXiv:1402.7078.",
+      "epsOrders": "2",
+      "familyName": "planar double-box t-channel",
+      "method": "IBP, DE",
+      "tools": [
+        "QGRAF",
+        "FORM",
+        "FIRE",
+        "GiNaC"
+      ],
+      "ancillaryFiles": false,
+      "doi": "",
+      "texkey": "",
+      "masterCount": 0,
+      "dimScheme": "d=4-2*eps",
+      "computationLevel": "full",
+      "location": "Section 2 of arXiv:1402.7078, Eq.(2.8)-(2.9); used in Section 3 of arXiv:1408.6409",
+      "recordId": "bx_3843110f38ad",
+      "verified": false,
+      "verifiedAt": ""
+    },
     {
       "epsOrders": "0,1,2,3,4",
       "reference": "arXiv:1402.7078",
       "authors": "Johannes M. Henn, Kirill Melnikov and Vladimir A. Smirnov",
       "description": "The authors compute all two-loop planar master integrals needed for the computation of the production of off-shell vector bosons in hadron collisions. The arXiv contains files with all these integrals, while the definitions and prefactors are given in the paper in section 7. The $\\varepsilon$ expansion is given in terms of multiple polylogarithms of uniform weight through to weight four.",
-      "masterCount": 3,
-      "recordId": "1499255369.pRFw",
+      "masterCount": 2,
+      "recordId": "1499255370.4TgE",
       "verified": true,
       "verifiedAt": "auto-loopedia"
     }
@@ -24,6 +77,7 @@
   ],
   "Results": [],
   "Names": [
+    "2-mass double box (b)",
     "2-mass planar double box",
     "two-mass planar double box",
     "Planar double box",

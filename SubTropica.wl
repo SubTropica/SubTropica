@@ -31182,11 +31182,55 @@ computeNickelIndex[edgelistfinal_List, n0reordered_List,
      - shared digit (both internal + external) \[Rule] m / m[d]
      - 2-leg functions: all external legs \[Rule] M                          *)
 
+(* stNickelGroup: the neighbours in one group of a bare index, 0-indexed, -1 for a leg.
+   v is the vertex of the group and nv the number of vertices.  Vertices above 9 are
+   letters (Loopedia) or decimal numbers (this library); with more than ten vertices
+   the shortest number that is a later vertex is taken, as in ui/nickel.js. *)
+stNickelGroup[seg_String, v_Integer, nv_Integer] := Module[{out = {}, i = 1, n = StringLength[seg], c, k, len},
+  While[i <= n,
+    c = StringTake[seg, {i}]; len = 1;
+    Which[
+      c === "e", AppendTo[out, -1],
+      UpperCaseQ[c], AppendTo[out, First[ToCharacterCode[c]] - 55],
+      DigitQ[c],
+        If[nv > 10,
+          len = SelectFirst[Range[Min[3, n - i + 1]],
+            Function[l, StringMatchQ[StringTake[seg, {i, i + l - 1}], DigitCharacter ..] &&
+              v < FromDigits[StringTake[seg, {i, i + l - 1}]] < nv], 1]];
+        AppendTo[out, FromDigits[StringTake[seg, {i, i + len - 1}]]],
+      True, AppendTo[out, $Failed]];
+    i += len];
+  out];
+
+(* stMassLabels: the mass string of an index as a flat list, one label per entry of the
+   groups.  Masses are numbered by first appearance and written as decimal numbers without
+   separators, so "1011" is one of several readings; the number of entries of each group
+   (counts) and the order of first appearance decide.  Strings with at most one character
+   per entry are read character by character, missing ones as 0. *)
+stMassLabels[segs_List, counts_List] := Module[{perChar, walk, res},
+  perChar := Flatten[MapThread[Function[{s, c},
+    Table[If[StringLength[s] >= j, ToExpression[StringTake[s, {j}]], 0], {j, c}]], {segs, counts}]];
+  If[And @@ MapThread[StringLength[#1] <= #2 &, {segs, counts}], Return[perChar, Module]];
+  walk[g_, pos_, left_, max_, acc_] := Module[{s, opts, ans = $Failed},
+    If[g > Length[counts], Return[acc, Module]];
+    s = segs[[g]];
+    If[left == 0, Return[If[pos > StringLength[s],
+      walk[g + 1, 1, If[g < Length[counts], counts[[g + 1]], 0], max, acc], $Failed], Module]];
+    If[pos > StringLength[s], Return[$Failed, Module]];
+    opts = If[StringTake[s, {pos}] === "0", {"0"},
+      Select[Table[StringTake[s, {pos, pos + l - 1}], {l, Min[3, StringLength[s] - pos + 1], 1, -1}],
+        StringMatchQ[#, DigitCharacter ..] && FromDigits[#] <= max + 1 &]];
+    opts = SortBy[opts, {If[FromDigits[#] == max + 1, 0, 1] &, -StringLength[#] &}];
+    Do[ans = walk[g, pos + StringLength[o], left - 1, Max[max, FromDigits[o]], Append[acc, FromDigits[o]]];
+      If[ans =!= $Failed, Break[]], {o, opts}];
+    ans];
+  res = walk[1, 1, First[counts], 0, {}];
+  If[res === $Failed, perChar, res]];
+
 STCNickelToGraph[cni_String] := Module[
   {bare, massStr, bareSegs, massSegs, nickelList, massList,
    edges, legs, internalDigits, externalDigits, extOnlyDigits,
-   mScales, bigMScales, massMap, nLegs, edgesOut, nodesOut,
-   charToNode},
+   mScales, bigMScales, massMap, nLegs, edgesOut, nodesOut},
 
   (* --- 1. Split CNI into bare + mass parts --- *)
   If[StringContainsQ[cni, ":"],
@@ -31195,13 +31239,6 @@ STCNickelToGraph[cni_String] := Module[
     massStr = StringReplace[bare, c : Except["|"] :> "0"]];
 
   (* --- 2. Parse bare Nickel string \[Rule] nickelList (0-indexed) --- *)
-  (* Character \[Rule] node mapping: "e"\[Rule]-1 (LEG), "0"-"9"\[Rule]0-9, "A"-"Z"\[Rule]10-35 *)
-  charToNode[c_String] := Which[
-    c === "e", -1,
-    DigitQ[c], ToExpression[c],
-    UpperCaseQ[c], ToCharacterCode[c][[1]] - ToCharacterCode["A"][[1]] + 10,
-    True, $Failed];
-
   bareSegs = StringSplit[bare, "|", All];
   massSegs = StringSplit[massStr, "|", All];
   (* Drop trailing empty segments from final "|" *)
@@ -31214,16 +31251,11 @@ STCNickelToGraph[cni_String] := Module[
 
   (* nickelList[[v+1]] = list of forward-neighbor node IDs for vertex v (0-indexed) *)
   nickelList = Table[
-    charToNode /@ Characters[bareSegs[[v + 1]]],
+    stNickelGroup[bareSegs[[v + 1]], v, Length[bareSegs]],
     {v, 0, Length[bareSegs] - 1}];
 
-  (* massList: aligned mass digits, one per half-edge in traversal order *)
-  massList = Table[
-    If[StringLength[massSegs[[v + 1]]] >= j,
-      ToExpression[StringPart[massSegs[[v + 1]], j]],
-      0],
-    {v, 0, Length[massSegs] - 1},
-    {j, Length[nickelList[[v + 1]]]}] // Flatten;
+  (* massList: aligned mass labels, one per half-edge in traversal order *)
+  massList = stMassLabels[Take[massSegs, Length[nickelList]], Length /@ nickelList];
 
   (* --- 3. Build edge list from nickelList (port of edgesFromNickel) --- *)
   (* Each entry in nickelList[[v+1]] gives a forward edge from v to m.
@@ -42272,7 +42304,7 @@ With[{stnsLedger = {
   (* an installation with the program and without the library (2026-12-29) *)
   "stHFProgramAllowedQ", "stHFProgramOfThisVersionQ",
   (* a session value of an exported name (side finding 9, 2026-12-29) *)
-  "stWithoutSessionValues", "stHasValueQ", "stSessionValuesQ",
+  "stWithoutSessionValues", "stNickelGroup", "stMassLabels", "stHasValueQ", "stSessionValuesQ",
   (* side findings 23, 32, 33 and 36 (2026-12-29) *)
   "stNegativeInDomainQ", "stWarnPhysicalNumbers", "stPythonPowers", "stEvalScriptName", "stContourStopQ", "$stContourStop", "stFreshProblemID", "stPySecDecPropagatorFactor", "stFailOnContour", "stContourMessageQ", "stRememberLetters", "stGenericInvariantsQ", "stShiftToGenericPoint",
   "stLetterConditions", "stIdenticalLetterConditions"}},

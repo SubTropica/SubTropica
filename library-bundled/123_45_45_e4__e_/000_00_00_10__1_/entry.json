@@ -6,12 +6,15 @@
   "References": [
     "arXiv:hep-ph/0505174 (Comput.Phys.Commun. 175 (180), 2006)",
     "arXiv:hep-ph/9307327",
-    "arXiv:2111.13595"
+    "arXiv:2111.13595",
+    "arXiv:1004.3653",
+    "arXiv:1305.2161, Nuclear Physics, Section B 874 (2013), pp. 567-593",
+    "arXiv:1005.0362, Nucl. Phys. Proc. Suppl. 205–206:308–313, 2010"
   ],
   "Records": [
     {
       "dimScheme": "d=4-2*eps",
-      "recordId": "bf_e1d6dfb01c98",
+      "recordId": "1501245590.SqhO",
       "familyName": "N (nonplanar 3L propagator)",
       "verified": false,
       "verifiedAt": "",
@@ -24,7 +27,7 @@
       "method": [],
       "reference": "arXiv:hep-ph/0505174, Comput.Phys.Commun. 175 (180), 2006",
       "ancillaryFiles": [],
-      "description": "Nonplanar 3-loop massless propagator MI (6 vertices, 8 edges). Computed via GPXT. Epsilon expansion through $\\varepsilon^2$ in MZVs to weight 7. The $\\varepsilon^2$ coefficient obtained numerically via PSLQ.",
+      "description": "The results for this integral (called N) are given in Eqs. (80), (81) with the prefactor according to Eq. (2). It was computed by fitting PSLQ to high-precision numerics from summation of series of the Gegenbauer x-space technique. Nonplanar 3-loop massless propagator MI (6 vertices, 8 edges). Computed via GPXT. Epsilon expansion through $\\varepsilon^2$ in MZVs to weight 7. The $\\varepsilon^2$ coefficient obtained numerically via PSLQ.",
       "epsOrders": "-6,-5,-4,-3,-2,-1,0,1,2",
       "tools": [
         "FORM"
@@ -70,6 +73,42 @@
       "masterCount": 22,
       "verified": true,
       "verifiedVia": "criterion-3: anc i2m bare-scalar value == library STIntegrate-native(home graph) EXACT (max|diff|=0) at 3 Euclidean points across delta-free orders eps^lead..0 (the stored truncation; not validated beyond eps^0). STIntegrate-native ran on the cluster (Nereid) via the HyperIntica backend (HyperFLINT dylib absent; the SubTropica backends integrate the same Symanzik integrand and cross-check); MZV ginsh-reduction on the Mac; single cluster-STIntegrate + Mac-ginsh hybrid witness. STVerify N/A (timelike e^{+i pi} branch-resolution gap, same as the existing symbol-proposal records in this entry)."
+    },
+    {
+      "epsOrders": "0,1,2",
+      "reference": "arXiv:1004.3653",
+      "authors": "T. Gehrmann, E.W.N. Glover, T. Huber, N. Ikizlerli, C. Studerus",
+      "description": "The authors give all master integrals used in the computation of quark and gluon form factors to three loops in QCD. These integrals are available in the annex A and have all a prefactor given by equation A.1.",
+      "recordId": "1499084266.JpHE",
+      "verified": false,
+      "verifiedAt": "",
+      "ancillaryFiles": false,
+      "texkey": "Gehrmann:2010ue",
+      "doi": "10.1007/JHEP06(2010)094"
+    },
+    {
+      "epsOrders": "0,1,2,3,4",
+      "reference": "arXiv:1305.2161, Nuclear Physics, Section B 874 (2013), pp. 567-593",
+      "authors": "Erik Panzer",
+      "description": "called N, result in eq. (1.3) and the ancillary files of the arXiv submission",
+      "recordId": "1501249422.WNhd",
+      "verified": false,
+      "verifiedAt": "",
+      "ancillaryFiles": false,
+      "texkey": "Panzer:2013cha",
+      "doi": "10.1016/j.nuclphysb.2013.05.025"
+    },
+    {
+      "epsOrders": "0,1,2,3,4,5",
+      "reference": "arXiv:1005.0362, Nucl. Phys. Proc. Suppl. 205–206:308–313, 2010",
+      "authors": "Roman N. Lee, Alexander V. Smirnov, Vladimir A. Smirnov",
+      "description": "called I17 in the paper, computed with dimensional recurrence relations",
+      "recordId": "1501249639.cGvU",
+      "verified": false,
+      "verifiedAt": "",
+      "ancillaryFiles": false,
+      "texkey": "Lee:2010ug",
+      "doi": "10.1016/j.nuclphysbps.2010.09.011"
     }
   ],
   "Names": [
@@ -77,7 +116,8 @@
     "three-loop massless non-planar crossed propagator"
   ],
   "Source": [
-    "arXiv"
+    "arXiv",
+    "Loopedia"
   ],
   "Loops": 3,
   "NumPropagators": 8,

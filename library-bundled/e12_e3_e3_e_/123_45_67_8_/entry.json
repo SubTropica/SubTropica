@@ -6,7 +6,12 @@
   "References": [
     "arXiv:1005.2076",
     "arXiv:2311.14669 (Phys.Rev.Lett. 132 (101601), 2024)",
-    "arXiv:2311.16219 (Comput.Phys.Commun. 303 (109278), 2024)"
+    "arXiv:2311.16219 (Comput.Phys.Commun. 303 (109278), 2024)",
+    "arXiv:2501.09454 (JHEP 04 (116), 2025)",
+    "arXiv:2512.14363",
+    "arXiv:1911.01540 (Commun.Num.Theor.Phys. 15 (221), 2021)",
+    "arXiv:1605.03181",
+    "Nucl. Phys. B153 (1979) 365–401"
   ],
   "Records": [
     {
@@ -16,15 +21,15 @@
       "verifiedAt": "",
       "reference": "arXiv:1005.2076, Nucl.Phys.B 844 (199), 2011",
       "ancillaryFiles": [],
-      "recordId": "bf_d7724b134ec0",
+      "recordId": "1501616479.CqrK",
       "masterCount": 1,
       "transcendentalWeight": 2,
       "computationLevel": "full",
       "doi": "10.1016/j.nuclphysb.2010.11.002",
       "tools": [],
-      "description": "The general scalar one-loop 4-point (box) integral $D_0$ with four arbitrary complex internal masses and general external momenta in $D=4-2\\varepsilon$ dimensions. The paper provides closed-form analytic results in terms of dilogarithms and logarithms for all kinematic configurations, including regular and singular (IR-divergent) cases.",
-      "epsOrders": "-1,0",
-      "method": [],
+      "description": "The one-loop box integral with four arbitrary masses is computed. Complex internal masses are supported. The results are given as compact expressions involving dilogarithms. Several special cases with vanishing masses are discussed. The general scalar one-loop 4-point (box) integral $D_0$ with four arbitrary complex internal masses and general external momenta in $D=4-2\\varepsilon$ dimensions. The paper provides closed-form analytic results in terms of dilogarithms and logarithms for all kinematic configurations, including regular and singular (IR-divergent) cases.",
+      "epsOrders": "≤ 0",
+      "method": "direct_integration",
       "dimScheme": "d=4-2*eps",
       "location": "Eq. (2.1), Eq. (2.2), Eq. (3.1)",
       "familyName": "D0"
@@ -36,13 +41,95 @@
       "familyName": "PLD: A4",
       "recordId": "bf_a939ff98ed0f",
       "verified": false
+    },
+    {
+      "reference": "arXiv:2501.09454 (JHEP 04 (116), 2025)",
+      "authors": "Flieger, Wojciech, Henn, Johannes, Schreiber, Anders, Trnka, Jaroslav",
+      "description": "One-loop box with 4 internal masses $m_1..m_4$ in 4D embedding-space (dual-conformal) formalism. Coulomb-branch on-shell conditions $p_i^2=m_i^2+m_{i+1}^2$. Variables $u=(1+x^2)^2/(4x^2)$, $v=(1+y^2)^2/(4y^2)$; canonical pure basis of 4 masters.",
+      "epsOrders": "0",
+      "familyName": "4-mass one-loop 4-point box (Coulomb branch of N=4 sYM)",
+      "method": "DE, IBP",
+      "tools": [],
+      "ancillaryFiles": true,
+      "doi": "10.1007/JHEP04(2025)116",
+      "texkey": "Flieger:2025ekn",
+      "masterCount": 4,
+      "dimScheme": "d=4",
+      "computationLevel": "full",
+      "location": "Section 3, Eq. (3.46)",
+      "recordId": "bx_393ea1bc4550",
+      "verified": false,
+      "verifiedAt": ""
+    },
+    {
+      "reference": "arXiv:2512.14363",
+      "authors": "Duhr, Claude, Mork, Paul",
+      "description": "Fully massive one-loop box with 4 distinct propagator masses and 6 external invariants (10 scales), computed to $\\mathcal{O}(\\varepsilon^2)$. Decomposed into 24 orthoschemes. Two types of square roots rationalized. First explicit MPL result at higher $\\varepsilon$ orders for the generic massive box.",
+      "epsOrders": "2",
+      "familyName": "fully massive 1-loop box (10 scales, higher eps)",
+      "method": "direct_integration",
+      "tools": [],
+      "ancillaryFiles": true,
+      "doi": "",
+      "texkey": "Duhr:2025azh",
+      "masterCount": 1,
+      "dimScheme": "d=4-2*eps",
+      "computationLevel": "full",
+      "location": "Section 4.2, Eq. (4.15)-(4.28)",
+      "recordId": "bx_84884d9cee9e",
+      "verified": false,
+      "verifiedAt": ""
+    },
+    {
+      "reference": "arXiv:1911.01540 (Commun.Num.Theor.Phys. 15 (221), 2021)",
+      "authors": "Tapušković, Matija",
+      "description": "One-loop four-edge cycle (box) graph with all four internal masses m_1,...,m_4 non-vanishing and all four external momenta q_1,...,q_4 generic (non-vanishing). Symanzik polynomials given in Eq. labeled `Symanzik-four-edge`: Psi_G = sum alpha_i, Xi_G as quadratic in alpha with mass and momentum dependence. Theorem 1 of the paper computes the motivic Galois coaction Delta I_G^m on the associated motivic Feynman amplitude in d=4 dimensions, expressing it in terms of motivic periods of bubble subquotients (in d=2) and de Rham logarithms log^dr(f_{j,k}) with arguments built from the matrix C of Xi_G. The Feynman integral evaluates to dilogarithms (weight 2). Section 3 of the paper checks compatibility with the explicit dilogarithmic expression of Olesen-Williams. Reduction lemma (Section 2) shows any one-loop graph with N>=5 edges in d=4 is a k_S-linear combination of motivic periods of 4-edge quotients of G.",
+      "epsOrders": "",
+      "familyName": "all-mass one-loop box (generic kinematics)",
+      "method": "direct_integration",
+      "tools": [],
+      "ancillaryFiles": false,
+      "doi": "10.4310/CNTP.2021.v15.n2.a1",
+      "texkey": "Tapuskovic:2019cpr",
+      "masterCount": 0,
+      "dimScheme": "d=4",
+      "computationLevel": "full",
+      "location": "Section 1 (Theorem 1, Eq. after first-integral); Section 3 (Eq. (Symanzik-four-edge), proof of Theorem 1); box-graph figure",
+      "recordId": "bx_fc8749ee7a58",
+      "verified": false,
+      "verifiedAt": ""
+    },
+    {
+      "epsOrders": "-2,-1,0",
+      "reference": "arXiv:1605.03181",
+      "authors": "Stefano Carrazza, R. Keith Ellis, Giulia Zanderighi",
+      "description": "The authors give a basis of box integrals, all available in the QCDLoops database. Note that some integrals only have poles of order 1 and some do not have any poles. The integrals with all propagators massive are finite. The others are divergent with poles of order 1 or 2.",
+      "recordId": "1498568424.R6Na",
+      "verified": false,
+      "verifiedAt": "",
+      "ancillaryFiles": false,
+      "texkey": "Carrazza:2016gav",
+      "doi": "10.1016/j.cpc.2016.07.033"
+    },
+    {
+      "epsOrders": "0",
+      "reference": "Nucl. Phys. B153 (1979) 365–401",
+      "authors": "G. 't Hooft, M. Veltman",
+      "description": "The box-type integrals of the above-mentioned authors are computed in exactly 4 dimensions. They only find those box integrals which are finite. The masses of the propagators are all different.",
+      "recordId": "1498494426.vQJY",
+      "verified": false,
+      "verifiedAt": "",
+      "ancillaryFiles": false,
+      "texkey": "tHooft:1978jhc",
+      "doi": "10.1016/0550-3213(79)90605-9"
     }
   ],
   "Names": [
     "D0"
   ],
   "Source": [
-    "arXiv"
+    "arXiv",
+    "Loopedia"
   ],
   "Loops": 1,
   "NumPropagators": 4,

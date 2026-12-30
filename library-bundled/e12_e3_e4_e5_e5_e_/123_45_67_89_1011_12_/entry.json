@@ -1,6 +1,6 @@
 {
   "CNickelIndex": "e12|e3|e4|e5|e5|e|:123|45|67|89|1011|12|",
-  "CanonicalName": "Massless hexagon",
+  "CanonicalName": "Hexagon, 6-mass propagators, 6 distinct external masses",
   "Names": [],
   "commonNames": [],
   "edges": "{{{1, 2}, m[1]}, {{2, 3}, m[2]}, {{3, 4}, m[3]}, {{4, 5}, m[4]}, {{5, 6}, m[5]}, {{1, 6}, m[6]}}",
@@ -12,15 +12,22 @@
   "MassScales": 18,
   "MassConfig": {
     "numEdges": 6,
-    "numMassiveEdges": 0,
-    "numMasslessEdges": 6,
-    "distinctInternalMasses": 0,
-    "internalMassLabels": [],
-    "edgeMassPattern": "000000",
+    "numMassiveEdges": 6,
+    "numMasslessEdges": 0,
+    "distinctInternalMasses": 6,
+    "internalMassLabels": [
+      "m[1]",
+      "m[2]",
+      "m[3]",
+      "m[4]",
+      "m[5]",
+      "m[6]"
+    ],
+    "edgeMassPattern": "123456",
     "numExtLegs": 6,
-    "numOnshellMassiveExtLegs": 0,
-    "numMasslessExtLegs": 6,
-    "extLegSignature": "000000"
+    "numOnshellMassiveExtLegs": 6,
+    "numMasslessExtLegs": 0,
+    "extLegSignature": "MMMMMM"
   },
   "Subsectors": [],
   "ParentSectors": [],

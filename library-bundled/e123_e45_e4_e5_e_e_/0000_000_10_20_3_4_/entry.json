@@ -28,10 +28,13 @@
 			"transcendentalWeight":4,
 			"computationLevel":"none",
 			"doi":"10.1103\/PhysRevLett.120.121603",
-			"tools":[],
+			"tools":[
+				"HyperInt",
+				"GiNaC"
+			],
 			"description":"Ten-particle two-loop planar double-box integral in massless $\\varphi^4$ theory, finite in $d=4$, expressed as elliptic integral over weight-3 polylogarithms. Dual-conformally invariant. Depends on 7 cross-ratios. First example of elliptic integrals in massless scattering amplitudes.",
 			"epsOrders":"",
-			"method":[],
+			"method":"direct_integration",
 			"dimScheme":"d=4",
 			"location":"eq. (13)-(18), eq. (22)",
 			"familyName":"elliptic double-box"
@@ -47,7 +50,7 @@
 				"demo.nb"
 			],
 			"reference":"arXiv:2106.14902, Phys.Rev.Lett. 127 (25), 2021",
-			"ancillaryFiles":[],
+			"ancillaryFiles":true,
 			"recordId":"bf_1c8f920dc0dc",
 			"masterCount":0,
 			"transcendentalWeight":4,
@@ -56,7 +59,7 @@
 			"tools":[],
 			"description":"10-point 2-loop massless planar elliptic double box in $d=4$ ($\\mathcal{N}=4$ SYM). 7 massless propagators with dual-conformal numerator. Weight 4, expressed in elliptic MPLs. Full symbol computed with 36 rational + 24 algebraic + 20 elliptic letters.",
 			"epsOrders":"",
-			"method":[],
+			"method":"direct_integration",
 			"dimScheme":"d=4",
 			"location":"Eq. (2)-(3), Fig. 1",
 			"familyName":"10pt-2L-elliptic-double-box"
@@ -96,7 +99,7 @@
 			"tools":[],
 			"description":"2-loop traintrack: the elliptic double-box. 2-loop double-box with 7 massless propagators, 10 massless external legs grouped into 6 momenta. Finite and dual-conformally invariant in $d=4$. Involves weight-3 hyperlogarithms integrated over an elliptic curve. Feynman parametric representation given explicitly in Eqs. (5)-(9).",
 			"epsOrders":"",
-			"method":[],
+			"method":"direct_integration",
 			"dimScheme":"d=4",
 			"location":"Eq. (1), Sec. Introduction, Sec. Feynman Parameterization",
 			"familyName":"traintrack_2L_elliptic_double_box"

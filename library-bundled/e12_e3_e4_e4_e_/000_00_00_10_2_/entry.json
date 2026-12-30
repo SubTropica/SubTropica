@@ -1,0 +1,59 @@
+{
+  "CNickelIndex": "e12|e3|e4|e4|e|:000|00|00|10|2|",
+  "MassScales": 7,
+  "FunctionClass": "unknown",
+  "EpsilonOrder": "4",
+  "References": [
+    "arXiv:2107.02106 (JHEP 10 (041), 2021)"
+  ],
+  "Records": [
+    {
+      "reference": "arXiv:2107.02106 (JHEP 10 (041), 2021)",
+      "authors": "Syrrakos, Nikolaos",
+      "description": "One-loop pentagon with 2m; 2 off-shell external legs (q1,q5), labelled family D in the paper. 16 masters computed via x->1 limit of family E; Goncharov polylogs up to weight 4. Called `D` in the paper.",
+      "epsOrders": "4",
+      "familyName": "2-off-shell-mass one-loop 5-point pentagon (massless internal, 5 propagators) - family D",
+      "method": "DE, IBP, direct_integration",
+      "tools": [
+        "Kira",
+        "FIESTA"
+      ],
+      "ancillaryFiles": true,
+      "doi": "10.1007/JHEP10(2021)041",
+      "texkey": "Syrrakos:2021nij",
+      "masterCount": 16,
+      "dimScheme": "d=4-2*eps",
+      "computationLevel": "full",
+      "location": "anc/D.m",
+      "recordId": "bx_f3041589fba2",
+      "verified": false,
+      "verifiedAt": ""
+    }
+  ],
+  "Names": [
+    "2-off-shell-mass one-loop 5-point pentagon (massless internal, 5 propagators) - family D"
+  ],
+  "Source": [
+    "arXiv"
+  ],
+  "Loops": 1,
+  "NumPropagators": 5,
+  "Results": [],
+  "edges": "{{{1, 2}, 0}, {{1, 3}, 0}, {{2, 4}, 0}, {{3, 5}, 0}, {{4, 5}, 0}}",
+  "nodes": "{{1, 0}, {2, 0}, {3, 0}, {4, M[1]}, {5, M[2]}}",
+  "CanonicalName": "2-mass pentagon (b)",
+  "MassConfig": {
+    "numEdges": 5,
+    "numMassiveEdges": 0,
+    "numMasslessEdges": 5,
+    "distinctInternalMasses": 0,
+    "internalMassLabels": [],
+    "edgeMassPattern": "00000",
+    "numExtLegs": 5,
+    "numOnshellMassiveExtLegs": 2,
+    "numMasslessExtLegs": 3,
+    "extLegSignature": "000MM"
+  },
+  "Subsectors": [],
+  "ParentSectors": []
+}

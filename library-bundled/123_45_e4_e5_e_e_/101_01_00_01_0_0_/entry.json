@@ -8,7 +8,8 @@
     "arXiv:1801.09696",
     "arXiv:2308.11412 (JHEP 12 (105), 2023)",
     "arXiv:1701.07356 (JHEP 04 (083), 2017)",
-    "arXiv:2509.15315"
+    "arXiv:2509.15315",
+    "arXiv:1712.02537"
   ],
   "Records": [
     {
@@ -63,9 +64,9 @@
       "masterCount": 8,
       "location": "Appendix A, two-loop family definitions",
       "transcendentalWeight": 6,
-      "method": [],
+      "method": "DE, IBP, Mellin-Barnes, series_expansion",
       "reference": "arXiv:1801.09696",
-      "ancillaryFiles": [],
+      "ancillaryFiles": true,
       "description": "Two-loop planar double-box family for $gg \\to HH$ with 4 massive ($m_t$) and 3 massless internal propagators. Same graph topology as $D_6$ but with different mass assignment: the rung $(k_1-k_2)^2$ is massive while propagators $k_1^2, (k_1-p_1-p_2)^2, (k_1-p_1)^2$ are massless. Expanded in small $m_t^2$ for the amplitude at $\\mathcal{O}(m_t^{16})$. One crossing family: $D_{26} = D_{20}(p_4,p_3,p_1,p_2)$. Total 12 master integrals across $D_{20}$ and $D_{26}$. Integration measure: $(\\mu^2)^{(4-d)/2} e^{\\varepsilon \\gamma_E} d^d k / (i \\pi^{d/2})$.",
       "epsOrders": "",
       "tools": [
@@ -102,9 +103,9 @@
       "computationLevel": "full",
       "masterCount": 32,
       "location": "Table 1 (propagator definitions), Section 3.1 (general setup), Section 3.2 (DEQs), Eqs. (15)-(18) (alphabet and roots), Appendix A (MI list)",
-      "method": [],
+      "method": "IBP, DE, series_expansion",
       "reference": "arXiv:2308.11412, JHEP 12 (105), 2023",
-      "ancillaryFiles": [],
+      "ancillaryFiles": true,
       "description": "Planar double-box integral family PLA for two-loop $q\\bar{q} \\to \\gamma\\gamma$ form factors with massive top quark loop. The massless $k_1$-loop (3 propagators) forms one box and the massive $k_2$-loop (4 propagators with $m_t$) forms the adjacent box. 32 master integrals, differential equations in canonical logarithmic form with 21-letter alphabet containing 5 algebraically independent square roots (not simultaneously rationalizable). Solved semi-analytically via generalised power series expansion (DiffExp). Boundary conditions: all MIs vanish at $y=z=0$ except $f_1=1$ and $f_2$ (known analytically). Numerical validation against AMFlow to 200 digits. Corresponds to diagrams (a) in Fig. 1 where top quark couples to external photons.",
       "epsOrders": "-4,-3,-2,-1,0",
       "tools": [
@@ -156,7 +157,7 @@
       ],
       "description": "First of three planar two-loop four-point integral families (called PLA in the paper) used for di-jet and photon-plus-jet production via a heavy-quark loop. The top sector is a planar double box in which the right box runs entirely through the massive quark while the left box is massless, with one massless rung in the middle. Defined by 9 denominators (7 genuine propagators plus 2 ISPs). Contributes to the full 220 master-integral basis computed in epsilon-factorized form; the system closes on multiple polylogarithms plus two elliptic kernels (holomorphic period and an extra G-function). Complete analytic results through $\\mathcal{O}(\\varepsilon^0)$ of the two-loop amplitudes are provided, with differential equations and canonical basis in the accompanying Zenodo repository.",
       "epsOrders": "0",
-      "familyName": "planar double box with heavy-quark loop (PLA) / non-planar crossed double box with heavy-quark loop (NPA)",
+      "familyName": "planar double box with heavy-quark loop (PLA)",
       "method": "IBP, DE, series_expansion",
       "tools": [
         "QGRAF",
@@ -176,77 +177,12 @@
       "verifiedAt": "auto-loopedia"
     },
     {
-      "reference": "arXiv:1801.09696",
-      "authors": "",
-      "description": "Two-loop planar double-box family for gg->HH with 4 massive (mt) and 3 massless internal propagators. Same graph topology as D_6 but with different mass assignment: the rung (k1-k2)^2 is massive while propagators k1^2, (k1-p1-p2)^2, (k1-p1)^2 are massless. Expanded in small mt^2 for the amplitude at O(mt^16). One crossing family: D_26 = D_20(p4,p3,p1,p2). Total 12 master integrals across D_20 and D_26. Integration measure: (mu^2)^{(4-d)/2} e^{eps*gamma_E} d^d k / (i pi^{d/2}).",
-      "epsOrders": "",
-      "familyName": "D_20",
-      "method": "DE, IBP, Mellin-Barnes, series_expansion",
-      "tools": [
-        "FIRE",
-        "LiteRed",
-        "FORM",
-        "FIESTA",
-        "pySecDec"
-      ],
-      "ancillaryFiles": true,
-      "doi": "",
-      "texkey": "",
-      "masterCount": 8,
-      "dimScheme": "d=4-2*eps",
-      "computationLevel": "full",
-      "location": "Appendix A, two-loop family definitions",
-      "recordId": "bx_6459aa961576",
-      "verified": false,
-      "verifiedAt": ""
-    },
-    {
-      "reference": "arXiv:2308.11412 (JHEP 12 (105), 2023)",
-      "authors": "Becchetti, Matteo, Bonciani, Roberto, Cieri, Leandro, Coro, Federico, Ripani, Federico",
-      "description": "Called 'PLA' in the paper. Planar double box family for two-loop QCD corrections to diphoton production (q qbar -> gamma gamma) with a closed massive top-quark loop. One massless sub-loop (propagators k1^2, (k1-p1)^2, (k1+p2)^2) and one massive sub-loop (4 propagators with m_t^2). All external legs massless. 32 master integrals, all expressible in terms of MPLs. Canonical differential equations.",
-      "epsOrders": "0",
-      "familyName": "massive 2-loop 4-point planar double box A",
-      "method": "IBP, DE, series_expansion",
-      "tools": [
-        "Kira",
-        "FORM",
-        "DiffExp",
-        "AMFlow"
-      ],
-      "ancillaryFiles": true,
-      "doi": "10.1007/JHEP12(2023)105",
-      "texkey": "Becchetti:2023wev",
-      "masterCount": 32,
-      "dimScheme": "d=4-2*eps",
-      "computationLevel": "full",
-      "location": "Table 1 (propagator definitions), Section 3.1 (general setup), Section 3.2 (DEQs), Eqs. (15)-(18) (alphabet and roots), Appendix A (MI list)",
-      "recordId": "bx_bf582f851b2f",
-      "verified": false,
-      "verifiedAt": ""
-    },
-    {
-      "reference": "arXiv:2509.15315",
-      "authors": "",
-      "description": "First non-planar two-loop four-point family (called NPA in the paper), a crossed (non-planar) double box with the closed heavy-quark loop on the right side of the diagram and the external p1 p2 massless box on the left. Defined by 9 denominators (7 propagators plus 2 ISPs). Used in combination with NPB and the three planar families to reduce all two-loop helicity amplitudes for the five 2->2 processes mediated by a heavy-quark loop. Canonical, epsilon-factorized differential equations given in the Zenodo ancillary, yielding iterated integrals with both dlog and elliptic kernels through O(eps^0).",
-      "epsOrders": "0",
-      "familyName": "non-planar crossed double box with heavy-quark loop (NPA)",
-      "method": "IBP, DE, series_expansion",
-      "tools": [
-        "QGRAF",
-        "FORM",
-        "Reduze",
-        "Kira"
-      ],
-      "ancillaryFiles": true,
-      "doi": "",
-      "texkey": "",
-      "masterCount": 220,
-      "dimScheme": "d=4-2*eps",
-      "computationLevel": "full",
-      "location": "Appendix C, Table 4 (fig:toposNP); Fig. 3 (fig:gg_aa_diagrams); Sec. 3",
-      "recordId": "bx_eb4bea6f3e4f",
-      "verified": false,
-      "verifiedAt": ""
+      "reference": "arXiv:1712.02537",
+      "authors": "Matteo Becchetti, Roberto Bonciani",
+      "description": "The authors present the calculation of the master integrals needed for the evaluation of the NNLO QCD planar corrections to di-photon (and di-jet) production in hadronic collisions. The integrals are written in terms of Goncharov’s multiple polylogarithm. The results are valid and checked in the Euclidean region.",
+      "recordId": "1512725789.HfLj",
+      "verified": true,
+      "verifiedAt": "auto-loopedia"
     }
   ],
   "Names": [
@@ -257,7 +193,9 @@
     "D_20",
     "double-box with massive loop",
     "planar double box with heavy-quark loop (PLA)",
-    "massive 2-loop 4-point planar double box A"
+    "massive 2-loop 4-point planar double box A",
+    "Planar double box with equal internal masses",
+    "2-loop ladder"
   ],
   "Source": [
     "arXiv",

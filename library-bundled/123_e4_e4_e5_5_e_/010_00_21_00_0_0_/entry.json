@@ -4,7 +4,8 @@
     "FunctionClass": "MPL",
     "EpsilonOrder": "",
     "References": [
-        "arXiv:2112.07578"
+        "arXiv:2112.07578",
+        "arXiv:2007.09813 (JHEP 11 (045), 2020)"
     ],
     "Records": [
         {
@@ -16,7 +17,7 @@
                 "anc/form_factors_tensor_structures/form_factor_1.m"
             ],
             "reference": "arXiv:2112.07578, JHEP 04 (139), 2022",
-            "ancillaryFiles": [],
+            "ancillaryFiles": true,
             "recordId": "bf_42eebd1d3ff1",
             "masterCount": 61,
             "transcendentalWeight": 4,
@@ -30,10 +31,41 @@
             ],
             "description": "Non-planar two-loop integral family for the mixed QCD-electroweak corrections to $gg \\to Hg$, with 7 propagators (5 massless, 2 massive with mass $m_V$) and 2 irreducible scalar products. The 61 master integrals satisfy a canonical system of differential equations with a 62-letter alphabet involving 4 square roots. The MIs are expressible in terms of multiple polylogarithms and were computed analytically in arXiv:2006.05510. This paper provides an independent numerical evaluation via generalized power series expansions, with ancillary files for the DE matrices, boundary conditions, and amplitude form factors compatible with DiffExp.",
             "epsOrders": "",
-            "method": [],
+            "method": "DE, IBP, series_expansion",
             "dimScheme": "d=4-2*eps",
             "location": "Table 1 (propagator sets), Eq. (4.2), Figure 1 (right), Section 4",
             "familyName": "NP (Non-Planar)"
+        },
+        {
+            "reference": "arXiv:2007.09813 (JHEP 11 (045), 2020)",
+            "authors": "Bonetti, Marco, Panzer, Erik, Smirnov, Vladimir A., Tancredi, Lorenzo",
+            "description": "Non-planar integral family NP for two-loop mixed QCD-EW corrections to $gg \\to Hg$. Non-planar topology with crossed massive vector-boson propagators ($D_4,D_6$) and massless propagators ($D_1,D_2,D_3,D_5,D_7$). 9 denominators (7 propagators + 2 ISPs: $D_8=(l-p_1)^2-m_V^2$, $D_9=(k-p_1-p_3)^2$). 18 non-planar master integrals. Kinematics: $s=(p_1+p_2)^2$, $t=(p_1+p_3)^2$, $u=(p_2+p_3)^2$, $s+t+u=m_h^2$; $p_1^2=p_2^2=p_3^2=0$, $p_4^2=m_h^2$. Paper label: NP. Defined in Table 1 and eq. (2.4).",
+            "epsOrders": "",
+            "familyName": "2-loop 4-point non-planar with 2 massive vector-boson propagators (gg->Hg QCD-EW)",
+            "method": "DE",
+            "tools": [
+                "QGRAF",
+                "FORM",
+                "Reduze2",
+                "KIRA",
+                "FIRE5",
+                "FiniteFlow",
+                "HyperInt",
+                "GiNaC",
+                "PolyLogTools",
+                "PySecDec",
+                "FIESTA"
+            ],
+            "ancillaryFiles": true,
+            "doi": "10.1007/JHEP11(2020)045",
+            "texkey": "Bonetti:2020hqh",
+            "masterCount": 21,
+            "dimScheme": "d=4-2*eps",
+            "computationLevel": "full",
+            "location": "Table 1, eq.(2.7)",
+            "recordId": "bx_c8aa19e6671d",
+            "verified": false,
+            "verifiedAt": ""
         }
     ],
     "Names": [
@@ -63,8 +95,6 @@
     "commonNames": [
         "L2"
     ],
-    "Subsectors": [
-        "123|e24|e|e4|e|:100|200|0|00|0|"
-    ],
+    "Subsectors": [],
     "ParentSectors": []
 }

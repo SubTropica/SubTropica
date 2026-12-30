@@ -10,32 +10,6 @@
     ],
     "Records": [
         {
-            "ancillaryPaths": [
-                "results.m"
-            ],
-            "dimScheme": "d=4-2*eps",
-            "recordId": "bf_b7569facb0c7",
-            "familyName": "QQ_planar_doublebox",
-            "verified": true,
-            "verifiedAt": "auto-loopedia",
-            "authors": "Bianchi, Marco S., Leoni, Matias",
-            "texkey": "Bianchi:2016yiq",
-            "computationLevel": "full",
-            "masterCount": 25,
-            "transcendentalWeight": 4,
-            "location": "Eq.(2.1)-(2.2)",
-            "method": [],
-            "reference": "arXiv:1612.05609, Phys.Lett.B 777 (394), 2018",
-            "ancillaryFiles": [],
-            "description": "Planar double-box for $QQ\\to QQ$ with four equal-mass external legs and two internal massive propagators. 25 MIs via canonical DEs in GPLs. 16-letter alphabet.",
-            "epsOrders": "-4,-3,-2,-1,0,1,2,3,4",
-            "tools": [
-                "FIRE",
-                "LiteRed"
-            ],
-            "doi": "10.1016/j.physletb.2017.12.030"
-        },
-        {
             "reference": "arXiv:2110.15654",
             "authors": [
                 {
@@ -68,17 +42,53 @@
             "verifiedAt": "auto-loopedia"
         },
         {
-            "authors": "Kreer, Philipp Alexander, Weinzierl, Stefan",
-            "texkey": "Kreer:2021sdt",
+            "reference": "arXiv:1612.05609, Phys.Lett.B 777 (394), 2018",
+            "description": "The authors compute the planar 2-loop box master integrals involved in $QQ \\to QQ$, where $QQ$ are massive external quarks using the method of differential equations. Planar double-box for $QQ\\to QQ$ with four equal-mass external legs and two internal massive propagators. 25 MIs via canonical DEs in GPLs. 16-letter alphabet.",
+            "recordId": "1482239373.Z1Fv",
+            "computationLevel": "full",
+            "dimScheme": "d=4-2*eps",
+            "location": "Eq.(2.1)-(2.2)",
             "verified": true,
             "verifiedAt": "auto-loopedia",
+            "authors": [
+                {
+                    "full_name": "Bianchi, Marco S.",
+                    "inspire_id": 1061141
+                },
+                {
+                    "full_name": "Leoni, Matias",
+                    "inspire_id": 1069473
+                }
+            ],
+            "ancillaryPaths": [
+                "results.m"
+            ],
+            "familyName": "QQ_planar_doublebox",
+            "texkey": "Bianchi:2016yiq",
+            "masterCount": 25,
+            "transcendentalWeight": 4,
+            "method": "DE, IBP",
+            "ancillaryFiles": true,
+            "epsOrders": "-4,-3,-2,-1,0,1,2,3,4",
+            "tools": [
+                "FIRE",
+                "LiteRed"
+            ],
+            "doi": "10.1016/j.physletb.2017.12.030"
+        },
+        {
+            "epsOrders": "0,1,2,3,4",
+            "reference": "arXiv:2104.07488, Phys.Lett.B 819, 2021",
+            "authors": "Stefan Weinzierl, Philipp Alexander Kreer",
+            "description": "All 25 master integrals are expressed in terms of PolyLogarithms up to weight 4. The arXiv upload contains a ginac program for numerical evaluation up to a user specified number of digits. The canonical basis was first found by Marco Bianchi and Matias Leoni, so please also quote arXiv:1612.05609. Two-loop H-graph (planar double box) with equal internal masses, relevant at 3PM order for gravitational wave inspiral. 9-propagator auxiliary family ($P_4, P_6$ are ISPs). 25 master integrals to weight 4 in MPLs. DE with 17-letter alphabet and 4 square roots; $r_1$-$r_3$ simultaneously rationalized, $r_4$ handled via direct Feynman parameter integration with HyperInt.",
+            "masterCount": 25,
+            "recordId": "1619542441.v3Q1",
+            "verified": true,
+            "verifiedAt": "auto-loopedia",
+            "texkey": "Kreer:2021sdt",
             "ancillaryPaths": [
                 "anc/hequal-1.0.1.tar"
             ],
-            "reference": "arXiv:2104.07488, Phys.Lett.B 819, 2021",
-            "ancillaryFiles": [],
-            "recordId": "bf_1bdebc25a09d",
-            "masterCount": 25,
             "transcendentalWeight": 4,
             "computationLevel": "full",
             "doi": "10.1016/j.physletb.2021.136405",
@@ -93,9 +103,6 @@
                 "AMFlow",
                 "RationalizeRoots"
             ],
-            "description": "Two-loop H-graph (planar double box) with equal internal masses, relevant at 3PM order for gravitational wave inspiral. 9-propagator auxiliary family ($P_4, P_6$ are ISPs). 25 master integrals to weight 4 in MPLs. DE with 17-letter alphabet and 4 square roots; $r_1$-$r_3$ simultaneously rationalized, $r_4$ handled via direct Feynman parameter integration with HyperInt.",
-            "epsOrders": "-2,-1,0,1,2,3,4",
-            "method": [],
             "dimScheme": "d=4-2*eps",
             "location": "Eq. (2.1)-(2.3), Section 2",
             "familyName": "H-graph equal mass"
@@ -106,7 +113,9 @@
         "Planar double box",
         "QQ planar double box",
         "QQ_planar_doublebox",
-        "H-graph equal mass"
+        "H-graph equal mass",
+        "Planar double box (equal masses)",
+        "2-loop ladder"
     ],
     "Source": [
         "arXiv",

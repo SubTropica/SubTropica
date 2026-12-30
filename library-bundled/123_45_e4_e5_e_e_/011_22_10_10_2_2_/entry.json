@@ -1,11 +1,12 @@
 {
   "CNickelIndex": "123|45|e4|e5|e|e|:011|22|10|10|2|2|",
   "MassScales": 4,
-  "FunctionClass": "",
+  "FunctionClass": "MPL",
   "EpsilonOrder": "",
   "References": [
     "arXiv:2311.14669 (Phys.Rev.Lett. 132 (101601), 2024)",
-    "arXiv:2311.16219 (Comput.Phys.Commun. 303 (109278), 2024)"
+    "arXiv:2311.16219 (Comput.Phys.Commun. 303 (109278), 2024)",
+    "arXiv:2005.04236 (JHEP 11 (023), 2020)"
   ],
   "Records": [
     {
@@ -15,6 +16,29 @@
       "familyName": "PLD: Bhabha-dbox",
       "recordId": "bf_ded5cdbcac89",
       "verified": false
+    },
+    {
+      "reference": "arXiv:2005.04236 (JHEP 11 (023), 2020)",
+      "authors": "Parra-Martinez, Julio, Ruf, Michael S., Zeng, Mao",
+      "description": "Two-loop planar double-box (III/RT) topology with two massive matter lines (masses $m_1, m_2$) and three graviton (massless) propagators connecting them, plus two extra propagators $(k_1-q)^2$ and $(k_2-q)^2$ used as ISPs. Scalar integral $I_{RT} = I_{1,1,1,1,1,1,1,0,0}$. After soft expansion (linearized matter propagators) the family has 10 master integrals (vs 23 for the equal-mass full integral) organized into a canonical pure basis $(f_{RT,1..10})$, with even/odd-$|q|$ sectors. Differential equations are in canonical dlog form with alphabet $\\{x, x-1, x+1\\}$. Boundary conditions taken from the static (potential-region) limit; results expanded through $\\mathcal{O}(\\varepsilon^0)$ for the small-$q$ expansion of the full double-box.",
+      "epsOrders": "0",
+      "familyName": "Double-box (RT, III)",
+      "method": "IBP, DE",
+      "tools": [
+        "FIRE",
+        "epsilon",
+        "Fuchsia"
+      ],
+      "ancillaryFiles": true,
+      "doi": "10.1007/JHEP11(2020)023",
+      "texkey": "Parra-Martinez:2020dzs",
+      "masterCount": 10,
+      "dimScheme": "d=4-2*eps",
+      "computationLevel": "full",
+      "location": "Section 4.2.1, Eqs. (4.30)-(4.32) (eq:TwoLoopPropsFull), Fig. 7 (props_RT). Pure basis: Eqs. (4.39)-(4.48). Crossed version xRT.",
+      "recordId": "bx_5a4360e59c07",
+      "verified": false,
+      "verifiedAt": ""
     }
   ],
   "Names": [

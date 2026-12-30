@@ -1,0 +1,64 @@
+{
+  "CNickelIndex": "e112|e2|e|:1000|20|1|",
+  "MassScales": 2,
+  "FunctionClass": "MPL",
+  "EpsilonOrder": "-2,-1,0,1,2,3,4",
+  "References": [
+    "arXiv:1306.6344",
+    "arXiv:1404.4853"
+  ],
+  "Records": [
+    {
+      "epsOrders": "-2,-1,0,1,2",
+      "reference": "arXiv:1306.6344",
+      "authors": "Thomas Gehrmann, Lorenzo Tancredi, Erich Weihs",
+      "description": "The authors give the two-loop four-point master integrals with two massive external legs, with the same mass (in the appendix). All results are given in terms of generalized harmonic polylogarithms and all integrals have a common prefactor given in Eq. A.1.",
+      "recordId": "1501832717.u4ha",
+      "verified": false,
+      "verifiedAt": "",
+      "ancillaryFiles": false,
+      "texkey": "Gehrmann:2013cxs",
+      "doi": "10.1007/JHEP08(2013)070"
+    },
+    {
+      "epsOrders": "0,1,2,3,4",
+      "reference": "arXiv:1404.4853",
+      "authors": "Thomas Gehrmann, Andreas von Manteuffel, Lorenzo Tancredi, Erich Weihs",
+      "description": "The authors compute the full set of massless two-loop four-point functions with two off-shell legs with the same invariant mass relevant for diboson production at hadron colliders (qq̄→VV and gg→VV). The ε expansion is given in terms of multiple polylogarithms of uniform weight through to weight four. Results for physical scattering kinematics are optimized for numerical evaluations using Li2,2, Lin and log functions. In addition, expansions are provided at the production threshold and in the small mass limit.",
+      "recordId": "1503427763.GGKu",
+      "verified": false,
+      "verifiedAt": "",
+      "ancillaryFiles": false,
+      "masterCount": 2,
+      "texkey": "Gehrmann:2014bfa",
+      "doi": "10.1007/JHEP06(2014)032"
+    }
+  ],
+  "Names": [
+    "3-mass sunrise triangle (b)"
+  ],
+  "Source": [
+    "arXiv",
+    "Loopedia"
+  ],
+  "Loops": 2,
+  "NumPropagators": 4,
+  "Results": [],
+  "edges": "{{{1, 2}, 0}, {{1, 2}, 0}, {{1, 3}, 0}, {{2, 3}, 0}}",
+  "nodes": "{{1, M[1]}, {2, M[2]}, {3, M[1]}}",
+  "CanonicalName": "3-mass sunrise triangle (b)",
+  "MassConfig": {
+    "numEdges": 4,
+    "numMassiveEdges": 0,
+    "numMasslessEdges": 4,
+    "distinctInternalMasses": 0,
+    "internalMassLabels": [],
+    "edgeMassPattern": "0000",
+    "numExtLegs": 3,
+    "numOnshellMassiveExtLegs": 3,
+    "numMasslessExtLegs": 0,
+    "extLegSignature": "MMM"
+  },
+  "Subsectors": [],
+  "ParentSectors": []
+}

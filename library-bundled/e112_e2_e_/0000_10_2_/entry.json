@@ -1,0 +1,87 @@
+{
+  "CNickelIndex": "e112|e2|e|:0000|10|2|",
+  "MassScales": 2,
+  "FunctionClass": "unknown",
+  "EpsilonOrder": "all orders",
+  "References": [
+    "arXiv:hep-ph/9912329, Nucl.Phys.B 580 (485), 2000",
+    "arXiv:1402.7078",
+    "arXiv:1404.4853"
+  ],
+  "Records": [
+    {
+      "dimScheme": "d=D",
+      "recordId": "1498639591.j4IT",
+      "familyName": "2L-vertex-t4-MI1 / 2L-vertex-t4-MI2",
+      "verified": true,
+      "verifiedAt": "auto-loopedia",
+      "authors": "Gehrmann, T., Remiddi, E.",
+      "texkey": "Gehrmann:1999as",
+      "computationLevel": "full",
+      "masterCount": 1,
+      "location": "Eq. (4.4), Section 4.2",
+      "method": [],
+      "reference": "arXiv:hep-ph/9912329, Nucl.Phys.B 580 (485), 2000",
+      "ancillaryFiles": [],
+      "description": "The integrals in this paper are given as analytic functions in d dimensions, so that all orders in ε are covered. The common prefactor to all integrals is (4π)(4 - d)/2 (Γ(3 - d/2) Γ2(d/2 - 1))/Γ(d - 3). Be aware that all these integrals have at least one off-shell leg. Two-loop massless vertex (three-point) master integral with $t=4$ propagators and two off-shell external legs. First of two master integrals for this topology. The result involves Gauss ${}_2F_1$ and generalized ${}_3F_2$ hypergeometric functions for arbitrary $d$.",
+      "epsOrders": "all",
+      "tools": [
+        "FORM"
+      ],
+      "doi": "10.1016/S0550-3213(00)00223-6"
+    },
+    {
+      "epsOrders": "0,1,2,3,4",
+      "reference": "arXiv:1402.7078",
+      "authors": "Johannes M. Henn, Kirill Melnikov, Vladimir A. Smirnov",
+      "description": "The authors compute all two-loop planar master integrals needed for the computation of the production of off-shell vector bosons in hadron collisions. The arXiv contains files with all these integrals, while the definitions and prefactors are given in the paper in Sect. 7. The ε expansion is given in terms of multiple polylogarithms of uniform weight through to weight four.",
+      "recordId": "1499255367.06yH",
+      "verified": false,
+      "verifiedAt": "",
+      "ancillaryFiles": false,
+      "masterCount": 1,
+      "texkey": "Henn:2014lfa",
+      "doi": "10.1007/JHEP05(2014)090"
+    },
+    {
+      "epsOrders": "0,1,2,3,4",
+      "reference": "arXiv:1404.4853",
+      "authors": "Thomas Gehrmann, Andreas von Manteuffel, Lorenzo Tancredi, Erich Weihs",
+      "description": "The authors compute the full set of massless two-loop four-point functions with two off-shell legs with the same invariant mass relevant for diboson production at hadron colliders (qq̄→VV and gg→VV). The ε expansion is given in terms of multiple polylogarithms of uniform weight through to weight four. Results for physical scattering kinematics are optimized for numerical evaluations using Li2,2, Lin and log functions. In addition, expansions are provided at the production threshold and in the small mass limit.",
+      "recordId": "1503427763.7Uvp",
+      "verified": false,
+      "verifiedAt": "",
+      "ancillaryFiles": false,
+      "masterCount": 1,
+      "texkey": "Gehrmann:2014bfa",
+      "doi": "10.1007/JHEP06(2014)032"
+    }
+  ],
+  "Names": [
+    "2L-vertex-t4-MI1 / 2L-vertex-t4-MI2"
+  ],
+  "Source": [
+    "arXiv",
+    "Loopedia"
+  ],
+  "Loops": 2,
+  "NumPropagators": 4,
+  "Results": [],
+  "edges": "{{{1, 2}, 0}, {{1, 2}, 0}, {{1, 3}, 0}, {{2, 3}, 0}}",
+  "nodes": "{{1, 0}, {2, M[1]}, {3, M[2]}}",
+  "CanonicalName": "2-mass sunrise triangle (b)",
+  "MassConfig": {
+    "numEdges": 4,
+    "numMassiveEdges": 0,
+    "numMasslessEdges": 4,
+    "distinctInternalMasses": 0,
+    "internalMassLabels": [],
+    "edgeMassPattern": "0000",
+    "numExtLegs": 3,
+    "numOnshellMassiveExtLegs": 2,
+    "numMasslessExtLegs": 1,
+    "extLegSignature": "0MM"
+  },
+  "Subsectors": [],
+  "ParentSectors": []
+}

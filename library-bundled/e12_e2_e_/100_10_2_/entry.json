@@ -1,0 +1,65 @@
+{
+  "CNickelIndex": "e12|e2|e|:100|10|2|",
+  "MassScales": 2,
+  "FunctionClass": "unknown",
+  "EpsilonOrder": "0",
+  "References": [
+    "arXiv:2411.16941 (JHEP 07 (231), 2025)"
+  ],
+  "Records": [
+    {
+      "reference": "arXiv:2411.16941 (JHEP 07 (231), 2025)",
+      "authors": [
+        {
+          "full_name": "Belitsky, A.V.",
+          "inspire_id": 1016889
+        },
+        {
+          "full_name": "Bork, L.V.",
+          "inspire_id": 1051162
+        }
+      ],
+      "description": "One-loop triangle $\\operatorname{Tri}(p_1,p_2)$ contributing to the two-loop minimal $n=3$ off-shell form factor of $\\operatorname{tr}(\\phi_{12}^3)$ in planar $\\mathcal{N}=4$ sYM. All three external momenta $p_1,p_2,p_3$ are near their mass shell $p_i^2=-m$ and the operator momentum $q = p_1+p_2+p_3$ is off-shell ($q^2$ fixed to $-1$). The integral is the Davydychev-Ussyukina $\\Phi_1$ function evaluated at $x=y=m/s_{12}$; its near-mass-shell expansion through finite terms is given in Eq. (6.1) of the paper and encoded as T1[x] in anc/integrals.nb. Called $\\operatorname{Tri}(p_1,p_2)$ or $G_1$ in the paper.",
+      "epsOrders": "0",
+      "familyName": "3-mass one-loop triangle (off-shell 3-particle form factor)",
+      "method": "direct_integration",
+      "tools": [],
+      "ancillaryFiles": true,
+      "doi": "10.1007/JHEP07(2025)231",
+      "texkey": "Belitsky:2024dcf",
+      "masterCount": 0,
+      "dimScheme": "d=4-2*eps",
+      "computationLevel": "full",
+      "location": "Section 3 (Uplift), Eq. (3.4)-(3.8); Fig. fig2loop (a); near mass-shell expansion in Eq. (6.1)",
+      "recordId": "bx_6522dd8612b6",
+      "verified": false,
+      "verifiedAt": ""
+    }
+  ],
+  "Names": [
+    "3-mass one-loop triangle (off-shell 3-particle form factor)"
+  ],
+  "Source": [
+    "arXiv"
+  ],
+  "Loops": 1,
+  "NumPropagators": 3,
+  "Results": [],
+  "edges": "{{{1, 2}, 0}, {{1, 3}, 0}, {{2, 3}, 0}}",
+  "nodes": "{{1, M[1]}, {2, M[1]}, {3, M[2]}}",
+  "CanonicalName": "3-mass triangle (e)",
+  "MassConfig": {
+    "numEdges": 3,
+    "numMassiveEdges": 0,
+    "numMasslessEdges": 3,
+    "distinctInternalMasses": 0,
+    "internalMassLabels": [],
+    "edgeMassPattern": "000",
+    "numExtLegs": 3,
+    "numOnshellMassiveExtLegs": 3,
+    "numMasslessExtLegs": 0,
+    "extLegSignature": "MMM"
+  },
+  "Subsectors": [],
+  "ParentSectors": []
+}

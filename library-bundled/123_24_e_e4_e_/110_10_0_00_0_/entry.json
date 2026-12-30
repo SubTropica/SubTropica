@@ -1,85 +1,15 @@
 {
   "CNickelIndex": "123|24|e|e4|e|:110|10|0|00|0|",
   "MassScales": 1,
-  "FunctionClass": "MPL",
-  "EpsilonOrder": "0",
-  "References": [
-    "arXiv:1703.09692 (Comput.Phys.Commun. 222 (313), 2018)",
-    "arXiv:1502.06595 (Comput.Phys.Commun. 196 (470), 2015)",
-    "arXiv:2112.09145"
-  ],
-  "Records": [
-    {
-      "reference": "arXiv:1703.09692 (Comput.Phys.Commun. 222 (313), 2018)",
-      "authors": "Borowka, S., Heinrich, G., Jahn, S., Jones, S.P., Kerner, M., Schlenk, J., Zirke, T.",
-      "description": "Two-loop three-point vertex graph (called P126 in Davydychev:2003mv) consisting of a massive triangle (three propagators with mass m, solid lines) attached to three massless propagators (dashed). External legs p1, p2 are massless and p3 is off-shell. pySecDec produces numerical results through O(eps^0) at the kinematic point p3^2=9, m^2=1, in agreement with the analytic result of Davydychev:2003mv (Tab. triangle2L).",
-      "epsOrders": "0",
-      "familyName": "triangle2L (P126)",
-      "method": "sector_decomposition",
-      "tools": [
-        "pySecDec"
-      ],
-      "ancillaryFiles": false,
-      "doi": "10.1016/j.cpc.2017.09.015",
-      "texkey": "Borowka:2017idc",
-      "masterCount": 0,
-      "dimScheme": "d=4-2*eps",
-      "computationLevel": "numerical",
-      "location": "Section 5.2, Fig. P126, Tab. triangle2L",
-      "recordId": "bx_5c23c6c59b62",
-      "verified": false,
-      "verifiedAt": ""
-    },
-    {
-      "reference": "arXiv:1502.06595 (Comput.Phys.Commun. 196 (470), 2015)",
-      "authors": "Borowka, S., Heinrich, G., Jones, S.P., Kerner, M., Schlenk, J., Zirke, T.",
-      "description": "Two-loop three-point function with a massive triangle subloop, called P126 in SecDec version 2. Numerical evaluation by SecDec-3.0 at a single kinematic point. Total runtime 144 s. Analytical results known from Davydychev-Smirnov and Bonciani et al; threshold scan in Borowka:2012yc.",
-      "epsOrders": "0",
-      "familyName": "2_triangle_2L (P126)",
-      "method": "sector_decomposition",
-      "tools": [
-        "SecDec"
-      ],
-      "ancillaryFiles": false,
-      "doi": "10.1016/j.cpc.2015.05.022",
-      "texkey": "Borowka:2015mxa",
-      "masterCount": 0,
-      "dimScheme": "d=4-2*eps",
-      "computationLevel": "numerical",
-      "location": "Section 5.2, Fig. 8",
-      "recordId": "bx_c2e6bc3a2d0f",
-      "verified": false,
-      "verifiedAt": ""
-    },
-    {
-      "reference": "arXiv:2112.09145",
-      "authors": "Winterhalder, R., Magerya, V., Villa, E., Jones, S.P., Kerner, M., Butter, A., Heinrich, G., Plehn, T.",
-      "description": "Two-loop three-point function with a massive sub-triangle, occurring in NLO corrections to Higgs production via gluon fusion. Six propagators: three massive (mass m, forming the inner triangle) and three massless (forming the outer triangle). Three external legs: p1, p2 massless (gluons); p3 off-shell (Higgs, p3^2=m_H^2). Has 5 Feynman parameters. Analytic results known. Matches pySecDec example triangle2L. Used as benchmark for neural network contour deformation.",
-      "epsOrders": "0",
-      "familyName": "triangle2L",
-      "method": "sector_decomposition",
-      "tools": [
-        "pySecDec"
-      ],
-      "ancillaryFiles": false,
-      "doi": "",
-      "texkey": "",
-      "masterCount": 0,
-      "dimScheme": "d=4-2*eps",
-      "computationLevel": "numerical",
-      "location": "Figure 1 (bottom left), Section 2",
-      "recordId": "bx_2821a349bd6e",
-      "verified": false,
-      "verifiedAt": ""
-    }
-  ],
+  "FunctionClass": "unknown",
+  "EpsilonOrder": "",
+  "References": [],
+  "Records": [],
   "Names": [
-    "triangle2L (P126)",
-    "2_triangle_2L (P126)",
-    "triangle2L"
+    "Triangle-box, 3 massive propagators (c)"
   ],
   "Source": [
-    "arXiv"
+    "SubTropica"
   ],
   "Loops": 2,
   "NumPropagators": 6,

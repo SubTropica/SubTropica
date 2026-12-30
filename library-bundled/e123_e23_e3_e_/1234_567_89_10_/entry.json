@@ -1,11 +1,12 @@
 {
 	"CNickelIndex": "e123|e23|e3|e|:1234|567|89|10|",
 	"MassScales": 12,
-	"FunctionClass": "",
+	"FunctionClass": "unknown",
 	"EpsilonOrder": "",
 	"References": [
 		"arXiv:2311.14669 (Phys.Rev.Lett. 132 (101601), 2024)",
-		"arXiv:2311.16219 (Comput.Phys.Commun. 303 (109278), 2024)"
+		"arXiv:2311.16219 (Comput.Phys.Commun. 303 (109278), 2024)",
+		"arXiv:2302.08955"
 	],
 	"Records": [
 		{
@@ -15,6 +16,41 @@
 			"familyName": "PLD: env",
 			"recordId": "bf_a80b12d335fd",
 			"verified": false
+		},
+		{
+			"reference": "arXiv:2302.08955",
+			"authors": [
+				{
+					"full_name": "Borinsky, Michael",
+					"inspire_id": 1640938
+				},
+				{
+					"full_name": "Munch, Henrik J.",
+					"inspire_id": 2000628
+				},
+				{
+					"full_name": "Tellander, Felix",
+					"inspire_id": 1898337
+				}
+			],
+			"description": "Non-planar three-loop four-point envelope diagram ($K_4$ with two additional diagonal edges, giving three internal vertices along with the 4 external ones) in $D = 4 - 2\\varepsilon$ dimensions. Edges $(0,2)$ and $(1,3)$ carry squared propagators (edge weight 2). All six internal masses and all four external legs are distinct and generic. Evaluated up to $\\varepsilon^6$ using tropical sampling with $N=10^8$ samples, verified against pySecDec.",
+			"epsOrders": "6",
+			"familyName": "Three-loop four-point non-planar envelope diagram (all masses distinct)",
+			"method": "tropical, direct_integration",
+			"tools": [
+				"pySecDec",
+				"AMFlow"
+			],
+			"ancillaryFiles": false,
+			"doi": "",
+			"texkey": "",
+			"masterCount": 0,
+			"dimScheme": "d=4-2*eps",
+			"computationLevel": "full",
+			"location": "Section 5.2 (A 3-loop 4-point envelope diagram), label sec:3L_4pt",
+			"recordId": "bx_c98cf020c306",
+			"verified": false,
+			"verifiedAt": ""
 		}
 	],
 	"Names": [

@@ -12,7 +12,6 @@
     "arXiv:1909.04777 (JHEP 02 (099), 2020)",
     "arXiv:2303.11657 (Phys.Rev.D 108 (7), 2023)",
     "arXiv:2405.18178 (JHEP 09 (018), 2024)",
-    "arXiv:2007.08360, Phys.Rev.D 102, 2020",
     "arXiv:2502.12127 (JHEP 09 (118), 2025)",
     "arXiv:hep-ph/0106243",
     "arXiv:2412.21054",
@@ -31,19 +30,19 @@
       "verified": true,
       "verifiedAt": "auto-loopedia",
       "reference": "arXiv:1104.2787, JHEP 06 (100), 2011",
-      "ancillaryFiles": [],
-      "recordId": "bf_4cbc5b64532f",
+      "ancillaryFiles": false,
+      "recordId": "1502126180.wmqg",
       "masterCount": 1,
       "transcendentalWeight": 3,
       "computationLevel": "full",
       "doi": "10.1007/JHEP06(2011)100",
       "tools": [],
-      "description": "One-loop scalar hexagon integral in $D=6$ dimensions with all massless external legs. Result in terms of classical polylogarithms up to weight 3.",
-      "epsOrders": "all orders",
-      "method": [],
+      "description": "The massless one-loop on-shell hexagon integral is computed by use of a differential equation. The integral is IR- and UV-finite. The result involves classical polylogarithms. One-loop scalar hexagon integral in $D=6$ dimensions with all massless external legs. Result in terms of classical polylogarithms up to weight 3.",
+      "epsOrders": "all_orders",
+      "method": "DE, direct_integration",
       "dimScheme": "d=2m-2*eps",
       "location": "Eq.(2), Eq.(4)",
-      "familyName": "Phi6 / Omega1"
+      "familyName": "Phi6"
     },
     {
       "reference": "arXiv:1104.2781",
@@ -61,19 +60,19 @@
           "inspire_id": 988366
         }
       ],
-      "description": "Scalar one-loop massless hexagon integral in strictly $D=6$ dimensions with six lightlike external momenta ($p_i^2=0$). The integral is UV/IR finite, so no dimensional regularization is needed, although the authors derive a Mellin-Barnes representation in $D=6-2\\varepsilon$ (via AMBRE) and resolve spurious singularities using MB and MBresolve before setting $\\varepsilon=0$. The integral is dual conformally invariant and can be written as $(x_{14}^2 x_{25}^2 x_{36}^2)^{-1} I_6(u_1,u_2,u_3)$ where $u_i$ are the three dual conformal cross ratios. The threefold MB integral is converted into a three-fold Euler-type parametric integral and evaluated in terms of multiple polylogarithms, then simplified using the symbol map (Goncharov-Spradlin-Vergu-Volovich reparametrization of the $u_i$ in terms of six $\\mathbb{CP}^1$ points). The final closed-form answer is of uniform transcendental weight three, expressed through classical polylogarithms $\\operatorname{Li}_n$ with arguments $x_i^\\pm$ built from $\\sqrt{\\Delta}$, $\\Delta = (u_1+u_2+u_3-1)^2 - 4 u_1 u_2 u_3$.",
+      "description": "The massless one-loop on-shell hexagon integral is computed in D = 6 by use of Mellin-Barnes and direct integration techniques. The integral is IR- and UV-finite. The result involves classical polylogarithms. Scalar one-loop massless hexagon integral in strictly $D=6$ dimensions with six lightlike external momenta ($p_i^2=0$). The integral is UV/IR finite, so no dimensional regularization is needed, although the authors derive a Mellin-Barnes representation in $D=6-2\\varepsilon$ (via AMBRE) and resolve spurious singularities using MB and MBresolve before setting $\\varepsilon=0$. The integral is dual conformally invariant and can be written as $(x_{14}^2 x_{25}^2 x_{36}^2)^{-1} I_6(u_1,u_2,u_3)$ where $u_i$ are the three dual conformal cross ratios. The threefold MB integral is converted into a three-fold Euler-type parametric integral and evaluated in terms of multiple polylogarithms, then simplified using the symbol map (Goncharov-Spradlin-Vergu-Volovich reparametrization of the $u_i$ in terms of six $\\mathbb{CP}^1$ points). The final closed-form answer is of uniform transcendental weight three, expressed through classical polylogarithms $\\operatorname{Li}_n$ with arguments $x_i^\\pm$ built from $\\sqrt{\\Delta}$, $\\Delta = (u_1+u_2+u_3-1)^2 - 4 u_1 u_2 u_3$.",
       "epsOrders": "",
       "familyName": "massless 1-loop hexagon (6-point, D=6)",
       "method": "Mellin-Barnes, direct_integration",
       "tools": [],
       "ancillaryFiles": false,
-      "doi": "",
-      "texkey": "",
+      "doi": "10.1016/j.physletb.2011.07.079",
+      "texkey": "DelDuca:2011ne",
       "masterCount": 1,
       "dimScheme": "d=D",
       "computationLevel": "full",
       "location": "Eq. (1) [eq:massless_hexagon]; result in Eq. [eq:result]",
-      "recordId": "bx_6b5968b67e2f",
+      "recordId": "1505802263.T4Pa",
       "verified": true,
       "verifiedAt": "auto-loopedia"
     },
@@ -143,24 +142,6 @@
       "doi": "10.1007/JHEP09(2024)018"
     },
     {
-      "reference": "arXiv:2007.08360, Phys.Rev.D 102, 2020",
-      "authors": "Ananthanarayan, B., Banik, Sumit, Friot, Samuel, Ghosh, Shayan",
-      "description": "Off-shell massless six-point hexagon conformal Feynman integral with generic propagator powers $a,b,c,d,e,f$ in $D$ dimensions. Star graph topology. Result: 26-term linear combination of generalized Horn-type multiple hypergeometric series from 9-fold MB representation.",
-      "epsOrders": "all orders",
-      "familyName": "I_6 (hexagon)",
-      "method": "Mellin-Barnes + series_expansion",
-      "tools": [],
-      "ancillaryFiles": false,
-      "doi": "10.1103/PhysRevD.102.091901",
-      "texkey": "Ananthanarayan:2020ncn",
-      "dimScheme": "d=D",
-      "computationLevel": "full",
-      "location": "Eq.(12), Appendix B",
-      "recordId": "bf_bf768cd745ad",
-      "verified": true,
-      "verifiedAt": "auto-loopedia"
-    },
-    {
       "reference": "arXiv:2502.12127 (JHEP 09 (118), 2025)",
       "authors": "Alkalaev, Konstantin, Mandrygin, Semyon",
       "description": "Parametric one-loop six-point conformal integral in $D$ dimensions with arbitrary propagator powers $a_1,...,a_6$ summing to $D$. The bipartite Mellin-Barnes first part is expanded as Lauricella $F_D^{(3)}$ type series in nine cross-ratios (Eq. 8.1). Three master functions identified by analytic continuation generate 18 basis functions under the cyclic group $\\mathbb{Z}_6$. The paper shows that these 18 functions reproduce only 9 of the 10 pentagon basis functions under the reduction $a_l=0$, establishing that the $\\mathbb{Z}_6$-orbit of the naive master set is incomplete: additional master functions are required and are the subject of the forthcoming Part II. Thus the hexagon family is presented as a not-yet-fully-reconstructed family.",
@@ -176,42 +157,6 @@
       "computationLevel": "partial_cut",
       "location": "Section 8 (sec:hex), Eqs. (8.1)-(8.9)",
       "recordId": "bx_c646a87929f7",
-      "verified": true,
-      "verifiedAt": "auto-loopedia"
-    },
-    {
-      "reference": "arXiv:hep-ph/0106243",
-      "authors": [
-        {
-          "full_name": "Binoth, T.",
-          "inspire_id": 1016306
-        },
-        {
-          "full_name": "Guillet, J.P.",
-          "inspire_id": 1007287
-        },
-        {
-          "full_name": "Heinrich, G.",
-          "inspire_id": 1006298
-        },
-        {
-          "full_name": "Schubert, C.",
-          "inspire_id": 989669
-        }
-      ],
-      "description": "Massless one-loop scalar hexagon $I_6^n$ with six light-like external momenta, appearing in the one-loop six-scalar amplitude in the Yukawa model. Reduced to a sum of six pentagons via Eq. (hexa_red) using $\\det(G)=0$ for six external legs in four dimensions. The amplitude is IR finite; after reduction to boxes and triangles it is expressed via logs and dilogarithms.",
-      "epsOrders": "0",
-      "familyName": "massless 1-loop hexagon (6 propagators)",
-      "method": "direct_integration",
-      "tools": [],
-      "ancillaryFiles": false,
-      "doi": "",
-      "texkey": "",
-      "masterCount": 0,
-      "dimScheme": "d=4-2*eps",
-      "computationLevel": "full",
-      "location": "Eq. (amp_graph) Section 3; reduction Eq. (hexa_red)",
-      "recordId": "bx_2a2fb7f81918",
       "verified": true,
       "verifiedAt": "auto-loopedia"
     },
@@ -328,31 +273,18 @@
       "verifiedAt": "auto-loopedia"
     },
     {
-      "reference": "hep-ph/0106243",
+      "reference": "arXiv:hep-ph/0106243",
       "authors": "T. Binoth, J. P. Guillet, G. Heinrich, C. Schubert",
-      "description": "A compact result for the massless one-loop on-shell hexagon integral in $D=4-2\\varepsilon$ is given in terms of known lower point functions.",
+      "description": "A compact result for the massless one-loop on-shell hexagon integral in $D=4-2\\varepsilon$ is given in terms of known lower point functions. Massless one-loop scalar hexagon $I_6^n$ with six light-like external momenta, appearing in the one-loop six-scalar amplitude in the Yukawa model. Reduced to a sum of six pentagons via Eq. (hexa_red) using $\\det(G)=0$ for six external legs in four dimensions. The amplitude is IR finite; after reduction to boxes and triangles it is expressed via logs and dilogarithms.",
       "recordId": "1515694949.BFdb",
       "verified": true,
-      "verifiedAt": "auto-loopedia"
-    },
-    {
-      "reference": "arXiv:1104.2787 (JHEP 06 (100), 2011)",
-      "authors": "Dixon, Lance J., Drummond, James M., Henn, Johannes M.",
-      "description": "One-loop scalar hexagon integral in D=6 dimensions with all massless external legs. Result in terms of classical polylogarithms up to weight 3.",
-      "epsOrders": "all_orders",
-      "familyName": "Phi6",
-      "method": "DE, direct_integration",
-      "tools": [],
-      "ancillaryFiles": false,
-      "doi": "10.1007/JHEP06(2011)100",
-      "texkey": "Dixon:2011ng",
-      "masterCount": 1,
-      "dimScheme": "d=2m-2*eps",
+      "verifiedAt": "auto-loopedia",
+      "epsOrders": "0",
+      "familyName": "massless 1-loop hexagon (6 propagators)",
+      "method": "direct_integration",
+      "dimScheme": "d=4-2*eps",
       "computationLevel": "full",
-      "location": "Eq.(2), Eq.(4)",
-      "recordId": "bx_c0ba05b1446c",
-      "verified": false,
-      "verifiedAt": ""
+      "location": "Eq. (amp_graph) Section 3; reduction Eq. (hexa_red)"
     },
     {
       "reference": "arXiv:1104.2787 (JHEP 06 (100), 2011)",

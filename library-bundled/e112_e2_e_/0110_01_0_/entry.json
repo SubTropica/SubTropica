@@ -1,79 +1,15 @@
 {
   "CNickelIndex": "e112|e2|e|:0110|01|0|",
   "MassScales": 1,
-  "FunctionClass": "elliptic",
-  "EpsilonOrder": "all_orders",
-  "References": [
-    "arXiv:1712.04441",
-    "arXiv:1807.01007"
-  ],
-  "Records": [
-    {
-      "reference": "arXiv:1712.04441",
-      "authors": [
-        {
-          "full_name": "Hidding, Martijn",
-          "inspire_id": 1826965
-        },
-        {
-          "full_name": "Moriello, Francesco",
-          "inspire_id": 1799374
-        }
-      ],
-      "description": "Two-loop triangle diagram with a massive bubble insertion, relevant for QCD corrections to heavy quark pair production. Has the equal-mass sunrise as a subtopology. One master integral in the top sector. Computed in $d=4-2\\varepsilon$ with a dot on one massive propagator to ensure finiteness ($T_{1,2,1,1}$). The integral is expressed as a one-fold integral over a polylogarithmic integrand divided by $x$, with the elliptic curve arising from the equal-mass sunrise subtopology. Solved in terms of $E_4$-functions via canonical differential equations for the 6-master-integral IPP basis. Analytic continuation to the physical region validated against FIESTA.",
-      "epsOrders": "all_orders",
-      "familyName": "triangle_with_bubble",
-      "method": "DE, direct_integration",
-      "tools": [
-        "HyperInt",
-        "FIRE",
-        "FIESTA"
-      ],
-      "ancillaryFiles": false,
-      "doi": "",
-      "texkey": "",
-      "masterCount": 6,
-      "dimScheme": "d=4-2*eps",
-      "computationLevel": "full",
-      "location": "Sec 5.2, Eqs. (60)-(65)",
-      "recordId": "bx_9bc71fafb257",
-      "verified": false,
-      "verifiedAt": ""
-    },
-    {
-      "reference": "arXiv:1807.01007",
-      "authors": [
-        {
-          "full_name": "Adams, Luise",
-          "inspire_id": 1259450
-        },
-        {
-          "full_name": "Weinzierl, Stefan",
-          "inspire_id": 983857
-        }
-      ],
-      "description": "One of the four example graphs of Fig. 3: a second two-loop three-point function depending on $x=p^2/m^2$, topologically distinct from figex3 but still built around the equal-mass sunrise subtopology and with at least one light-like external leg. Solid internal lines carry mass $m$, dashed internal lines are massless. As with the other Fig. 3 examples, the paper quotes the integral only graphically; explicit propagator momenta are not given, so propagators, edges, and external-vertex labels are reported as null. The Picard-Fuchs operator factorizes into first-order factors times the single second-order irreducible operator of the sunrise, so after the change of variable to the modular parameter $\\tau$ and an appropriate rotation of the master-integral basis the differential equation is $\\varepsilon$-factorized and the all-orders solution is given by iterated integrals of modular forms of $\\Gamma_1(6)$.",
-      "epsOrders": "all_orders",
-      "familyName": "two-loop three-point function with one light-like leg containing equal-mass sunrise subtopology (example 4) / two-loop three-point function with one light-like leg containing equal-mass sunrise subtopology (example 3)",
-      "method": "DE",
-      "tools": [],
-      "ancillaryFiles": false,
-      "doi": "",
-      "texkey": "",
-      "masterCount": 0,
-      "dimScheme": "d=2-2*eps",
-      "computationLevel": "full",
-      "location": "Fig. 3 (figex4); Section 'Feynman integrals evaluating to iterated integrals of modular forms'",
-      "recordId": "bx_71aabed4b463",
-      "verified": false,
-      "verifiedAt": ""
-    }
-  ],
+  "FunctionClass": "unknown",
+  "EpsilonOrder": "0",
+  "References": [],
+  "Records": [],
   "Names": [
-    "triangle_with_bubble"
+    "Sunrise triangle, 3 massive propagators"
   ],
   "Source": [
-    "arXiv"
+    "SubTropica"
   ],
   "Loops": 2,
   "NumPropagators": 4,

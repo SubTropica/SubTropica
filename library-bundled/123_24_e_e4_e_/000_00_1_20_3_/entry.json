@@ -15,7 +15,8 @@
     "arXiv:1207.3824",
     "arXiv:2311.14669 (Phys.Rev.Lett. 132 (101601), 2024)",
     "arXiv:2311.16219 (Comput.Phys.Commun. 303 (109278), 2024)",
-    "arXiv:hep-ph/9307327 (Phys.Atom.Nucl. 56 (1553-1557), 1993)"
+    "arXiv:hep-ph/9307327 (Phys.Atom.Nucl. 56 (1553-1557), 1993)",
+    "arXiv:1712.09215 (Lett.Math.Phys. 109 (497-564), 2019)"
   ],
   "Records": [
     {
@@ -63,25 +64,6 @@
       "computationLevel": "full",
       "location": "Eq. (30), Section 4.3, second diagram",
       "recordId": "bx_3d81fd13d7dc",
-      "verified": false,
-      "verifiedAt": ""
-    },
-    {
-      "reference": "arXiv:hep-ph/9402223 (Phys.Lett.B 332 (159), 1994)",
-      "authors": "Usyukina, Natalia I., Davydychev, Andrei I.",
-      "description": "Two-loop planar ladder three-point diagram with massless propagators and all off-shell external momenta. Result expressed in terms of $\\Phi^{(2)}$ function involving polylogarithms up to $\\operatorname{Li}_4$.",
-      "epsOrders": "",
-      "familyName": "planar ladder (fig.1a)",
-      "method": "uniqueness, direct_integration",
-      "tools": [],
-      "ancillaryFiles": true,
-      "doi": "10.1016/0370-2693(94)90874-5",
-      "texkey": "Usyukina:1994iw",
-      "masterCount": 0,
-      "dimScheme": "d=4",
-      "computationLevel": "full",
-      "location": "eq.(14), eq.(15), sec.3",
-      "recordId": "bx_3f67467adc38",
       "verified": false,
       "verifiedAt": ""
     },
@@ -151,24 +133,6 @@
       "verified": false
     },
     {
-      "reference": "arXiv:2311.14669 (Phys.Rev.Lett. 132 (101601), 2024)",
-      "authors": "Fevola, C., Mizera, S., Telen, S.",
-      "description": "Landau singularities of the planar triangle-bubble with zero internal, equal external masses, computed via principal Landau determinants.",
-      "familyName": "PLD: pltrb",
-      "structural": {
-        "corrections": [
-          {
-            "date": "2026-06-10",
-            "action": "recanonicalized",
-            "from": "123|24|e|e4|e|:000|00|1|20|2|",
-            "note": "v1.2.3 release curation: re-keyed from non-canonical home"
-          }
-        ]
-      },
-      "recordId": "bf_d23fb429d420",
-      "verified": false
-    },
-    {
       "reference": "arXiv:hep-ph/9307327 (Phys.Atom.Nucl. 56 (1553-1557), 1993)",
       "authors": [
         {
@@ -195,6 +159,71 @@
       "recordId": "bx_6308eabbd689",
       "verified": false,
       "verifiedAt": ""
+    },
+    {
+      "reference": "arXiv:1712.09215 (Lett.Math.Phys. 109 (497-564), 2019)",
+      "authors": [
+        {
+          "full_name": "Bitoun, Thomas",
+          "inspire_id": 2478405
+        },
+        {
+          "full_name": "Bogner, Christian",
+          "inspire_id": 1051674
+        },
+        {
+          "full_name": "Klausen, Rene Pascal",
+          "inspire_id": 1760367
+        },
+        {
+          "full_name": "Panzer, Erik",
+          "inspire_id": 1261632
+        }
+      ],
+      "description": "Massless two-loop three-point graph with 6 propagators. Pedagogical example for parametric representation and ISP counting.",
+      "epsOrders": "",
+      "familyName": "Double triangle",
+      "method": "IBP",
+      "tools": [],
+      "ancillaryFiles": false,
+      "doi": "10.1007/s11005-018-1114-8",
+      "texkey": "Bitoun:2017nre",
+      "masterCount": 0,
+      "dimScheme": "d=D",
+      "computationLevel": "IBP_only",
+      "location": "Appendix A.1, Figure 9",
+      "recordId": "bx_0e60d385eab7",
+      "verified": false,
+      "verifiedAt": ""
+    },
+    {
+      "reference": "arXiv:hep-ph/9402223 (Phys.Lett.B 332 (159), 1994)",
+      "authors": "Usyukina, Natalia I., Davydychev, Andrei I.",
+      "description": "Two-loop planar ladder three-point diagram with massless propagators and all off-shell external momenta. Result expressed in terms of $\\Phi^{(2)}$ function involving polylogarithms up to $\\operatorname{Li}_4$.",
+      "epsOrders": "",
+      "familyName": "planar ladder (fig.1a)",
+      "method": "uniqueness, direct_integration",
+      "tools": [],
+      "ancillaryFiles": true,
+      "doi": "10.1016/0370-2693(94)90874-5",
+      "texkey": "Usyukina:1994iw",
+      "masterCount": 0,
+      "dimScheme": "d=4",
+      "computationLevel": "full",
+      "location": "eq.(14), eq.(15), sec.3",
+      "recordId": "bx_3f67467adc38",
+      "verified": false,
+      "verifiedAt": ""
+    },
+    {
+      "epsOrders": "0",
+      "reference": "Phys. Lett. B298 (1993) 363–370",
+      "authors": "Natalia I. Ussyukina, Andrei I. Davydychev",
+      "description": "The result for the scalar off-shell planar (ladder-type) two-loop three-point diagram is expressed in terms of polylogarithms up to the fourth order. It is valid in four dimensions, for general non-singular values of the three external momenta squared. \"Non-singular\" means that the momenta squared are non-zero, and there are no collinear and other infrared singularities.",
+      "recordId": "1503507622.tGEa",
+      "verified": true,
+      "verifiedAt": "auto-loopedia",
+      "title": "An approach to the evaluation of three and four point ladder diagrams"
     }
   ],
   "Results": [
@@ -276,10 +305,15 @@
     "planar ladder (fig.1a)",
     "T_L (two-loop three-point ladder)",
     "two-loop triangle-box",
-    "Triangle-box, massless propagators, 3 distinct external masses"
+    "Triangle-box, massless propagators, 3 distinct external masses",
+    "All-mass planar double triangle (3-point)",
+    "3-mass planar double triangle (3-point)",
+    "Planar double triangle (3-point)",
+    "Ladder vertex"
   ],
   "Source": [
-    "arXiv"
+    "arXiv",
+    "Loopedia"
   ],
   "Loops": 2,
   "NumPropagators": 6,

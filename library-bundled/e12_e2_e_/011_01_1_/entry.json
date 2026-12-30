@@ -2,59 +2,14 @@
   "CNickelIndex": "e12|e2|e|:011|01|1|",
   "MassScales": 1,
   "FunctionClass": "MPL",
-  "EpsilonOrder": "4",
-  "References": [
-    "arXiv:2603.05444",
-    "arXiv:hep-th/0012189 (Nucl.Phys.B 605 (266), 2001)"
-  ],
-  "Records": [
-    {
-      "reference": "arXiv:2603.05444",
-      "authors": "Jones, Stephen P., Olsson, Anton, Stone, Thomas",
-      "description": "One-loop triangle with all three propagators carrying equal mass $m$. Two external legs massless, one off-shell with $p^2 > 4 m^2$ (above threshold). Used to demonstrate GCAD-based resolution for massive integrals.",
-      "epsOrders": "4",
-      "familyName": "all-massive 1-loop triangle",
-      "method": "sector_decomposition",
-      "tools": [
-        "pySecDec"
-      ],
-      "ancillaryFiles": false,
-      "doi": "",
-      "texkey": "Jones:2026dxy",
-      "masterCount": 0,
-      "dimScheme": "d=4-2*eps",
-      "computationLevel": "numerical",
-      "location": "Eq. (3.5), Section 3.2, Figure 2",
-      "recordId": "bx_2c17afc3e85b",
-      "verified": false,
-      "verifiedAt": ""
-    },
-    {
-      "reference": "arXiv:hep-th/0012189 (Nucl.Phys.B 605 (266), 2001)",
-      "authors": "Davydychev, Andrei I., Kalmykov, M.Yu.",
-      "description": "One-loop triangle J_3(1,1,1;m) with three equal internal masses m and two on-shell massless legs (p1^2=p2^2=0), p3 off-shell. Relevant for Higgs decay into two photons or two gluons via a massive quark loop. Reduces to a 3F2(1,1,1+eps; 3/2,2; p3^2/4m^2). Even orders eps^{2l} expressible in Ls_j; odd orders (starting eps^3) require a new weight-5 binomial-sum constant chi_5 = Sigma_{1;-;2}^{3;-}(1) (Eq. 3.18). Explicit eps-expansion through eps^4 at z=1/4 (p3^2=m^2) given in Eq. (3.20).",
-      "epsOrders": "4",
-      "familyName": "equal-mass 1-loop triangle with two massless legs (Higgs-to-two-photon type)",
-      "method": "direct_integration, Mellin-Barnes",
-      "tools": [],
-      "ancillaryFiles": false,
-      "doi": "10.1016/S0550-3213(01)00095-5",
-      "texkey": "Davydychev:2000na",
-      "masterCount": 1,
-      "dimScheme": "d=4-2*eps",
-      "computationLevel": "full",
-      "location": "Section 3.3, Eqs. (3.13)-(3.27)",
-      "recordId": "bx_d96caa5ab0b0",
-      "verified": false,
-      "verifiedAt": ""
-    }
-  ],
+  "EpsilonOrder": "0",
+  "References": [],
+  "Records": [],
   "Names": [
-    "all-massive 1-loop triangle",
-    "equal-mass 1-loop triangle with two massless legs (Higgs-to-two-photon type)"
+    "Equal-mass triangle (b)"
   ],
   "Source": [
-    "arXiv"
+    "SubTropica"
   ],
   "Loops": 1,
   "NumPropagators": 3,

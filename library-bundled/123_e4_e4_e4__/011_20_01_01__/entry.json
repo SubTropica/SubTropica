@@ -4,7 +4,10 @@
   "FunctionClass": "elliptic",
   "EpsilonOrder": "≤ 4",
   "References": [
-    "arXiv:1701.05905"
+    "arXiv:1701.05905",
+    "arXiv:2305.14090",
+    "arXiv:2110.07968 (JHEP 03 (079), 2022)",
+    "arXiv:1810.03818 (JHEP 02 (139), 2019)"
   ],
   "Records": [
     {
@@ -18,6 +21,82 @@
       "location": "Eq.(2.1)",
       "verified": true,
       "verifiedAt": "auto-loopedia"
+    },
+    {
+      "reference": "arXiv:2305.14090",
+      "authors": [
+        {
+          "full_name": "Görges, Lennard",
+          "inspire_id": 2661968
+        },
+        {
+          "full_name": "Nega, Christoph",
+          "inspire_id": 1969299
+        },
+        {
+          "full_name": "Tancredi, Lorenzo",
+          "inspire_id": 1284289
+        },
+        {
+          "full_name": "Wagner, Fabian J.",
+          "inspire_id": 2606401
+        }
+      ],
+      "description": "Two-loop non-planar triangle with four massive and two massless propagators. Single dimensionless variable $z=-m^2/s$. Elliptic curve geometry in top sector. 9 polylogarithmic and 2 elliptic master integrals. No extra function $G$ needed for $\\varepsilon$-factorisation; only $\\varpi_0$ appears in the GM connection (not its derivative).",
+      "epsOrders": "",
+      "familyName": "non-planar triangle 1 (single-scale)",
+      "method": "DE",
+      "tools": [],
+      "ancillaryFiles": true,
+      "doi": "",
+      "texkey": "",
+      "masterCount": 11,
+      "dimScheme": "d=4-2*eps",
+      "computationLevel": "DE_only",
+      "location": "Section 3.1 (Sec3_Applications.tex), eq. (3.1)-(3.12)",
+      "recordId": "bx_4bf34f69050d",
+      "verified": false,
+      "verifiedAt": ""
+    },
+    {
+      "reference": "arXiv:2110.07968 (JHEP 03 (079), 2022)",
+      "authors": "Frellesvig, Hjalte",
+      "description": "Nonplanar double triangle with internal mass $m$ on four propagators, two massless propagators. 6 genuine propagators, 1 ISP. 11 master integrals total, 2 in the highest elliptic sector. $\\varepsilon$-factorized differential equations obtained with complete elliptic integrals $K$ and $E$.",
+      "epsOrders": "",
+      "familyName": "elliptic nonplanar double triangle",
+      "method": "IBP, DE",
+      "tools": [
+        "Kira"
+      ],
+      "ancillaryFiles": true,
+      "doi": "10.1007/JHEP03(2022)079",
+      "texkey": "Frellesvig:2021hkr",
+      "masterCount": 11,
+      "dimScheme": "d=4-2*eps",
+      "computationLevel": "full",
+      "location": "sec. 4.2",
+      "recordId": "bx_7ae328e426ab",
+      "verified": false,
+      "verifiedAt": ""
+    },
+    {
+      "reference": "arXiv:1810.03818 (JHEP 02 (139), 2019)",
+      "authors": "Mastrolia, Pierpaolo, Mizera, Sebastian",
+      "description": "Two-loop non-planar three-point function with one off-shell external leg ($p_1^2=s$) and two massless legs ($p_2^2=p_3^2=0$), with four massive internal propagators (mass $m$) and two massless internal propagators ($k_1$ and $p_1-k_1$). The paper computes the maximal cut in Baikov representation using intersection theory of twisted cocycles, identifying a basis of three master integrals on the maximal cut in generic $D$ dimensions and derives the Pfaffian/differential equation system in the variable $x$ defined by $4 m^2/s = (1-x)^2/x$ (alphabet $\\{x-1, x, x+1\\}$). In the strict $D=4$ limit the basis collapses to two and the geometry is that of an elliptic curve branching at $\\{-\\rho,-s,s,\\rho\\}$ with $\\rho = \\sqrt{s(s+16 m^2)}$. An ISP $D_7 = 2(p_2+k_1)^2 - p_1^2$ is introduced. Computation_level is maximal_cut: master integrals are not evaluated, only the IBP-equivalent intersection-number decomposition and the resulting differential equations are derived.",
+      "epsOrders": "",
+      "familyName": "two-loop non-planar triangle with massive internal lines",
+      "method": "intersection, DE",
+      "tools": [],
+      "ancillaryFiles": false,
+      "doi": "10.1007/JHEP02(2019)139",
+      "texkey": "Mastrolia:2018uzb",
+      "masterCount": 3,
+      "dimScheme": "d=D",
+      "computationLevel": "maximal_cut",
+      "location": "Section 2, Eq. (2.10)-(2.11) (diagram and propagators); Section 5 (D=4 elliptic case)",
+      "recordId": "bx_6bcb496bfe19",
+      "verified": false,
+      "verifiedAt": ""
     }
   ],
   "Source": [

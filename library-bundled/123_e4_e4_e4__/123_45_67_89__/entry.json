@@ -1,11 +1,14 @@
 {
   "CNickelIndex": "123|e4|e4|e4||:123|45|67|89||",
   "MassScales": 10,
-  "FunctionClass": "",
+  "FunctionClass": "hypergeometric",
   "EpsilonOrder": "",
   "References": [
     "arXiv:2311.14669 (Phys.Rev.Lett. 132 (101601), 2024)",
-    "arXiv:2311.16219 (Comput.Phys.Commun. 303 (109278), 2024)"
+    "arXiv:2311.16219 (Comput.Phys.Commun. 303 (109278), 2024)",
+    "arXiv:2405.18755",
+    "arXiv:2209.10962 (Lett.Math.Phys. 113 (37), 2023)",
+    "arXiv:2512.13794"
   ],
   "Records": [
     {
@@ -17,26 +20,71 @@
       "verified": false
     },
     {
-      "reference": "arXiv:2311.14669 (Phys.Rev.Lett. 132 (101601), 2024)",
-      "authors": "Fevola, C., Mizera, S., Telen, S.",
-      "description": "Landau singularities of the non-planar triangle-bubble with generic internal, equal external masses, computed via principal Landau determinants.",
-      "familyName": "PLD: npltrb",
-      "structural": {
-        "corrections": [
-          {
-            "date": "2026-06-10",
-            "action": "recanonicalized",
-            "from": "123|e4|e4|e4||:123|45|46|78||",
-            "note": "v1.2.3 release curation: re-keyed from non-canonical home"
-          }
-        ]
-      },
-      "recordId": "bf_66eb27c9b3ba",
-      "verified": false
+      "reference": "arXiv:2405.18755",
+      "authors": [
+        {
+          "full_name": "Passarino, Giampiero",
+          "inspire_id": 994109
+        }
+      ],
+      "description": "Two-loop crossed delta-kite three-point diagram with six internal propagators and crossing between the two-loop sub-topologies. Equal internal masses and massless external legs are treated explicitly; the second Symanzik polynomial is cast in quadratic form and the x integration yields a generalized Fox function.",
+      "epsOrders": "",
+      "familyName": "two-loop crossed delta-kite 3-point (6 propagators)",
+      "method": "direct_integration, Mellin-Barnes",
+      "tools": [],
+      "ancillaryFiles": false,
+      "doi": "",
+      "texkey": "",
+      "masterCount": 0,
+      "dimScheme": "d=D",
+      "computationLevel": "full",
+      "location": "Section 5.2, Section 5.6; Fig. 4",
+      "recordId": "bx_bf17dda65875",
+      "verified": false,
+      "verifiedAt": ""
+    },
+    {
+      "reference": "arXiv:2209.10962 (Lett.Math.Phys. 113 (37), 2023)",
+      "authors": "Lairez, Pierre, Vanhove, Pierre",
+      "description": "Two-loop tardigrade (3-point, non-planar) in $D=4$ with 6 generic masses. Minimal Picard-Fuchs operator is order 2 for generic parameters; reduces to order 1 ($t(t-4) d/dt + 2t - 6$) for all-equal masses and kinematics.",
+      "epsOrders": "",
+      "familyName": "tardigrade 3-point",
+      "method": "DE",
+      "tools": [],
+      "ancillaryFiles": true,
+      "doi": "10.1007/s11005-023-01661-3",
+      "texkey": "Lairez:2022zkj",
+      "masterCount": 0,
+      "dimScheme": "d=4",
+      "computationLevel": "DE_only",
+      "location": "Section 5.2",
+      "recordId": "bx_0cd4e344bae6",
+      "verified": false,
+      "verifiedAt": ""
+    },
+    {
+      "reference": "arXiv:2512.13794",
+      "authors": "Bargiela, Piotr, Frellesvig, Hjalte, Marzucca, Robin, Morales, Roger, Seefeld, Florian, Wilhelm, Matthias, Yang, Tong-Zhi",
+      "description": "$I^{**}_{2,2,2}$ two-loop topology with three internal paths of lengths a=2, b=2, c=2 (neither $v_L$ nor $v_R$ carries an external leg); 3-point integral, non-planar. Geometry: 1 ISP; max cut ∫dz/√P_4(z); elliptic curve (§3.4 Type 1.2). All internal and external masses are nonzero and different. The geometry is that of the maximal cut.",
+      "epsOrders": "",
+      "familyName": "I^{**}_{2,2,2}",
+      "method": "maximal_cut, Baikov",
+      "tools": [],
+      "ancillaryFiles": false,
+      "doi": "",
+      "texkey": "Bargiela:2025vwl",
+      "masterCount": 0,
+      "dimScheme": "d=4-2*eps",
+      "computationLevel": "topology",
+      "location": "§3.4 Type 1.2",
+      "recordId": "bx_64379643e434",
+      "verified": false,
+      "verifiedAt": ""
     }
   ],
   "Names": [
-    "Non-planar crossed triangle, 6-mass propagators, 3 distinct external masses"
+    "Non-planar crossed triangle, 6-mass propagators, 3 distinct external masses",
+    "$I^{**}_{2,2,2}$"
   ],
   "Source": "PLD",
   "Loops": 2,

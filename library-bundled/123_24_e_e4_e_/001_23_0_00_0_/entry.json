@@ -2,67 +2,14 @@
   "CNickelIndex": "123|24|e|e4|e|:001|23|0|00|0|",
   "MassScales": 3,
   "FunctionClass": "unknown",
-  "EpsilonOrder": "-4,-3,-2,-1,0",
-  "References": [
-    "arXiv:2305.19768"
-  ],
-  "Records": [
-    {
-      "authors": [
-        {
-          "full_name": "Heinrich, G.",
-          "inspire_id": 1006298
-        },
-        {
-          "full_name": "Jones, S.P.",
-          "inspire_id": 1357945
-        },
-        {
-          "full_name": "Kerner, M.",
-          "inspire_id": 1234959
-        },
-        {
-          "full_name": "Magerya, V.",
-          "inspire_id": 1909862
-        },
-        {
-          "full_name": "Olsson, A.",
-          "inspire_id": 2777138
-        },
-        {
-          "full_name": "Schlenk, J.",
-          "inspire_id": 1280161
-        }
-      ],
-      "ancillaryPaths": [
-        "generate_muon_decay2L.py",
-        "integrate_muon_decay2L.py"
-      ],
-      "ancillaryFiles": [],
-      "recordId": "bf_5f16ea951191",
-      "epsOrders": "-4,-3,-2,-1,0",
-      "location": "Section 3.1.2, Figure 3, Eq. (3), code in generate_muon_decay2L.py",
-      "texkey": "",
-      "verified": false,
-      "verifiedAt": "",
-      "reference": "arXiv:2305.19768",
-      "masterCount": 0,
-      "computationLevel": "numerical",
-      "doi": "",
-      "tools": [
-        "pySecDec"
-      ],
-      "description": "Two-loop three-point integral with three distinct mass scales ($m_t, m_W, m_Z$) from muon decay. Defined via LoopIntegralFromGraph with 6 internal lines. The integral is asymptotically expanded in the limit of small tau-mass ($m_t^2$) up to order 1 using expansion by regions, generating terms with powers $(m_t^2)^0, (m_t^2)^1, (m_t^2)^{1-\\varepsilon}, (m_t^2)^{1-2\\varepsilon}$. Numerical result given at $s=3, m_W^2=0.78, m_Z^2=1.0$.",
-      "method": [],
-      "dimScheme": "d=4-2*eps",
-      "familyName": "muon_decay2L"
-    }
-  ],
+  "EpsilonOrder": "0",
+  "References": [],
+  "Records": [],
   "Names": [
     "2-loop muon decay"
   ],
   "Source": [
-    "arXiv"
+    "SubTropica"
   ],
   "Loops": 2,
   "NumPropagators": 6,

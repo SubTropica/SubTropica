@@ -18,7 +18,14 @@
     "arXiv:hep-ph/9307327 (Phys.Atom.Nucl. 56 (1553-1557), 1993)",
     "arXiv:1912.11067 (JHEP 08 (2020) 029)",
     "arXiv:hep-th/9709216 (J. Math. Phys. 39 (1998) 4299)",
-    "arXiv:hep-ph/9212308 (Phys. Lett. B 302 (1993) 299-308)"
+    "arXiv:hep-ph/9212308 (Phys. Lett. B 302 (1993) 299-308)",
+    "arXiv:2302.08955",
+    "arXiv:2201.03593 (doi: 10.1007/978-3-030-99558-4)",
+    "arXiv:hep-ph/0106243 (Nucl.Phys.B 615 (385-401), 2001)",
+    "arXiv:2207.07843 (PoS LL2022 (015), 2022)",
+    "arXiv:2408.14304 (JHEP 01 (006), 2025)",
+    "arXiv:2507.17815 (JHEP 01 (014), 2026)",
+    "arXiv:1911.01540 (Commun.Num.Theor.Phys. 15 (221), 2021)"
   ],
   "Records": [
     {
@@ -37,7 +44,7 @@
       ],
       "description": "One-loop massless triangle with three off-shell legs. Leading order is the Bloch-Wigner dilogarithm.",
       "epsOrders": "all orders",
-      "method": [],
+      "method": "direct_integration",
       "dimScheme": "d=4-2*eps",
       "location": "Example 4.3",
       "familyName": "Delta1_triangle"
@@ -57,7 +64,7 @@
       "tools": [],
       "description": "One-loop triangle with massless propagators and three nonzero external masses, finite in $D=4$. Weight-2 result in $z,\\bar{z}$ variables. Single and double cuts computed, integral reconstructed from cuts via dispersion.",
       "epsOrders": "-2,-1,0",
-      "method": [],
+      "method": "direct_integration, unitarity, dispersion",
       "dimScheme": "d=4-2*eps",
       "location": "Section 4.1, eqs.(4.1)-(4.11)",
       "familyName": "T (three-mass triangle)"
@@ -76,7 +83,7 @@
       "tools": [],
       "description": "One-loop massless triangle in $d=2$ with generic propagator powers. Result: sv Gauss $_2F_1$.",
       "epsOrders": "all orders",
-      "method": [],
+      "method": "direct_integration, intersection",
       "dimScheme": "d=2",
       "location": "Section 4.2",
       "familyName": "Star_3 (triangle d=2)"
@@ -99,7 +106,7 @@
       ],
       "description": "One-loop massless triangle integral with three off-shell external legs ($x_1=p_1^2, x_2=p_2^2, x_3=(p_1+p_2)^2$) in $d=4$, with general conformal weights specialized to $c_0=4, c_1=c_2=c_3=2$ (unit propagator powers $\\nu_1=\\nu_2=\\nu_3=1$). The integral satisfies a system of three conformal second-order PDEs generating a holonomic $D_3$-ideal $I_3$ of rank 4. The four linearly independent solutions (eq. 2.11) span the analytic continuation space and are expressed in terms of dilogarithms $\\operatorname{Li}_2$ and logarithms. Canonical series solutions are computed via the SST (Saito-Sturmfels-Takayama) algorithm and independently recovered via Wasow's method for Fuchsian systems. Singular locus: $\\{x_1=0\\} \\cup \\{x_2=0\\} \\cup \\{x_3=0\\} \\cup \\{\\lambda=0\\}$ where $\\lambda = x_1^2+x_2^2+x_3^2-2(x_1 x_2+x_1 x_3+x_2 x_3)$.",
       "epsOrders": "",
-      "method": [],
+      "method": "DE, series_expansion",
       "dimScheme": "d=4",
       "location": "Eq. (2.1), Fig. 1; analytic result Eq. (2.7); solutions Eqs. (2.11)-(2.14); conformal PDE system Eqs. (2.3)-(2.5)",
       "familyName": "one-loop triangle (three-mass)"
@@ -241,6 +248,229 @@
       "verified": false,
       "verifiedAt": "",
       "recordId": "bx_48b60345dfdc"
+    },
+    {
+      "reference": "arXiv:2302.08955",
+      "authors": [
+        {
+          "full_name": "Borinsky, Michael",
+          "inspire_id": 1640938
+        },
+        {
+          "full_name": "Munch, Henrik J.",
+          "inspire_id": 2000628
+        },
+        {
+          "full_name": "Tellander, Felix",
+          "inspire_id": 1898337
+        }
+      ],
+      "description": "One-loop three-point conformal integral in $D = 2$ with edge weights $\\nu_i = 1/2$, obtained by reducing a 4-point conformal integral after sending $x_3$ to infinity. All internal lines are massless; external momenta taken Euclidean with $p_0^2 = -2, p_1^2 = -3, p_2^2 = -5$. The analytic result is expressible in terms of elliptic K-functions of single-valued complex cross ratios $z, \\bar{z}$ (Corcoran et al. [2104.12776]). feyntrop reproduces the leading $\\varepsilon^0$ value $9.97192$ at $\\lambda=0, N=10^8$, illustrating fast Euclidean performance on an elliptic integrand. Called a '1-loop 4-point elliptic conformal integral' in the paper but reduced to 3-point form by conformal symmetry.",
+      "epsOrders": "0",
+      "familyName": "One-loop three-point conformal triangle integral with half-integer edge weights (elliptic)",
+      "method": "tropical, direct_integration",
+      "tools": [],
+      "ancillaryFiles": false,
+      "doi": "",
+      "texkey": "",
+      "masterCount": 0,
+      "dimScheme": "d=2",
+      "computationLevel": "full",
+      "location": "Section 5.7 (An elliptic, conformal, 4-point integral), label sec:conformal, eq. (conformal_integral)",
+      "recordId": "bx_6443f7d69adf",
+      "verified": false,
+      "verifiedAt": ""
+    },
+    {
+      "reference": "arXiv:2201.03593 (doi: 10.1007/978-3-030-99558-4)",
+      "authors": "Weinzierl, Stefan",
+      "description": "Three-mass one-loop triangle with all three external invariants nonzero. Finite integral expressed in terms of Clausen functions $\\operatorname{Cl}_2$ in the region $p_i^2<0, \\Delta_3<0$, and in terms of dilogarithms $\\operatorname{Li}_2$ with the variables $x=p_1^2/p_3^2, y=p_2^2/p_3^2$ in the alternative region. Discussed analytically with explicit imaginary parts.",
+      "epsOrders": "0",
+      "familyName": "three-mass scalar triangle I_3^{3m}",
+      "method": "direct_integration",
+      "tools": [],
+      "ancillaryFiles": false,
+      "doi": "10.1007/978-3-030-99558-4",
+      "texkey": "Weinzierl:2022eaz",
+      "masterCount": 1,
+      "dimScheme": "d=4-2*eps",
+      "computationLevel": "full",
+      "location": "Appendix 'Scalar one-loop integrals', Sec. 'Massless scalar one-loop integrals', three-point functions, lines ~70-140",
+      "recordId": "bx_d69046b35667",
+      "verified": false,
+      "verifiedAt": ""
+    },
+    {
+      "reference": "arXiv:hep-ph/0106243 (Nucl.Phys.B 615 (385-401), 2001)",
+      "authors": [
+        {
+          "full_name": "Binoth, T.",
+          "inspire_id": 1016306
+        },
+        {
+          "full_name": "Guillet, J.P.",
+          "inspire_id": 1007287
+        },
+        {
+          "full_name": "Heinrich, G.",
+          "inspire_id": 1006298
+        },
+        {
+          "full_name": "Schubert, C.",
+          "inspire_id": 989669
+        }
+      ],
+      "description": "Finite 4D triangle with all legs off-shell; result $-1/\\sqrt{\\lambda} \\cdot$ (dilogs $\\operatorname{Li}_2$ plus $\\log^2$ terms), $\\lambda$ the Kallen function of $s_{12},s_{34},s_{56}$.",
+      "epsOrders": "",
+      "familyName": "massless 1-loop triangle with three off-shell legs",
+      "method": "direct_integration",
+      "tools": [],
+      "ancillaryFiles": false,
+      "doi": "10.1016/S0550-3213(01)00436-9",
+      "texkey": "Binoth:2001vma",
+      "masterCount": 0,
+      "dimScheme": "d=4",
+      "computationLevel": "full",
+      "location": "Appendix Eq. (tri)",
+      "recordId": "bx_18e11688df08",
+      "verified": false,
+      "verifiedAt": ""
+    },
+    {
+      "reference": "arXiv:2207.07843 (PoS LL2022 (015), 2022)",
+      "authors": [
+        {
+          "full_name": "Gardi, Einan",
+          "inspire_id": 1019159
+        },
+        {
+          "full_name": "Abreu, Samuel",
+          "inspire_id": 1287226
+        },
+        {
+          "full_name": "Britto, Ruth",
+          "inspire_id": 1015279
+        },
+        {
+          "full_name": "Duhr, Claude",
+          "inspire_id": 1040449
+        },
+        {
+          "full_name": "Matthew, James",
+          "inspire_id": 1946788
+        }
+      ],
+      "description": "One-loop triangle with three massless internal propagators and three off-shell external legs; primary illustration of the diagrammatic coaction in Eq. (1.2). At leading $\\varepsilon$ order equals the Bloch-Wigner single-valued dilogarithm in cross-ratios $z,\\bar{z}$.",
+      "epsOrders": "0",
+      "familyName": "off-shell massless 1-loop triangle (3 propagators)",
+      "method": "direct_integration",
+      "tools": [],
+      "ancillaryFiles": false,
+      "doi": "10.22323/1.416.0015",
+      "texkey": "Gardi:2022wro",
+      "masterCount": 4,
+      "dimScheme": "d=4-2*eps",
+      "computationLevel": "full",
+      "location": "Eq. (1.2) and Section 3",
+      "recordId": "bx_1f10b2614afa",
+      "verified": false,
+      "verifiedAt": ""
+    },
+    {
+      "reference": "arXiv:2408.14304 (JHEP 01 (006), 2025)",
+      "authors": [
+        {
+          "full_name": "Chakraborty, Mrigankamauli",
+          "inspire_id": 2619973
+        },
+        {
+          "full_name": "Herzog, Franz",
+          "inspire_id": 1078232
+        }
+      ],
+      "description": "Fully off-shell massless one-loop three-point function used as the pedagogical worked example for expansion by subgraph in the asymptotic Hopf algebra. Leading-$\\varepsilon$ result quoted via Zagier's single-valued dilogarithm; expansion in small $p_3$ displayed to first three orders and cross-checked via expansion-by-subgraph (hard-region triangle + soft-region bubble).",
+      "epsOrders": "0",
+      "familyName": "off-shell massless 1-loop triangle",
+      "method": "direct_integration",
+      "tools": [],
+      "ancillaryFiles": false,
+      "doi": "10.1007/JHEP01(2025)006",
+      "texkey": "Chakraborty:2024uzz",
+      "masterCount": 1,
+      "dimScheme": "d=4-2*eps",
+      "computationLevel": "full",
+      "location": "Section 2.4; Eqs. after (2.10) and (2.11)",
+      "recordId": "bx_1146bca695fc",
+      "verified": false,
+      "verifiedAt": ""
+    },
+    {
+      "reference": "arXiv:2507.17815 (JHEP 01 (014), 2026)",
+      "authors": [
+        {
+          "full_name": "Barrera, Oscar",
+          "inspire_id": 2957072
+        },
+        {
+          "full_name": "Dersy, Aurélien",
+          "inspire_id": 2083042
+        },
+        {
+          "full_name": "Husain, Rabia",
+          "inspire_id": 1925286
+        },
+        {
+          "full_name": "Schwartz, Matthew D.",
+          "inspire_id": 1019662
+        },
+        {
+          "full_name": "Zhang, Xiaoyuan",
+          "inspire_id": 1806305
+        }
+      ],
+      "description": "Called $T_1$ in Section 4.3 and $T$ in Section 4.1. Massless scalar triangle with three off-shell legs. Propagators given explicitly in Eq. (2): $k^2, (p_2-k)^2, (p_3+k)^2$. Finite in $d=4$, uniform transcendental weight 2. In Example 1, specialized to $p_1^2=p_2^2=-m^2$ with 3-letter alphabet $\\{x, 1+x, 1-x\\}$, prefactor $P(x)=x/(m^2(1-x^2))$, 17 basis functions. In Example 3, general three-mass kinematics with conformal variables $z \\bar{z}=p_2^2/p_1^2, (1-z)(1-\\bar{z})=p_3^2/p_1^2$ and 5-letter alphabet. Result: $[2\\operatorname{Li}_2(z)-2\\operatorname{Li}_2(\\bar{z})+\\ln(z \\bar{z})\\ln((1-z)/(1-\\bar{z}))]/(z-\\bar{z})$.",
+      "epsOrders": "0",
+      "familyName": "1-loop massless three-mass triangle",
+      "method": "DE, IBP",
+      "tools": [
+        "AMFlow",
+        "SOFIA",
+        "BLADE",
+        "Kira",
+        "FireFly",
+        "GiNaC",
+        "Fplll",
+        "PolyLogTools"
+      ],
+      "ancillaryFiles": false,
+      "doi": "10.1007/JHEP01(2026)014",
+      "texkey": "Barrera:2025uin",
+      "masterCount": 0,
+      "dimScheme": "d=4-2*eps",
+      "computationLevel": "full",
+      "location": "Eq. (2), Sections 4.1 and 4.3",
+      "recordId": "bx_b93866f2bb02",
+      "verified": false,
+      "verifiedAt": ""
+    },
+    {
+      "reference": "arXiv:1911.01540 (Commun.Num.Theor.Phys. 15 (221), 2021)",
+      "authors": "Tapušković, Matija",
+      "description": "One-loop three-edge cycle (triangle) graph with all three internal masses vanishing and all three external momenta q_1,q_2,q_3 non-vanishing (off-shell). Theorem 2 of the paper computes the motivic Galois coaction in d=4 dimensions: Delta I_G^m = I_G^m tensor (L^dr)^2 + (a_1 log^m(q_2^2/q_3^2) + a_2 log^m(q_1^2/q_3^2)) tensor (log^dr(f_1) + log^dr(f_2)) L^dr + 1 tensor I_G^dr, where f_1, f_2 are explicit functions of q_1^2, q_2^2, q_3^2 involving the Kallen square root. The result lives at weight 2 (dilog), but motivic logarithms in the coaction cannot be straightforwardly identified with motivic periods of subquotient graphs since the contracted bubble subgraphs are divergent; the paper resolves this via blow-ups / affine motives.",
+      "epsOrders": "",
+      "familyName": "fully off-shell massless one-loop triangle",
+      "method": "direct_integration",
+      "tools": [],
+      "ancillaryFiles": false,
+      "doi": "10.4310/CNTP.2021.v15.n2.a1",
+      "texkey": "Tapuskovic:2019cpr",
+      "masterCount": 0,
+      "dimScheme": "d=4",
+      "computationLevel": "full",
+      "location": "Section 1 (Theorem 2); Section 4.2 (triangle with all internal masses vanishing)",
+      "recordId": "bx_0a38333274b1",
+      "verified": false,
+      "verifiedAt": ""
     }
   ],
   "Results": [

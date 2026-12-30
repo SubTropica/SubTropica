@@ -11,27 +11,29 @@
       "epsOrders": "0,1,2,3,4",
       "reference": "arXiv:1404.5590",
       "authors": "Fabrizio Caola, Johannes M. Henn, Kirill Melnikov, Vladimir A. Smirnov",
-      "description": "The authors compute all two-loop non-planar master integrals needed for the computation of the production of off-shell vector bosons in hadron collisions. The arXiv contains files with all these integrals, while the definitions and prefactors are given in the paper in Sect. 5. The $\\varepsilon$ expansion is given in terms of multiple polylogarithms of uniform weight through to weight four.",
+      "description": "The authors compute all two-loop non-planar master integrals needed for the computation of the production of off-shell vector bosons in hadron collisions. The arXiv contains files with all these integrals, while the definitions and prefactors are given in the paper in Sect. 5. The ε expansion is given in terms of multiple polylogarithms of uniform weight through to weight four.",
+      "recordId": "1499262058.pk4U",
+      "verified": false,
+      "verifiedAt": "",
+      "ancillaryFiles": false,
       "masterCount": 1,
-      "recordId": "1499262058.JrKw",
-      "verified": true,
-      "verifiedAt": "auto-loopedia"
+      "texkey": "Caola:2014lpa",
+      "doi": "10.1007/JHEP09(2014)043"
     }
+  ],
+  "Names": [
+    "2-mass non-planar double box (e)"
   ],
   "Source": [
     "arXiv",
     "Loopedia"
   ],
+  "Loops": 2,
+  "NumPropagators": 6,
   "Results": [],
-  "Names": [
-    "2-mass non-planar penta-triangle",
-    "two-mass non-planar penta-triangle",
-    "Non-planar penta-triangle",
-    "Crossed penta-triangle"
-  ],
   "edges": "{{{1, 2}, 0}, {{1, 3}, 0}, {{1, 4}, 0}, {{2, 5}, 0}, {{3, 5}, 0}, {{4, 5}, 0}}",
-  "nodes": "{{2, 0}, {3, 0}, {4, M[3]}, {5, M[4]}}",
-  "CanonicalName": "2-mass non-planar double box (b)",
+  "nodes": "{{2, 0}, {3, 0}, {4, M[1]}, {5, M[2]}}",
+  "CanonicalName": "2-mass non-planar double box (e)",
   "MassConfig": {
     "numEdges": 6,
     "numMassiveEdges": 0,
@@ -44,13 +46,6 @@
     "numMasslessExtLegs": 2,
     "extLegSignature": "00MM"
   },
-  "Subsectors": [
-    "123|e23|e|e|:000|100|0|2|",
-    "e123|e23|e|e|:0000|100|0|2|"
-  ],
-  "ParentSectors": [
-    "123|e4|e4|e5|5|e|:000|00|10|00|0|2|"
-  ],
-  "Loops": 2,
-  "NumPropagators": 6
+  "Subsectors": [],
+  "ParentSectors": []
 }

@@ -1,7 +1,9 @@
 {
   "CNickelIndex": "e12|e3|e4|e5|e5|e|:100|20|30|40|50|6|",
   "CanonicalName": "Massless hexagon",
-  "Names": [],
+  "Names": [
+    "Massless hexagon"
+  ],
   "commonNames": [],
   "edges": "{{{1, 2}, 0}, {{2, 3}, 0}, {{3, 4}, 0}, {{4, 5}, 0}, {{5, 6}, 0}, {{1, 6}, 0}}",
   "nodes": "{{1, M[1]}, {2, M[2]}, {3, M[3]}, {4, M[4]}, {5, M[5]}, {6, M[6]}}",
@@ -18,15 +20,17 @@
     "internalMassLabels": [],
     "edgeMassPattern": "000000",
     "numExtLegs": 6,
-    "numOnshellMassiveExtLegs": 0,
-    "numMasslessExtLegs": 6,
-    "extLegSignature": "000000"
+    "numOnshellMassiveExtLegs": 6,
+    "numMasslessExtLegs": 0,
+    "extLegSignature": "MMMMMM"
   },
   "Subsectors": [],
   "ParentSectors": [],
   "References": [
     "arXiv:hep-th/9709216 (J. Math. Phys. 39 (1998) 4299)",
-    "arXiv:1912.11067 (JHEP 08 (2020) 029)"
+    "arXiv:1912.11067 (JHEP 08 (2020) 029)",
+    "arXiv:2407.20120",
+    "arXiv:2007.08360, Phys.Rev.D 102, 2020"
   ],
   "Records": [
     {
@@ -48,6 +52,52 @@
       "description": "Explicit hyperbolic-volume closed forms for the all-mass n-gon via a generalized Gauss-Bonnet theorem (the Gauss-Bonnet pentagon used here).",
       "verified": false,
       "verifiedAt": ""
+    },
+    {
+      "reference": "arXiv:2407.20120",
+      "authors": [
+        {
+          "full_name": "Banik, Sumit",
+          "inspire_id": 1810309
+        },
+        {
+          "full_name": "Friot, Samuel",
+          "inspire_id": 1052285
+        }
+      ],
+      "description": "Off-shell massless one-loop conformal hexagon six-point Feynman integral (6 propagators) with generic propagator powers. Re-evaluated using the triangulation method in MBConicHulls.wl, producing a new analytic series representation as a sum of 25 hypergeometric series from its 9-fold Mellin-Barnes representation (194160 total solutions enumerated). Originally computed via the conic hull approach in arXiv:2005.07170. Propagator list reconstructed from the standard hexagon topology shown in Fig. 1(a); the paper does not print explicit momentum-space propagators.",
+      "epsOrders": "all_orders",
+      "familyName": "conformal off-shell massless one-loop hexagon (6-point)",
+      "method": "Mellin-Barnes",
+      "tools": [],
+      "ancillaryFiles": false,
+      "doi": "",
+      "texkey": "",
+      "masterCount": 0,
+      "dimScheme": "d=D",
+      "computationLevel": "full",
+      "location": "Section 3, Fig. 1(a), Table 1",
+      "recordId": "bx_6251f6e359f3",
+      "verified": false,
+      "verifiedAt": ""
+    },
+    {
+      "reference": "arXiv:2007.08360, Phys.Rev.D 102, 2020",
+      "authors": "Ananthanarayan, B., Banik, Sumit, Friot, Samuel, Ghosh, Shayan",
+      "description": "Off-shell massless six-point hexagon conformal Feynman integral with generic propagator powers $a,b,c,d,e,f$ in $D$ dimensions. Star graph topology. Result: 26-term linear combination of generalized Horn-type multiple hypergeometric series from 9-fold MB representation.",
+      "epsOrders": "all orders",
+      "familyName": "I_6 (hexagon)",
+      "method": "Mellin-Barnes + series_expansion",
+      "tools": [],
+      "ancillaryFiles": false,
+      "doi": "10.1103/PhysRevD.102.091901",
+      "texkey": "Ananthanarayan:2020ncn",
+      "dimScheme": "d=D",
+      "computationLevel": "full",
+      "location": "Eq.(12), Appendix B",
+      "recordId": "bf_bf768cd745ad",
+      "verified": true,
+      "verifiedAt": "auto-loopedia"
     }
   ],
   "Source": [

@@ -2,7 +2,7 @@
     "CNickelIndex": "123|45|e4|e5|e|e|:011|11|01|10|0|1|",
     "MassScales": 3,
     "FunctionClass": "elliptic",
-    "EpsilonOrder": "-4,-3,-2,-1,0",
+    "EpsilonOrder": "0",
     "References": [
         "arXiv:2112.09145"
     ],
@@ -18,36 +18,15 @@
             "texkey": "",
             "masterCount": 0,
             "location": "Figure 1 (top right), Section 2",
-            "method": [],
+            "method": "sector_decomposition",
             "reference": "arXiv:2112.09145",
-            "ancillaryFiles": [],
+            "ancillaryFiles": false,
             "description": "Two-loop planar double box (ladder) integral with massive internal propagators, occurring in ttV production at two loops. Seven propagators: five massive (mass $m$) and two massless rungs. Four external legs: $p_1, p_2$ massless; $p_3$ on-shell with mass $m$; $p_4$ off-shell. Close to 2-loop gluon ladder with Coulomb singularity. Anticipated to contain elliptic functions. Has 6 Feynman parameters. Used as benchmark for neural network contour deformation optimization.",
-            "epsOrders": "-4,-3,-2,-1,0",
+            "epsOrders": "0",
             "tools": [
                 "pySecDec"
             ],
             "doi": ""
-        },
-        {
-            "reference": "arXiv:2112.09145",
-            "authors": "Winterhalder, R., Magerya, V., Villa, E., Jones, S.P., Kerner, M., Butter, A., Heinrich, G., Plehn, T.",
-            "description": "Two-loop planar double box (ladder) integral with massive internal propagators, occurring in ttV production at two loops. Seven propagators: five massive (mass m) and two massless rungs. Four external legs: p1, p2 massless; p3 on-shell with mass m; p4 off-shell. Close to 2-loop gluon ladder with Coulomb singularity. Anticipated to contain elliptic functions. Has 6 Feynman parameters. Used as benchmark for neural network contour deformation optimization.",
-            "epsOrders": "0",
-            "familyName": "ladder2L",
-            "method": "sector_decomposition",
-            "tools": [
-                "pySecDec"
-            ],
-            "ancillaryFiles": false,
-            "doi": "",
-            "texkey": "",
-            "masterCount": 0,
-            "dimScheme": "d=4-2*eps",
-            "computationLevel": "numerical",
-            "location": "Figure 1 (top right), Section 2",
-            "recordId": "bx_51b58d22e524",
-            "verified": false,
-            "verifiedAt": ""
         }
     ],
     "Names": [

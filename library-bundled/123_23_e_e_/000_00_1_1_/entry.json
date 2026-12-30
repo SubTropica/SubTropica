@@ -17,7 +17,8 @@
     "arXiv:2311.16219 (Comput.Phys.Commun. 303 (109278), 2024)",
     "arXiv:1402.5032 (Phys.Rev.D 89 (), 2014)",
     "arXiv:1408.4064",
-    "arXiv:1611.07240 (Teor.Mat.Fiz. 194 (331), 2018)"
+    "arXiv:1611.07240 (Teor.Mat.Fiz. 194 (331), 2018)",
+    "hep-ph/9912329"
   ],
   "Records": [
     {
@@ -59,36 +60,6 @@
       "computationLevel": "full",
       "location": "Eqs. (2.3)-(2.5)",
       "recordId": "bx_483a60677a90",
-      "verified": true,
-      "verifiedAt": "auto-loopedia"
-    },
-    {
-      "reference": "arXiv:hep-ph/0308311 (Eur.Phys.J.C 32 (67-78), 2003)",
-      "authors": [
-        {
-          "full_name": "Bierenbaum, Isabella",
-          "inspire_id": 1039889
-        },
-        {
-          "full_name": "Weinzierl, Stefan",
-          "inspire_id": 983857
-        }
-      ],
-      "description": "The massless two-loop two-point master topology with five propagators raised to arbitrary (non-integer) powers $\\nu_j = n_j + a_j\\varepsilon$, in generic even dimension $D = 2m - 2\\varepsilon$. The paper derives the integral as a convolution product of two primitive one-loop integrals and, via inverse Mellin transformations followed by closing Mellin-Barnes contours and summing residues, obtains a nested-sum representation that can be expanded to arbitrary order in epsilon. A central theorem (the 'Bierenbaum-Weinzierl theorem') proves that only rational numbers and multiple zeta values appear in the Laurent expansion. Explicit Laurent expansions through $\\mathcal{O}(\\varepsilon^7)$ (transcendental weight 10) are quoted for several parameter choices in Section 5 and were implemented in C++ using nestedsums and GiNaC.",
-      "epsOrders": "all_orders",
-      "familyName": "massless two-loop two-point master topology (5 propagators)",
-      "method": "Mellin-Barnes, direct_integration",
-      "tools": [
-        "GiNaC"
-      ],
-      "ancillaryFiles": false,
-      "doi": "10.1140/epjc/s2003-01389-7",
-      "texkey": "Bierenbaum:2003ud",
-      "masterCount": 0,
-      "dimScheme": "d=2m-2*eps",
-      "computationLevel": "full",
-      "location": "Section 2, Eq. (objofinvest); explicit results in Section 5",
-      "recordId": "bx_9609ffbc791c",
       "verified": true,
       "verifiedAt": "auto-loopedia"
     },
@@ -298,6 +269,34 @@
       "recordId": "bx_b6acfa640c05",
       "verified": false,
       "verifiedAt": ""
+    },
+    {
+      "epsOrders": "all",
+      "reference": "hep-ph/9912329",
+      "authors": "T. Gehrmann, E. Remiddi",
+      "description": "The integrals in this paper are given as analytic functions in $d$ dimensions, so that all orders in $\\varepsilon$ are covered. The common prefactor to all integrals is $(4\\pi)^{(4-d)/2} (\\Gamma(3 - d/2) \\Gamma^2(d/2 - 1))/\\Gamma(d - 3)$. Be aware that all these integrals have at least one off-shell leg.",
+      "recordId": "1498639591.FtQK",
+      "verified": true,
+      "verifiedAt": "auto-loopedia"
+    },
+    {
+      "epsOrders": "all",
+      "reference": "arXiv:hep-ph/0308311 (Eur.Phys.J.C 32 (67-78), 2003)",
+      "authors": "Isabella Bierenbaum, Stefan Weinzierl",
+      "description": "A method to compute the integral to any order in epsilon is presented. The method shows that combinations of multiple zeta values are sufficient to express every order. The massless two-loop two-point master topology with five propagators raised to arbitrary (non-integer) powers $\\nu_j = n_j + a_j\\varepsilon$, in generic even dimension $D = 2m - 2\\varepsilon$. The paper derives the integral as a convolution product of two primitive one-loop integrals and, via inverse Mellin transformations followed by closing Mellin-Barnes contours and summing residues, obtains a nested-sum representation that can be expanded to arbitrary order in epsilon. A central theorem (the 'Bierenbaum-Weinzierl theorem') proves that only rational numbers and multiple zeta values appear in the Laurent expansion. Explicit Laurent expansions through $\\mathcal{O}(\\varepsilon^7)$ (transcendental weight 10) are quoted for several parameter choices in Section 5 and were implemented in C++ using nestedsums and GiNaC.",
+      "recordId": "1501192988.PbSz",
+      "verified": true,
+      "verifiedAt": "auto-loopedia",
+      "familyName": "massless two-loop two-point master topology (5 propagators)",
+      "method": "Mellin-Barnes, direct_integration",
+      "tools": [
+        "GiNaC"
+      ],
+      "doi": "10.1140/epjc/s2003-01389-7",
+      "texkey": "Bierenbaum:2003ud",
+      "dimScheme": "d=2m-2*eps",
+      "computationLevel": "full",
+      "location": "Section 2, Eq. (objofinvest); explicit results in Section 5"
     }
   ],
   "Names": [
@@ -311,7 +310,9 @@
     "Two-loop massless 2-point master diagram (five generic-power propagators)",
     "two-loop massless kite with two composite vertices",
     "two-loop massless double-triangle self-energy",
-    "Kite, massless propagators, equal external masses"
+    "Kite, massless propagators, equal external masses",
+    "Kite",
+    "2-loop propagator"
   ],
   "Source": [
     "arXiv",

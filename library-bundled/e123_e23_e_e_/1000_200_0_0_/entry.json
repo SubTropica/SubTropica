@@ -1,0 +1,62 @@
+{
+  "CNickelIndex": "e123|e23|e|e|:1000|200|0|0|",
+  "MassScales": 4,
+  "FunctionClass": "MPL",
+  "EpsilonOrder": "-2,-1,0,1,2,3,4",
+  "References": [
+    "arXiv:1402.7078",
+    "JHEP 2014:71 (doi: 10.1007/JHEP03(2014)071), arXiv:1401.4361"
+  ],
+  "Records": [
+    {
+      "epsOrders": "0,1,2,3,4",
+      "reference": "arXiv:1402.7078",
+      "authors": "Johannes M. Henn, Kirill Melnikov, Vladimir A. Smirnov",
+      "description": "The authors compute all two-loop planar master integrals needed for the computation of the production of off-shell vector bosons in hadron collisions. The arXiv contains files with all these integrals, while the definitions and prefactors are given in the paper in Sect. 7. The $\\varepsilon$ expansion is given in terms of multiple polylogarithms of uniform weight through to weight four.",
+      "masterCount": 1,
+      "recordId": "1499255370.RTr9",
+      "verified": true,
+      "verifiedAt": "auto-loopedia"
+    },
+    {
+      "epsOrders": "-2,-1,0,1,2",
+      "reference": "JHEP 2014:71 (doi: 10.1007/JHEP03(2014)071), arXiv:1401.4361",
+      "authors": "Erik Panzer",
+      "description": "This integral is computed in Sect. 3.4.3 and given in terms of multiple polylogarithms in the paper (only divergent parts) and the text file supplementing the article (available both on arXiv and JHEP).",
+      "recordId": "1505935944.WdWo",
+      "verified": true,
+      "verifiedAt": "auto-loopedia"
+    }
+  ],
+  "Names": [
+    "2-mass double triangle (a)",
+    "2-mass hard crossed triangle",
+    "two-mass hard crossed triangle",
+    "Crossed triangle",
+    "Non-planar double triangle"
+  ],
+  "Source": [
+    "arXiv",
+    "Loopedia"
+  ],
+  "Loops": 2,
+  "NumPropagators": 5,
+  "Results": [],
+  "edges": "{{{1, 2}, 0}, {{1, 3}, 0}, {{1, 4}, 0}, {{2, 3}, 0}, {{2, 4}, 0}}",
+  "nodes": "{{1, M[1]}, {2, M[2]}, {3, 0}, {4, 0}}",
+  "CanonicalName": "2-mass double triangle (a)",
+  "MassConfig": {
+    "numEdges": 5,
+    "numMassiveEdges": 0,
+    "numMasslessEdges": 5,
+    "distinctInternalMasses": 0,
+    "internalMassLabels": [],
+    "edgeMassPattern": "00000",
+    "numExtLegs": 4,
+    "numOnshellMassiveExtLegs": 2,
+    "numMasslessExtLegs": 2,
+    "extLegSignature": "MM00"
+  },
+  "Subsectors": [],
+  "ParentSectors": []
+}

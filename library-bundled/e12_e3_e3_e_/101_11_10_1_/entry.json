@@ -8,7 +8,8 @@
     "arXiv:1307.4083",
     "arXiv:2305.01585 (JHEP 11 (202), 2023)",
     "arXiv:2405.18178 (JHEP 09 (018), 2024)",
-    "arXiv:1401.2979 (JHEP 03 (082), 2014)"
+    "arXiv:1401.2979 (JHEP 03 (082), 2014)",
+    "arXiv:1511.01323 (Acta Phys.Polon.B 46 (2117), 2015)"
   ],
   "Records": [
     {
@@ -22,7 +23,7 @@
       "computationLevel": "full",
       "masterCount": 0,
       "location": "Section 5.1, Eq.(5.2)",
-      "method": [],
+      "method": "direct_integration",
       "reference": "arXiv:1401.4361, JHEP 03 (071), 2014",
       "ancillaryFiles": [],
       "description": "One-loop box with two opposite internal masses, on-shell legs $p_i^2=-m^2$. Not linearly reducible in Schwinger parameters; restored by change of variables.",
@@ -42,38 +43,16 @@
       "texkey": "",
       "masterCount": 5,
       "reference": "arXiv:1307.4083",
-      "ancillaryFiles": [],
+      "ancillaryFiles": false,
       "description": "One-loop box for Bhabha scattering with alternating massive/massless propagators. 5 MIs to all orders in $\\varepsilon$ via canonical DEs in 2dHPLs.",
       "familyName": "Bhabha 1-loop",
       "location": "Eq. (3), Section 2.1",
-      "method": [],
-      "epsOrders": "all orders",
+      "method": "DE, IBP",
+      "epsOrders": "all_orders",
       "tools": [
         "FIRE"
       ],
       "doi": ""
-    },
-    {
-      "reference": "arXiv:1401.2979 (JHEP 03 (082), 2014)",
-      "authors": "Argeri, Mario, Di Vita, Stefano, Mastrolia, Pierpaolo, Mirabella, Edoardo, Schlenk, Johannes, Schubert, Ulrich, Tancredi, Lorenzo",
-      "description": "One-loop massive Bhabha scattering family with 5 master integrals (tadpole $T_1$, two bubbles $T_2(t)$ and $T_3(s)$, one vertex $T_4(t)$, one box $T_5(s,t)$). Massive electron line, massless photon exchange. Canonical UT basis $g_1..g_5$ constructed via Magnus exponential of the $\\varepsilon^0$ part of the DE matrix; the resulting canonical system $d g = \\varepsilon d \\hat{A}_1 g$ is logarithmic in Landau variables $x,y$ defined by $s=-m^2(1-x)^2/x$ and $t=-m^2(1-y)^2/y$, with seven letters $\\{x,1+x,y,1+y,1-y,x+y,1+xy\\}$. Same MIs are reused as one-loop x one-loop subtopologies of the two-loop QED vertex family. Cross-checked against Henn-Smirnov 1307.4083.",
-      "epsOrders": "4",
-      "familyName": "One-Loop Bhabha scattering",
-      "method": "IBP, DE",
-      "tools": [
-        "Reduze",
-        "HPL"
-      ],
-      "ancillaryFiles": false,
-      "doi": "10.1007/JHEP03(2014)082",
-      "texkey": "Argeri:2014qva",
-      "masterCount": 5,
-      "dimScheme": "d=4-2*eps",
-      "computationLevel": "full",
-      "location": "Section 4 (bhabha1L.tex), Eqs. (4.1)-(4.5), Figs. Diagrams1, Masters1",
-      "recordId": "bx_fd309c297925",
-      "verified": true,
-      "verifiedAt": "auto-loopedia"
     },
     {
       "authors": "Chestnov, Vsevolod, Matsubara-Heo, Saiei J., Munch, Henrik J., Takayama, Nobuki",
@@ -122,23 +101,47 @@
       "familyName": "one-loop two-mass Bhabha box"
     },
     {
-      "reference": "arXiv:1307.4083",
-      "authors": "Henn, Johannes M., Smirnov, Vladimir A.",
-      "description": "One-loop box for Bhabha scattering with alternating massive/massless propagators. 5 MIs to all orders in eps via canonical DEs in 2dHPLs.",
-      "epsOrders": "all_orders",
-      "familyName": "Bhabha 1-loop",
-      "method": "DE, IBP",
+      "reference": "arXiv:1401.2979 (JHEP 03 (082), 2014)",
+      "authors": "Argeri, Mario, Di Vita, Stefano, Mastrolia, Pierpaolo, Mirabella, Edoardo, Schlenk, Johannes, Schubert, Ulrich, Tancredi, Lorenzo",
+      "description": "One-loop massive Bhabha scattering family with 5 master integrals (tadpole $T_1$, two bubbles $T_2(t)$ and $T_3(s)$, one vertex $T_4(t)$, one box $T_5(s,t)$). Massive electron line, massless photon exchange. Canonical UT basis $g_1..g_5$ constructed via Magnus exponential of the $\\varepsilon^0$ part of the DE matrix; the resulting canonical system $d g = \\varepsilon d \\hat{A}_1 g$ is logarithmic in Landau variables $x,y$ defined by $s=-m^2(1-x)^2/x$ and $t=-m^2(1-y)^2/y$, with seven letters $\\{x,1+x,y,1+y,1-y,x+y,1+xy\\}$. Same MIs are reused as one-loop x one-loop subtopologies of the two-loop QED vertex family. Cross-checked against Henn-Smirnov 1307.4083.",
+      "epsOrders": "4",
+      "familyName": "One-Loop Bhabha scattering",
+      "method": "IBP, DE",
       "tools": [
-        "FIRE"
+        "Reduze",
+        "HPL"
       ],
       "ancillaryFiles": false,
-      "doi": "",
-      "texkey": "",
+      "doi": "10.1007/JHEP03(2014)082",
+      "texkey": "Argeri:2014qva",
       "masterCount": 5,
       "dimScheme": "d=4-2*eps",
       "computationLevel": "full",
-      "location": "Eq. (3), Section 2.1",
-      "recordId": "bx_710f3b483551",
+      "location": "Section 4 (bhabha1L.tex), Eqs. (4.1)-(4.5), Figs. Diagrams1, Masters1",
+      "recordId": "bx_fd309c297925",
+      "verified": true,
+      "verifiedAt": "auto-loopedia"
+    },
+    {
+      "reference": "arXiv:1511.01323 (Acta Phys.Polon.B 46 (2117), 2015)",
+      "authors": "Ochman, Michal, Riemann, Tord",
+      "description": "Massive QED on-shell one-loop box diagram with two photons in the t-channel; $p_i^2 = m^2$, used as an example for MBsums with MB-representation expanded to order $\\varepsilon^1$.",
+      "epsOrders": "1",
+      "familyName": "massive QED one-loop box",
+      "method": "Mellin-Barnes",
+      "tools": [
+        "AMBRE",
+        "MB",
+        "MBsums"
+      ],
+      "ancillaryFiles": true,
+      "doi": "10.5506/APhysPolB.46.2117",
+      "texkey": "Ochman:2015fho",
+      "masterCount": 0,
+      "dimScheme": "d=4-2*eps",
+      "computationLevel": "",
+      "location": "Section 5.1",
+      "recordId": "bx_bc24b762cffe",
       "verified": false,
       "verifiedAt": ""
     }

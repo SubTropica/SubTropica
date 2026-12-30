@@ -6,7 +6,8 @@
   "References": [
     "arXiv:1804.10570 (Nucl.Phys.B 938 (416), 2019)",
     "arXiv:1811.10429",
-    "arXiv:1609.09159 (JHEP 11 (145), 2016)"
+    "arXiv:1609.09159 (JHEP 11 (145), 2016)",
+    "arXiv:1610.07720"
   ],
   "Records": [
     {
@@ -78,8 +79,8 @@
     {
       "reference": "arXiv:1609.09159 (JHEP 11 (145), 2016)",
       "authors": "Freitas, Ayres",
-      "description": "Four-propagator three-loop vacuum master integral with doubled first propagator. Symmetric under permutations of m2,m3,m4. Evaluated via dispersion integral. Note: in the original `1112|2||` representation, one propagator carries raised exponent (a=2).",
-      "epsOrders": "0",
+      "description": "Public code TVID available at http://www.pitt.edu/~afreitas/#comp. Four-propagator three-loop vacuum master integral with doubled first propagator. Symmetric under permutations of m2,m3,m4. Evaluated via dispersion integral. Note: in the original `1112|2||` representation, one propagator carries raised exponent (a=2).",
+      "epsOrders": "-3,-2,-1,0",
       "familyName": "U4",
       "method": "dispersion, IBP",
       "tools": [],
@@ -90,9 +91,21 @@
       "dimScheme": "d=4-2*eps",
       "computationLevel": "numerical",
       "location": "",
-      "recordId": "bx_f8fba7467c1c",
+      "recordId": "1504705013.jyOz",
       "verified": false,
       "verifiedAt": ""
+    },
+    {
+      "epsOrders": "-3,-2,-1,0",
+      "reference": "arXiv:1610.07720",
+      "authors": "Stephen P. Martin and David G. Robertson",
+      "description": "3VIL (3-loop Vacuum Integral Library) can be obtained from https://www.niu.edu/spmartin/3VIL/ or http://faculty.otterbein.edu/DRobertson/3VIL/",
+      "recordId": "1561740498.AzbX",
+      "verified": false,
+      "verifiedAt": "",
+      "ancillaryFiles": false,
+      "texkey": "Martin:2016bgz",
+      "doi": "10.1103/PhysRevD.95.016008"
     }
   ],
   "Names": [
@@ -101,7 +114,8 @@
     "3-loop sunrise vacuum with dot (F)"
   ],
   "Source": [
-    "arXiv"
+    "arXiv",
+    "Loopedia"
   ],
   "Loops": 3,
   "NumPropagators": 4,

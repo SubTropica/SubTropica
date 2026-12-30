@@ -7,18 +7,12 @@
   "nodes": "{{1, 0}, {2, 0}, {3, M}}",
   "References": [
     "hep-ph/0611236",
-    "arXiv:2212.09550"
+    "arXiv:2212.09550",
+    "arXiv:2603.05444",
+    "arXiv:hep-th/0012189 (Nucl.Phys.B 605 (266), 2001)",
+    "arXiv:2001.06295"
   ],
   "Records": [
-    {
-      "epsOrders": "-1,0,1",
-      "reference": "hep-ph/0611236",
-      "authors": "Charalampos Anastasiou, Stefan Beerli, Stefan Bucherer, Alejandro Daleo, Zoltan Kunszt",
-      "description": "The authors give the two-loop master integrals for the production of a Higgs boson via a massive quark and a squark loop.",
-      "recordId": "1499265871.RI49",
-      "verified": true,
-      "verifiedAt": "auto-loopedia"
-    },
     {
       "reference": "arXiv:2212.09550",
       "familyName": "ice-cone_L1_equal-mass-internal",
@@ -32,6 +26,92 @@
       "recordId": "fs_bb899a1e52fd",
       "verified": false,
       "verifiedAt": ""
+    },
+    {
+      "reference": "arXiv:2603.05444",
+      "authors": "Jones, Stephen P., Olsson, Anton, Stone, Thomas",
+      "description": "One-loop triangle with all three propagators carrying equal mass $m$. Two external legs massless, one off-shell with $p^2 > 4 m^2$ (above threshold). Used to demonstrate GCAD-based resolution for massive integrals.",
+      "epsOrders": "4",
+      "familyName": "all-massive 1-loop triangle",
+      "method": "sector_decomposition",
+      "tools": [
+        "pySecDec"
+      ],
+      "ancillaryFiles": false,
+      "doi": "",
+      "texkey": "Jones:2026dxy",
+      "masterCount": 0,
+      "dimScheme": "d=4-2*eps",
+      "computationLevel": "numerical",
+      "location": "Eq. (3.5), Section 3.2, Figure 2",
+      "recordId": "bx_2c17afc3e85b",
+      "verified": false,
+      "verifiedAt": ""
+    },
+    {
+      "reference": "arXiv:hep-th/0012189 (Nucl.Phys.B 605 (266), 2001)",
+      "authors": "Davydychev, Andrei I., Kalmykov, M.Yu.",
+      "description": "One-loop triangle J_3(1,1,1;m) with three equal internal masses m and two on-shell massless legs (p1^2=p2^2=0), p3 off-shell. Relevant for Higgs decay into two photons or two gluons via a massive quark loop. Reduces to a 3F2(1,1,1+eps; 3/2,2; p3^2/4m^2). Even orders eps^{2l} expressible in Ls_j; odd orders (starting eps^3) require a new weight-5 binomial-sum constant chi_5 = Sigma_{1;-;2}^{3;-}(1) (Eq. 3.18). Explicit eps-expansion through eps^4 at z=1/4 (p3^2=m^2) given in Eq. (3.20).",
+      "epsOrders": "4",
+      "familyName": "equal-mass 1-loop triangle with two massless legs (Higgs-to-two-photon type)",
+      "method": "direct_integration, Mellin-Barnes",
+      "tools": [],
+      "ancillaryFiles": false,
+      "doi": "10.1016/S0550-3213(01)00095-5",
+      "texkey": "Davydychev:2000na",
+      "masterCount": 1,
+      "dimScheme": "d=4-2*eps",
+      "computationLevel": "full",
+      "location": "Section 3.3, Eqs. (3.13)-(3.27)",
+      "recordId": "bx_d96caa5ab0b0",
+      "verified": false,
+      "verifiedAt": ""
+    },
+    {
+      "reference": "arXiv:2001.06295",
+      "authors": [
+        {
+          "full_name": "Anastasiou, Charalampos",
+          "inspire_id": 1018459
+        },
+        {
+          "full_name": "Deutschmann, Nicolas",
+          "inspire_id": 1270439
+        },
+        {
+          "full_name": "Schweitzer, Armin",
+          "inspire_id": 1708824
+        }
+      ],
+      "description": "One-loop triangle family with three massive (top) internal lines parametrizing the LO ggH form factor. Three MIs: $f_1=\\varepsilon i_{0,0,2}$, $f_2=\\varepsilon (x^2-1) m_t^2/x \\cdot i_{0,1,2}$, $f_3=-\\varepsilon^2 (x-1)^2 m_t^2/x \\cdot i_{1,1,1}$. Computed via direct Feynman parameter integration with HyperInt to $\\mathcal{O}(\\varepsilon^2)$.",
+      "epsOrders": "2",
+      "familyName": "Family i: one-loop top triangle for gg -> H LO form factor",
+      "method": "Feynman-parameter direct integration",
+      "tools": [
+        "HyperInt"
+      ],
+      "ancillaryFiles": true,
+      "doi": "",
+      "texkey": "",
+      "masterCount": 3,
+      "dimScheme": "",
+      "computationLevel": "full",
+      "location": "Sec. 4.1 (subsec:ggH_MIs_LO), Table/fig. completed_families_LO, scalarFamilies_LO.tex",
+      "recordId": "bx_fed2e2635615",
+      "verified": false,
+      "verifiedAt": ""
+    },
+    {
+      "epsOrders": "0,1,2",
+      "reference": "hep-ph/0611236",
+      "authors": "Charalampos Anastasiou, Stefan Beerli, Stefan Bucherer, Alejandro Daleo, Zoltan Kunszt",
+      "description": "The authors give the two-loop master integrals for the production of a Higgs boson via a massive quark and a squark loop.",
+      "recordId": "1499265870.kKM3",
+      "verified": false,
+      "verifiedAt": "",
+      "ancillaryFiles": false,
+      "texkey": "Anastasiou:2006hc",
+      "doi": "10.1088/1126-6708/2007/01/082"
     }
   ],
   "Results": [

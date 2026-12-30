@@ -43,7 +43,7 @@
       "ancillaryPaths": [
         "anc/kite_ancillary"
       ],
-      "ancillaryFiles": [],
+      "ancillaryFiles": true,
       "recordId": "bf_4a5be93f9b6c",
       "epsOrders": "",
       "location": "Section 2, Eq. (5)",
@@ -59,47 +59,9 @@
         "pySecDec"
       ],
       "description": "The 5-mass kite family of two-loop self-energy Feynman integrals in $d=2-2\\varepsilon$ dimensions with five distinct internal masses. Contains two elliptic subsectors from $(123)$-sunrise and $(345)$-sunrise subtopologies. Authors construct epsilon-form basis via gauge transformations leveraging $\\mathrm{SL}(2,\\mathbb{Z})$ covariance and pull back the DE onto the moduli space of two punctured tori.",
-      "method": [],
+      "method": "DE, IBP, direct_integration",
       "dimScheme": "d=2-2*eps",
       "familyName": "5-mass kite"
-    },
-    {
-      "authors": "Bauberger, S., Bohm, M.",
-      "texkey": "Bauberger:1994hx",
-      "verified": true,
-      "verifiedAt": "auto-loopedia",
-      "reference": "arXiv:hep-ph/9501201, Nucl.Phys.B 445 (25), 1995",
-      "ancillaryFiles": [],
-      "recordId": "bf_f446d6c68c2c",
-      "masterCount": 1,
-      "computationLevel": "full",
-      "doi": "10.1016/0550-3213(95)00199-3",
-      "tools": [],
-      "description": "Two-loop self-energy master diagram $T_{12345}$ with five arbitrary internal masses. Imaginary part via Appell $F_1$ and Lauricella $F_D$ functions. Full integral via one-dimensional dispersion representation.",
-      "epsOrders": "-2,-1,0",
-      "method": [],
-      "dimScheme": "d=4-2*eps",
-      "location": "Eq. (1)",
-      "familyName": "T12345"
-    },
-    {
-      "authors": "Martin, Stephen P., Robertson, David G.",
-      "texkey": "Martin:2005qm",
-      "verified": true,
-      "verifiedAt": "auto-loopedia",
-      "reference": "arXiv:hep-ph/0501132, Comput.Phys.Commun. 174 (133), 2006",
-      "ancillaryFiles": [],
-      "recordId": "bf_899d539f1896",
-      "masterCount": 1,
-      "computationLevel": "full",
-      "doi": "10.1016/j.cpc.2005.08.005",
-      "tools": [],
-      "description": "Two-loop master self-energy integral with five propagators (double-triangle/spectacles topology) in $d=4-2\\varepsilon$. Denoted $M(x,y,z,u,v)$ in the TSIL basis. Top-level master integral in the Tarasov reduction.",
-      "epsOrders": "-2,-1,0",
-      "method": [],
-      "dimScheme": "d=4-2*eps",
-      "location": "eq.(2.18)",
-      "familyName": "M / two-loop double-triangle"
     },
     {
       "authors": "Kniehl, Bernd A., Pikelner, Andrey F., Veretin, Oleg L.",
@@ -129,7 +91,7 @@
         "twopoints_twoloops.nb"
       ],
       "reference": "arXiv:1905.07262, Phys.Rev.D 100, 2019",
-      "ancillaryFiles": [],
+      "ancillaryFiles": true,
       "recordId": "bf_312ca13c39a1",
       "masterCount": 31,
       "computationLevel": "numerical",
@@ -140,7 +102,7 @@
       ],
       "description": "Two-loop self-energy family for gluon/ghost propagators in Curci-Ferrari model. Each $m_i \\in \\{0,m\\}$ gives 32 mass sectors. 31 two-loop master integrals evaluated numerically via TSIL. Includes 16 gluon and 6 ghost diagrams.",
       "epsOrders": "-2,-1,0",
-      "method": [],
+      "method": "IBP",
       "dimScheme": "d=4-2*eps",
       "location": "Eq. (intfam), Fig. 1",
       "familyName": "two_loop_CF_self_energy"
@@ -226,20 +188,38 @@
       "verifiedAt": "auto-loopedia"
     },
     {
-      "reference": "hep-ph/9501201",
+      "reference": "arXiv:hep-ph/9501201, Nucl.Phys.B 445 (25), 1995",
       "authors": "S. Bauberger, M. Böhm (Würzburg U.)",
       "recordId": "1493394393.5R1S",
       "verified": true,
-      "verifiedAt": "auto-loopedia"
+      "verifiedAt": "auto-loopedia",
+      "texkey": "Bauberger:1994hx",
+      "masterCount": 1,
+      "computationLevel": "full",
+      "doi": "10.1016/0550-3213(95)00199-3",
+      "epsOrders": "-2,-1,0",
+      "method": "dispersion",
+      "dimScheme": "d=4-2*eps",
+      "location": "Eq. (1)",
+      "familyName": "T12345",
+      "description": "Two-loop self-energy master diagram $T_{12345}$ with five arbitrary internal masses. Imaginary part via Appell $F_1$ and Lauricella $F_D$ functions. Full integral via one-dimensional dispersion representation."
     },
     {
       "epsOrders": "0",
-      "reference": "hep-ph/0501132",
+      "reference": "arXiv:hep-ph/0501132, Comput.Phys.Commun. 174 (133), 2006",
       "authors": "Stephen P. Martin, David G. Robertson",
-      "description": "TSIL (Two-loop Self-energy Integral Library) can be obtained from https://www.niu.edu/spmartin/TSIL/ or http://faculty.otterbein.edu/DRobertson/TSIL/",
+      "description": "TSIL (Two-loop Self-energy Integral Library) can be obtained from https://www.niu.edu/spmartin/TSIL/ or http://faculty.otterbein.edu/DRobertson/TSIL/. Two-loop master self-energy integral with five propagators (double-triangle/spectacles topology) in $d=4-2\\varepsilon$. Denoted $M(x,y,z,u,v)$ in the TSIL basis. Top-level master integral in the Tarasov reduction.",
       "recordId": "1561739742.duda",
       "verified": true,
-      "verifiedAt": "auto-loopedia"
+      "verifiedAt": "auto-loopedia",
+      "texkey": "Martin:2005qm",
+      "masterCount": 1,
+      "computationLevel": "full",
+      "doi": "10.1016/j.cpc.2005.08.005",
+      "method": "DE, direct_integration",
+      "dimScheme": "d=4-2*eps",
+      "location": "eq.(2.18)",
+      "familyName": "M / two-loop double-triangle"
     },
     {
       "reference": "arXiv:2311.14669 (Phys.Rev.Lett. 132 (101601), 2024)",
@@ -262,7 +242,7 @@
     {
       "reference": "arXiv:2512.13794",
       "authors": "Bargiela, Piotr, Frellesvig, Hjalte, Marzucca, Robin, Morales, Roger, Seefeld, Florian, Wilhelm, Matthias, Yang, Tong-Zhi",
-      "description": "$I^{**}_{2,1,2}$ two-loop topology with three internal paths of lengths a=2, b=1, c=2 (neither v_L nor v_R carries external legs); 2-point integral, planar (b=1). Geometry: 0 ISPs; algebraic leading singularity; dlog form (§3.4 zero-ISPs)",
+      "description": "$I^{**}_{2,1,2}$ two-loop topology with three internal paths of lengths a=2, b=1, c=2 (neither $v_L$ nor $v_R$ carries an external leg); 2-point integral, planar. Geometry: 0 ISPs; algebraic leading singularity; dlog form (§3.4 zero-ISPs). All internal and external masses are nonzero and different. The geometry is that of the maximal cut.",
       "epsOrders": "",
       "familyName": "I^{**}_{2,1,2}",
       "method": "maximal_cut, Baikov",

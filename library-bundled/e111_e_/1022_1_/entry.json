@@ -2,36 +2,16 @@
   "CNickelIndex": "e111|e|:1022|1|",
   "MassScales": 2,
   "FunctionClass": "MPL",
-  "EpsilonOrder": "",
+  "EpsilonOrder": "-1,0,1,2",
   "References": [
     "arXiv:2008.04823 (JHEP 03 (027), 2021)",
     "arXiv:1907.08227 (Phys.Rev.D 100 (), 2019)",
     "arXiv:2602.04371",
     "arXiv:2110.07968 (JHEP 03 (079), 2022)",
-    "arXiv:1912.06561"
+    "arXiv:1912.06561",
+    "hep-ph/0611236"
   ],
   "Records": [
-    {
-      "reference": "arXiv:2008.04823 (JHEP 03 (027), 2021)",
-      "authors": "Frellesvig, Hjalte, Gasparotto, Federico, Laporta, Stefano, Mandal, Manoj K., Mastrolia, Pierpaolo, Mattiazzi, Luca et al.",
-      "description": "Two-loop sunrise with two massive and one massless line. DE derived via bottom-up multivariate intersection numbers. 4 master integrals.",
-      "epsOrders": "",
-      "familyName": "two-loop QED sunrise",
-      "method": "intersection, IBP",
-      "tools": [
-        "LiteRed"
-      ],
-      "ancillaryFiles": false,
-      "doi": "10.1007/JHEP03(2021)027",
-      "texkey": "Frellesvig:2020qot",
-      "masterCount": 4,
-      "dimScheme": "d=D",
-      "computationLevel": "DE_only",
-      "location": "Section 5.3",
-      "recordId": "bx_f3b637cd2c02",
-      "verified": false,
-      "verifiedAt": ""
-    },
     {
       "reference": "arXiv:2602.04371",
       "authors": "Duhr, Claude, Maggio, Sara, Nega, Christoph, Benjamin Sauer, Tancredi, Lorenzo, Wagner, Fabian J.",
@@ -136,6 +116,39 @@
       "recordId": "bx_00bcb0b74316",
       "verified": false,
       "verifiedAt": ""
+    },
+    {
+      "reference": "arXiv:2008.04823 (JHEP 03 (027), 2021)",
+      "authors": "Frellesvig, Hjalte, Gasparotto, Federico, Laporta, Stefano, Mandal, Manoj K., Mastrolia, Pierpaolo, Mattiazzi, Luca et al.",
+      "description": "Two-loop sunrise with two massive and one massless line. DE derived via bottom-up multivariate intersection numbers. 4 master integrals.",
+      "epsOrders": "",
+      "familyName": "two-loop QED sunrise",
+      "method": "intersection, IBP",
+      "tools": [
+        "LiteRed"
+      ],
+      "ancillaryFiles": false,
+      "doi": "10.1007/JHEP03(2021)027",
+      "texkey": "Frellesvig:2020qot",
+      "masterCount": 4,
+      "dimScheme": "d=D",
+      "computationLevel": "DE_only",
+      "location": "Section 5.3",
+      "recordId": "bx_f3b637cd2c02",
+      "verified": false,
+      "verifiedAt": ""
+    },
+    {
+      "epsOrders": "-1,0,1,2",
+      "reference": "hep-ph/0611236",
+      "authors": "Charalampos Anastasiou, Stefan Beerli, Stefan Bucherer, Alejandro Daleo, Zoltan Kunszt",
+      "description": "The authors give the two-loop master integrals for the production of a Higgs boson via a massive quark and a squark loop.",
+      "recordId": "1499265871.f3oE",
+      "verified": false,
+      "verifiedAt": "",
+      "ancillaryFiles": false,
+      "texkey": "Anastasiou:2006hc",
+      "doi": "10.1088/1126-6708/2007/01/082"
     }
   ],
   "Names": [
@@ -144,7 +157,8 @@
     "2-loop sunrise (2 equal masses, polylogarithmic)"
   ],
   "Source": [
-    "arXiv"
+    "arXiv",
+    "Loopedia"
   ],
   "Loops": 2,
   "NumPropagators": 3,

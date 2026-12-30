@@ -5,7 +5,9 @@
   "EpsilonOrder": "0",
   "References": [
     "arXiv:0712.1851",
-    "arXiv:2406.05943"
+    "arXiv:2406.05943",
+    "arXiv:hep-ph/0106243",
+    "arXiv:2302.01956 (JHEP 05 (059), 2023)"
   ],
   "Records": [
     {
@@ -23,7 +25,7 @@
       "tools": [],
       "description": "Divergent one-loop box $I_4^D(0,p_2^2,0,p_4^2;s_{12},s_{23};0,0,0,0)$ with all massless internal lines and two opposite off-shell external legs. Contains double $1/\\varepsilon^2$ poles. Result from Bern-Dixon-Kosower.",
       "epsOrders": "-1,0",
-      "method": [],
+      "method": "direct_integration",
       "dimScheme": "d=4-2*eps",
       "location": "Sec. 3.2.1, Sec. 4.4.3",
       "familyName": "Box_3"
@@ -63,6 +65,61 @@
       "recordId": "bx_5f52c45af759",
       "verified": false,
       "verifiedAt": ""
+    },
+    {
+      "reference": "arXiv:hep-ph/0106243",
+      "authors": [
+        {
+          "full_name": "Binoth, T.",
+          "inspire_id": 1016306
+        },
+        {
+          "full_name": "Guillet, J.P.",
+          "inspire_id": 1007287
+        },
+        {
+          "full_name": "Heinrich, G.",
+          "inspire_id": 1006298
+        },
+        {
+          "full_name": "Schubert, C.",
+          "inspire_id": 989669
+        }
+      ],
+      "description": "One-loop massless scalar box with two off-shell legs at opposite corners. Pole part plus finite remainder $F_{2B}$ in dilogarithms.",
+      "epsOrders": "0",
+      "familyName": "massless 1-loop box with two opposite off-shell legs",
+      "method": "direct_integration",
+      "tools": [],
+      "ancillaryFiles": false,
+      "doi": "",
+      "texkey": "",
+      "masterCount": 0,
+      "dimScheme": "d=4-2*eps",
+      "computationLevel": "full",
+      "location": "Appendix Eq. (op)",
+      "recordId": "bx_3a5921c14a94",
+      "verified": false,
+      "verifiedAt": ""
+    },
+    {
+      "reference": "arXiv:2302.01956 (JHEP 05 (059), 2023)",
+      "authors": "Haug, Juliane, Wunder, Fabian",
+      "description": "One-loop scalar box integral with four massless propagators and two non-adjacent off-shell external legs ($p_1^2=p_3^2=0, p_2^2$ and $p_4^2$ nonzero). Closed-form result as four Gauss $_2F_1$ functions, and equivalently in single-valued polylogarithms allowing all-order epsilon expansion with explicit real and imaginary parts.",
+      "epsOrders": "all_orders",
+      "familyName": "massless 1-loop 4-point non-adjacent double off-shell box",
+      "method": "direct_integration",
+      "tools": [],
+      "ancillaryFiles": false,
+      "doi": "10.1007/JHEP05(2023)059",
+      "texkey": "Haug:2023eqg",
+      "masterCount": 1,
+      "dimScheme": "d=4-2*eps",
+      "computationLevel": "full",
+      "location": "Eq. (2.1), Eq. (2.36), Eq. (3.8)",
+      "recordId": "bx_5926ba0b2aec",
+      "verified": true,
+      "verifiedAt": "auto-loopedia"
     }
   ],
   "Source": [

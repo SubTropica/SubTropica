@@ -1,11 +1,17 @@
 {
 	"CNickelIndex": "e112|e2|e|:1000|20|3|",
 	"MassScales": 4,
-	"FunctionClass": "",
-	"EpsilonOrder": "",
+	"FunctionClass": "unknown",
+	"EpsilonOrder": "0,1,2,3,4",
 	"References": [
 		"arXiv:2311.14669 (Phys.Rev.Lett. 132 (101601), 2024)",
-		"arXiv:2311.16219 (Comput.Phys.Commun. 303 (109278), 2024)"
+		"arXiv:2311.16219 (Comput.Phys.Commun. 303 (109278), 2024)",
+		"arXiv:1701.07356 (JHEP 04 (083), 2017)",
+		"arXiv:2207.07843",
+		"arXiv:1912.06561",
+		"arXiv:hep-ph/9402223 (Phys.Lett.B 332 (159), 1994)",
+		"arXiv:1402.7078",
+		"arXiv:1306.6344"
 	],
 	"Records": [
 		{
@@ -17,22 +23,147 @@
 			"verified": false
 		},
 		{
-			"reference": "arXiv:2311.14669 (Phys.Rev.Lett. 132 (101601), 2024)",
-			"authors": "Fevola, C., Mizera, S., Telen, S.",
-			"description": "Landau singularities of the parachute with zero internal, equal external masses, computed via principal Landau determinants.",
-			"familyName": "PLD: par",
-			"structural": {
-				"corrections": [
-					{
-						"date": "2026-06-10",
-						"action": "recanonicalized",
-						"from": "e112|e2|e|:1000|10|2|",
-						"note": "v1.2.3 release curation: re-keyed from non-canonical home"
-					}
-				]
-			},
-			"recordId": "bf_7851d5b0b5df",
-			"verified": false
+			"reference": "arXiv:1701.07356 (JHEP 04 (083), 2017)",
+			"authors": "Frellesvig, Hjalte, Papadopoulos, Costas G.",
+			"description": "Two-loop three-point triangle with a massless bubble insertion on one internal line, with two off-shell external legs $(p_1^2, p_2^2)$ and one massless propagator $x_5 = k_1^2$ promoted to a numerator/ISP. The 4xcut is computed in $d$ dimensions for arbitrary propagator powers, yielding 2F1 hypergeometric functions for the two canonical-basis integrals $I_1 = \\varepsilon R_{12} F_{11210}$ and $I_2 = (s F_{1221,-1} - \\varepsilon(p_1^2-p_2^2-s)/2 F_{11210})$. Results are expanded through $\\mathcal{O}(\\varepsilon^3)$ in the variables $x, y$ defined by $s = p_1^2 (1+x)(1+xy)$, $p_2^2 = p_1^2 x^2 y$, exhibiting uniform transcendentality.",
+			"epsOrders": "3",
+			"familyName": "bubble-triangle (triangle with bubble insertion)",
+			"method": "direct_integration",
+			"tools": [],
+			"ancillaryFiles": true,
+			"doi": "10.1007/JHEP04(2017)083",
+			"texkey": "Frellesvig:2017aai",
+			"masterCount": 2,
+			"dimScheme": "d=4-2*eps",
+			"computationLevel": "maximal_cut",
+			"location": "Appendix A.3 (subs:bubble-triangle), Eqs. (A.28)-(A.41)",
+			"recordId": "bx_6b6c568acae8",
+			"verified": false,
+			"verifiedAt": ""
+		},
+		{
+			"reference": "arXiv:2207.07843",
+			"authors": [
+				{
+					"full_name": "Gardi, Einan",
+					"inspire_id": 1019159
+				},
+				{
+					"full_name": "Abreu, Samuel",
+					"inspire_id": 1287226
+				},
+				{
+					"full_name": "Britto, Ruth",
+					"inspire_id": 1015279
+				},
+				{
+					"full_name": "Duhr, Claude",
+					"inspire_id": 1040449
+				},
+				{
+					"full_name": "Matthew, James",
+					"inspire_id": 1946788
+				}
+			],
+			"description": "Two-loop three-point function with four massless internal propagators forming a triangle in which one side is replaced by a bubble (double edge); all three external legs off-shell. 4 masters (2 top-sector + 2 massless sunset pinches). Masters expressed in Appell F4; diagrammatic coaction in Eq. (4.11). The $p_2^2=0$ limit collapses the top-sector dimension to 2.",
+			"epsOrders": "all_orders",
+			"familyName": "2-loop 3-mass triangle with double edge (4 propagators)",
+			"method": "direct_integration",
+			"tools": [],
+			"ancillaryFiles": false,
+			"doi": "",
+			"texkey": "",
+			"masterCount": 4,
+			"dimScheme": "d=2m-2*eps",
+			"computationLevel": "full",
+			"location": "Eq. (4.10) and Section 4",
+			"recordId": "bx_79815fffb338",
+			"verified": false,
+			"verifiedAt": ""
+		},
+		{
+			"reference": "arXiv:1912.06561",
+			"authors": [
+				{
+					"full_name": "Abreu, Samuel",
+					"inspire_id": 1287226
+				},
+				{
+					"full_name": "Britto, Ruth",
+					"inspire_id": 1015279
+				},
+				{
+					"full_name": "Duhr, Claude",
+					"inspire_id": 1040449
+				},
+				{
+					"full_name": "Gardi, Einan",
+					"inspire_id": 1019159
+				},
+				{
+					"full_name": "Matthew, James",
+					"inspire_id": 1946788
+				}
+			],
+			"description": "Four-propagator two-loop triangle: three triangle edges with a bubble insertion (two parallel propagators) replacing one of them, yielding four internal lines. The paper presents three different kinematic/mass configurations (varying which external legs are off-shell or massive and which masters are selected) and writes the diagrammatic coaction in each case.",
+			"epsOrders": "",
+			"familyName": "Two-loop triangle with a doubled edge",
+			"method": "direct_integration",
+			"tools": [],
+			"ancillaryFiles": false,
+			"doi": "",
+			"texkey": "",
+			"masterCount": 0,
+			"dimScheme": "d=2-2*eps",
+			"computationLevel": "basis",
+			"location": "Section 4, 'We can also explore two-loop cases where the number of propagators is larger. For instance, the diagrammatic coaction of a triangle graph with a double edge are shown for various kinematic configurations below.'",
+			"recordId": "bx_36169305ec22",
+			"verified": false,
+			"verifiedAt": ""
+		},
+		{
+			"reference": "arXiv:hep-ph/9402223 (Phys.Lett.B 332 (159), 1994)",
+			"authors": "Usyukina, Natalia I., Davydychev, Andrei I.",
+			"description": "Two-loop three-point diagram: triangle with two propagators replacing one internal edge (sunrise/sunset sub-topology on the bottom edge). UV divergent with $1/\\varepsilon$ pole. The effective propagator power after bubble integration is $\\varepsilon$. Result involves $\\Phi^{(1)}$ only.",
+			"epsOrders": "1",
+			"familyName": "triangle with sunrise on edge (fig.1f) / triangle with bubble on edge (fig.1f)",
+			"method": "IBP, direct_integration",
+			"tools": [],
+			"ancillaryFiles": true,
+			"doi": "10.1016/0370-2693(94)90874-5",
+			"texkey": "Usyukina:1994iw",
+			"masterCount": 0,
+			"dimScheme": "d=4-2*eps",
+			"computationLevel": "",
+			"location": "eq.(33)-(34), sec.5",
+			"recordId": "bx_cc7062f1b4ba",
+			"verified": false,
+			"verifiedAt": ""
+		},
+		{
+			"epsOrders": "0,1,2,3,4",
+			"reference": "arXiv:1402.7078",
+			"authors": "Johannes M. Henn, Kirill Melnikov, Vladimir A. Smirnov",
+			"description": "The authors compute all two-loop planar master integrals needed for the computation of the production of off-shell vector bosons in hadron collisions. The arXiv contains files with all these integrals, while the definitions and prefactors are given in the paper in Sect. 7. The ε expansion is given in terms of multiple polylogarithms of uniform weight through to weight four.",
+			"recordId": "1499261735.PeTT",
+			"verified": false,
+			"verifiedAt": "",
+			"ancillaryFiles": false,
+			"masterCount": 2,
+			"texkey": "Henn:2014lfa",
+			"doi": "10.1007/JHEP05(2014)090"
+		},
+		{
+			"epsOrders": "-2,-1,0,1,2",
+			"reference": "arXiv:1306.6344",
+			"authors": "Thomas Gehrmann, Lorenzo Tancredi, Erich Weihs",
+			"description": "The authors give the two-loop four-point master integrals with two massive external legs, with the same mass (in the appendix). All results are given in terms of generalized harmonic polylogarithms and all integrals have a common prefactor given in Eq. A.1.",
+			"recordId": "1499420175.Ci5J",
+			"verified": false,
+			"verifiedAt": "",
+			"ancillaryFiles": false,
+			"texkey": "Gehrmann:2013cxs",
+			"doi": "10.1007/JHEP08(2013)070"
 		}
 	],
 	"Names": [
