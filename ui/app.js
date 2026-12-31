@@ -11480,7 +11480,9 @@ $('browser-sync-btn').addEventListener('click', async () => {
     const res = await kernel.post('syncLibrary', {});
     if (res.status === 'ok') {
       localStorage.setItem('subtropica-last-sync', new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }));
-      showWarningToast(`Synced: ${res.downloaded || 0} new entries`);
+      showWarningToast(res.errors
+        ? `Synced ${res.downloaded || 0} files, ${res.errors} failed. Sync again.`
+        : `Synced: ${res.downloaded || 0} files`);
       // Reload library.json and refresh the browser
       try {
         const libRes = await fetch('/api/library');

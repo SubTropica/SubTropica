@@ -2464,7 +2464,7 @@ stReplaceSavedEngine[path_String, saved_ : True] := Module[{others, found, own},
 With[{$SubTropicaDir = DirectoryName[$InputFileName]},
 
 $SubTropicaInstallDir = $SubTropicaDir;
-$SubTropicaVersion = "2.0.0";
+$SubTropicaVersion = "2.0.1";
 
 (* a program of another version, from the saved path or the first one found, gives way to the
    engine of this package *)
@@ -33884,7 +33884,7 @@ handleSendToNotebook[body_String] := Module[
 
 (* \[HorizontalLine]\[HorizontalLine] handleSyncLibrary: sync with central GitHub library \[HorizontalLine]\[HorizontalLine] *)
 
-handleSyncLibrary[body_String] := Module[{result, downloaded = 0},
+handleSyncLibrary[body_String] := Module[{result, downloaded = 0, errors = 0},
   result = Check[STSyncLibrary[], $Failed];
   If[result === $Failed,
     Return[ExportString[<|"status" -> "error",
@@ -33892,10 +33892,10 @@ handleSyncLibrary[body_String] := Module[{result, downloaded = 0},
   If[result === "up-to-date",
     Return[ExportString[<|"status" -> "ok", "downloaded" -> 0|>, "RawJSON"]]];
   If[AssociationQ[result],
-    downloaded = Lookup[result, "downloaded", 0]];
+    downloaded = Lookup[result, "downloaded", 0]; errors = Lookup[result, "errors", 0]];
   (* Rebuild library.json after sync *)
   Quiet @ Check[STBuildLibraryJSON[], Null];
-  ExportString[<|"status" -> "ok", "downloaded" -> downloaded|>, "RawJSON"]
+  ExportString[<|"status" -> "ok", "downloaded" -> downloaded, "errors" -> errors|>, "RawJSON"]
 ];
 
 
@@ -38026,69 +38026,65 @@ STStop[] := Module[{},
 
 Options[STSyncLibrary] = {"DryRun" -> False};
 
+(* stSyncFetch: download {url, path} pairs with one curl process, so that the connection
+   is reused.  --fail writes no file when the server answers with an error page; the
+   caller decides from the files that arrived, not from the exit code. *)
+stSyncFetch[pairs_List] := Module[{q},
+    q[str_String] := "\"" <> StringReplace[str, {"\\" -> "/", "\"" -> "\\\""}] <> "\"";
+    Quiet @ Check[
+        RunProcess[{"curl", "-s", "-L", "-g", "--fail", "--connect-timeout", "10",
+                "--max-time", "60", "-K", "-"}, All,
+            StringJoin[{"url = ", q[#[[1]]], "\noutput = ", q[#[[2]]], "\n"} & /@ pairs]],
+        $Failed]];
+
 STSyncLibrary[opts:OptionsPattern[]] := Module[
-    {dryRun, libDir, manifestPath, remoteJSON, remoteManifest,
-     localManifest, remoteFiles, localFiles, toDownload, toDelete,
-     downloaded, deleted, errors, file, remoteSHA, localSHA,
-     url, targetPath, curlOut, parentDir, dirPath, hashCheck},
+    {dryRun, libDir, manifestPath, tmpDir, tmp, remoteManifest, localManifest,
+     remoteFiles, localHashes, toDownload, toDelete, batches, arrived, stop = False,
+     downloaded = 0, deleted = 0, failed = {}, targetPath, dirPath, local, finish},
 
     dryRun = OptionValue["DryRun"];
     libDir = FileNameJoin[{$SubTropicaInstallDir, "library-bundled"}];
     manifestPath = FileNameJoin[{libDir, "manifest.json"}];
+    local[file_] := FileNameJoin[{libDir, Sequence @@ StringSplit[file, "/"]}];
+    tmpDir = CreateDirectory[];
+    finish[res_] := (Quiet[DeleteDirectory[tmpDir, DeleteContents -> True]]; res);
 
     (* Step 1: Fetch remote manifest *)
     Print["[SubTropica] Fetching library manifest..."];
-    remoteJSON = Quiet @ Check[
-        RunProcess[{"curl", "-s", "--max-time", "30", $STManifestURL},
-                   "StandardOutput"],
-        $Failed];
-    If[remoteJSON === $Failed || !StringQ[remoteJSON] || StringLength[remoteJSON] < 10,
+    tmp = FileNameJoin[{tmpDir, "manifest.json"}];
+    stSyncFetch[{{$STManifestURL, tmp}}];
+    If[!FileExistsQ[tmp],
         Print["[SubTropica] Could not reach the central library. Check your internet connection."];
-        Return[$Failed]];
-
-    (* Check for 404 / HTML error pages *)
-    If[StringContainsQ[remoteJSON, "404" | "<html" | "Not Found", IgnoreCase -> True],
-        Print["[SubTropica] Central library manifest not available yet. The library may not have been published."];
-        Return[$Failed]];
-
-    remoteManifest = Quiet @ Check[ImportString[remoteJSON, "RawJSON"], $Failed];
-    If[!AssociationQ[remoteManifest] || !KeyExistsQ[remoteManifest, "files"],
+        Return[finish[$Failed]]];
+    remoteManifest = Quiet @ Check[Import[tmp, "RawJSON"], $Failed];
+    remoteFiles = If[AssociationQ[remoteManifest], Lookup[remoteManifest, "files", $Failed], $Failed];
+    If[!AssociationQ[remoteFiles] || Length[remoteFiles] == 0 ||
+        !AllTrue[Values[remoteFiles], AssociationQ[#] && StringQ[Lookup[#, "sha256", None]] &] ||
+        !AllTrue[Keys[remoteFiles], StringMatchQ[#, RegularExpression["[A-Za-z0-9_-][A-Za-z0-9_.-]*(/[A-Za-z0-9_-][A-Za-z0-9_.-]*)*"]] &],
         Print["[SubTropica] Unexpected manifest format from central library. Try again later."];
-        Return[$Failed]];
+        Return[finish[$Failed]]];
 
-    remoteFiles = remoteManifest["files"];
-
-    (* Step 2: Load local manifest, or bootstrap from file hashes *)
-    If[FileExistsQ[manifestPath],
-        localManifest = Quiet @ Check[Import[manifestPath, "RawJSON"], <|"files" -> <||>|>],
-        (* Bootstrap: compute hashes of existing local files *)
-        If[DirectoryQ[libDir],
-            Print["[SubTropica] No local manifest found, computing file hashes..."];
-            localManifest = <|"files" -> <||>|>;
-            Do[Module[{rel, h, sz},
-                rel = StringDrop[file, StringLength[libDir] + 1];
-                rel = StringReplace[rel, $PathnameSeparator -> "/"];
-                h = FileHash[file, "SHA256", "HexString"];
-                sz = FileByteCount[file];
-                localManifest["files"][rel] = <|"sha256" -> h, "size" -> sz|>;
-            ], {file, Select[FileNames["*", libDir, Infinity],
-                    !DirectoryQ[#] && FileNameTake[#] =!= ".DS_Store" &]}],
-            localManifest = <|"files" -> <||>|>
-        ]
-    ];
-    localFiles = Lookup[localManifest, "files", <||>];
+    (* Step 2: Hash the local files.  The manifest of the last sync only says which files
+       came from the central library, so that nothing else is removed; without one (a
+       fresh paclet has none) all of them did. *)
+    localHashes = If[DirectoryQ[libDir],
+        Association[
+            (StringReplace[StringDrop[#, StringLength[libDir] + 1], $PathnameSeparator -> "/"] ->
+                FileHash[#, "SHA256", "HexString"]) & /@
+            Select[FileNames["*", libDir, Infinity],
+                !DirectoryQ[#] && !MemberQ[{".DS_Store", "manifest.json"}, FileNameTake[#]] &]],
+        <||>];
+    localManifest = If[FileExistsQ[manifestPath],
+        Quiet @ Check[Import[manifestPath, "RawJSON"], <||>], <||>];
+    localManifest = If[AssociationQ[localManifest], Lookup[localManifest, "files", <||>], <||>];
 
     (* Step 3: Diff *)
-    toDownload = {};
-    Do[
-        remoteSHA = remoteFiles[file]["sha256"];
-        localSHA = Lookup[Lookup[localFiles, file, <||>], "sha256", ""];
-        If[remoteSHA =!= localSHA,
-            AppendTo[toDownload, file]],
-        {file, Keys[remoteFiles]}
-    ];
-
-    toDelete = Complement[Keys[localFiles], Keys[remoteFiles]];
+    toDownload = Select[Keys[remoteFiles],
+        Lookup[localHashes, #, ""] =!= remoteFiles[#]["sha256"] &];
+    toDelete = Complement[
+        If[AssociationQ[localManifest] && Length[localManifest] > 0,
+            Intersection[Keys[localManifest], Keys[localHashes]], Keys[localHashes]],
+        Keys[remoteFiles]];
 
     Print["[SubTropica] Sync: ", Length[toDownload], " to download, ",
           Length[toDelete], " to remove (",
@@ -38100,72 +38096,62 @@ STSyncLibrary[opts:OptionsPattern[]] := Module[
             Print["  Would download: ", toDownload]];
         If[Length[toDelete] > 0,
             Print["  Would delete: ", toDelete]];
-        Return[<|"toDownload" -> toDownload, "toDelete" -> toDelete|>]
+        Return[finish[<|"toDownload" -> toDownload, "toDelete" -> toDelete|>]]
     ];
 
     If[Length[toDownload] == 0 && Length[toDelete] == 0,
         Print["[SubTropica] Library is up to date."];
-        Return["up-to-date"]];
+        Return[finish["up-to-date"]]];
 
-    (* Step 4: Download changed files *)
-    downloaded = 0; errors = 0;
+    (* Step 4: Download into a temporary directory and install the files whose hash is
+       right.  A file that did not arrive leaves the old one in place. *)
+    batches = Partition[toDownload, UpTo[100]];
     Do[
-        url = $STRawBaseURL <> file;
-        targetPath = FileNameJoin[{libDir,
-            Sequence @@ StringSplit[file, "/"]}];
-        parentDir = DirectoryName[targetPath];
-        If[!DirectoryQ[parentDir],
-            Quiet[CreateDirectory[parentDir,
-                CreateIntermediateDirectories -> True]]];
+        If[!stop,
+            tmp = Table[FileNameJoin[{tmpDir, IntegerString[k]}], {k, Length[batch]}];
+            Quiet[DeleteFile /@ Select[tmp, FileExistsQ]];
+            stSyncFetch[Transpose[{($STRawBaseURL <> #) & /@ batch, tmp}]];
+            arrived = 0;
+            MapThread[Function[{file, tmpFile},
+                If[FileExistsQ[tmpFile], arrived++];
+                targetPath = local[file];
+                If[FileExistsQ[tmpFile] &&
+                    FileHash[tmpFile, "SHA256", "HexString"] === remoteFiles[file]["sha256"] &&
+                    Quiet @ Check[
+                        If[!DirectoryQ[DirectoryName[targetPath]],
+                            CreateDirectory[DirectoryName[targetPath],
+                                CreateIntermediateDirectories -> True]];
+                        CopyFile[tmpFile, targetPath, OverwriteTarget -> True]; True, False],
+                    downloaded++, AppendTo[failed, file]]], {batch, tmp}];
+            Print["  ", downloaded, " of ", Length[toDownload]];
+            If[arrived == 0, stop = True],
+            failed = Join[failed, batch]],
+        {batch, batches}];
 
-        curlOut = Quiet @ Check[
-            RunProcess[{"curl", "-s", "--max-time", "60",
-                       "-o", targetPath, url}],
-            $Failed];
-        If[curlOut === $Failed || curlOut["ExitCode"] =!= 0,
-            errors++;
-            stErr["  FAILED: ", file];
-            Continue[]];
-
-        (* Verify SHA-256 *)
-        hashCheck = FileHash[targetPath, "SHA256", "HexString"];
-        If[hashCheck =!= remoteFiles[file]["sha256"],
-            errors++;
-            Quiet[DeleteFile[targetPath]];
-            stErr["  HASH MISMATCH: ", file];
-            Continue[]];
-
-        downloaded++;
-        Print["  \[Checkmark] ", file],
-        {file, toDownload}
-    ];
-
-    (* Step 5: Delete removed files and clean empty directories *)
-    deleted = 0;
-    Do[
-        targetPath = FileNameJoin[{libDir,
-            Sequence @@ StringSplit[file, "/"]}];
-        If[FileExistsQ[targetPath],
-            Quiet[DeleteFile[targetPath]];
-            deleted++;
-            dirPath = DirectoryName[targetPath];
-            While[DirectoryQ[dirPath] &&
-                  FileNames["*", dirPath] === {} &&
-                  dirPath =!= libDir,
-                Quiet[DeleteDirectory[dirPath]];
-                dirPath = DirectoryName[dirPath]]],
-        {file, toDelete}
-    ];
-
-    (* Step 6: Save remote manifest as new local baseline *)
-    Export[manifestPath, remoteManifest, "RawJSON"];
+    (* Step 5: Delete removed files and clean empty directories.  Entries move between
+       directories, so nothing is removed before every download has arrived. *)
+    If[failed === {},
+        Do[
+            targetPath = local[file];
+            If[FileExistsQ[targetPath],
+                Quiet[DeleteFile[targetPath]];
+                deleted++;
+                dirPath = DirectoryName[targetPath];
+                While[DirectoryQ[dirPath] && FileNames["*", dirPath] === {} &&
+                      StringLength[dirPath] > StringLength[libDir] + 1,
+                    Quiet[DeleteDirectory[dirPath]];
+                    dirPath = DirectoryName[dirPath]]],
+            {file, toDelete}];
+        (* Step 6: Save the remote manifest, only after a complete sync *)
+        Export[manifestPath, remoteManifest, "RawJSON"]];
 
     (* Step 7: Report *)
-    Print["[SubTropica] Sync complete: ", downloaded, " downloaded, ",
-          deleted, " deleted, ", errors, " errors."];
-    If[errors > 0,
-        stErr["[SubTropica] ", errors,
-              " files failed. Run STSyncLibrary[] again to retry."]];
+    Print["[SubTropica] Sync ", If[failed === {}, "complete", "incomplete"], ": ",
+          downloaded, " downloaded, ", deleted, " deleted, ", Length[failed], " errors."];
+    If[failed =!= {},
+        stErr["[SubTropica] ", Length[failed], " files failed (",
+              StringRiffle[Take[failed, UpTo[3]], ", "], If[Length[failed] > 3, ", ...", ""],
+              "). Run STSyncLibrary[] again to retry."]];
 
     (* Results-split alignment check (spec \[Section]8.1 local warning): every stub id
        must resolve in its sibling results.json; a partial sync can strand
@@ -38186,8 +38172,8 @@ STSyncLibrary[opts:OptionsPattern[]] := Module[
                 " result stub(s) have no matching results.json data; run STSyncLibrary[] again."]];
     ];
 
-    <|"downloaded" -> downloaded, "deleted" -> deleted, "errors" -> errors,
-      "commitSHA" -> Lookup[remoteManifest, "commitSHA", "unknown"]|>
+    finish[<|"downloaded" -> downloaded, "deleted" -> deleted, "errors" -> Length[failed],
+      "commitSHA" -> Lookup[remoteManifest, "commitSHA", "unknown"]|>]
 ];
 
 
@@ -42304,7 +42290,7 @@ With[{stnsLedger = {
   (* an installation with the program and without the library (2026-12-29) *)
   "stHFProgramAllowedQ", "stHFProgramOfThisVersionQ",
   (* a session value of an exported name (side finding 9, 2026-12-29) *)
-  "stWithoutSessionValues", "stNickelGroup", "stMassLabels", "stHasValueQ", "stSessionValuesQ",
+  "stWithoutSessionValues", "stNickelGroup", "stMassLabels", "stSyncFetch", "stHasValueQ", "stSessionValuesQ",
   (* side findings 23, 32, 33 and 36 (2026-12-29) *)
   "stNegativeInDomainQ", "stWarnPhysicalNumbers", "stPythonPowers", "stEvalScriptName", "stContourStopQ", "$stContourStop", "stFreshProblemID", "stPySecDecPropagatorFactor", "stFailOnContour", "stContourMessageQ", "stRememberLetters", "stGenericInvariantsQ", "stShiftToGenericPoint",
   "stLetterConditions", "stIdenticalLetterConditions"}},

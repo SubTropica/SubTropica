@@ -9,7 +9,31 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [2.0.1] - 2026-12-31
+
+This release corrects the library and the function that updates it. The integration code is that
+of 2.0.0. The package accepts only a HyperFLINT library of its own version, so install both
+paclets again:
+
+```mathematica
+PacletInstall["https://subtropi.ca/SubTropica.paclet"]
+PacletInstall["https://subtropi.ca/HyperFLINT.paclet"]
+```
+
 ### Fixed
+- **`STSyncLibrary[]` never worked with the published library.** It took the list of files for an
+  error page, because the digits 404 occur in the checksums, and stopped with "Central library
+  manifest not available yet". In addition, it would have recorded an incomplete download as
+  complete, and a damaged download would have replaced the good file. Now a file is installed only
+  if its checksum is right, old entries are removed only after every download has arrived, and a
+  second call fetches what is missing. The button "Sync" of the library page uses the same
+  function and reports failed files.
+- **Diagrams with ten or more masses.** The library page and `STCNickelToGraph` read the mass
+  string of an index one character at a time, so that the mass 10 became the masses 1 and 0. Both now
+  read numbers. `STCNickelToGraph` also reads vertices from 10 on when they are written as
+  decimal numbers.
+- **Drawings of diagrams with a line that starts and ends at one vertex.** The library page did
+  not draw this line, or drew two of them on top of each other.
 - **Library: the massless envelope listed one paper twice** (issue 56). The paper
   arXiv:1312.2588 computes the three-loop envelope both with all legs on shell and with one
   leg off shell, and both records stood in the massless entry. The record of the off-shell
@@ -47,12 +71,6 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - **The library now has 1,830 records in 1,122 entries.** No computed result was changed or
   removed.
 - **Library: 30 links to Loopedia** opened the page of another graph.
-- **Diagrams with ten or more masses.** The library page and `STCNickelToGraph` read the mass
-  string of an index one character at a time, so that the mass 10 became the masses 1 and 0. Both now
-  read numbers. `STCNickelToGraph` also reads vertices from 10 on when they are written as
-  decimal numbers.
-- **Drawings of diagrams with a line that starts and ends at one vertex.** The library page did
-  not draw this line, or drew two of them on top of each other.
 
 ## [2.0.0] - 2026-12-30
 

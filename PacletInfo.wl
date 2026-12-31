@@ -1,6 +1,6 @@
 PacletObject[<|
     "Name" -> "SubTropica",
-    "Version" -> "2.0.0",
+    "Version" -> "2.0.1",
     "WolframVersion" -> "13.1+",
     "Description" -> "Feynman integral evaluation via tropical geometry",
     "Creator" -> "Mathieu Giroux, Sebastian Mizera, Giulio Salvatori",
