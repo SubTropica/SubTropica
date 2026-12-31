@@ -9,6 +9,11 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+- **README: names of the masses.** The text named the masses of external legs `M1, M2, ...` and
+  said that results contain their squares. This holds for `M[1], M[2], ...`. The package reads
+  `M1` as the squared mass itself. Its behaviour is unchanged.
+
 ## [2.0.1] - 2026-12-31
 
 This release corrects the library and the function that updates it. The integration code is that

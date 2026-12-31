@@ -235,7 +235,7 @@ nodes = {{1, 0}, {2, 0}, {3, 0}, {4, 0}};
 STIntegrate[{edges, nodes}]
 ```
 
-Internal-propagator masses (on edges) use `m, m[1], m[2], ...`; external-leg masses (on nodes) use `M, M1, M2, ...` — the latter are square roots of squared external momenta. Mandelstam invariants (`s12`, `s23`, ...) are assigned automatically in a cyclic basis. Masses are squared into symbols: `m → mm`, `M_i → MM_i`.
+Internal-propagator masses (on edges) use `m, m[1], m[2], ...`; external-leg masses (on nodes) use `M, M[1], M[2], ...`, the square roots of the squared external momenta. Mandelstam invariants (`s12`, `s23`, ...) are assigned automatically in a cyclic basis. Results contain the squared masses: `m → mm`, `m[1] → mm[1]`, `M → MM`, `M[1] → MM[1]`. Keep the brackets: a name such as `M1` or `m1` stands for the squared mass itself.
 
 ### Propagator list input
 
